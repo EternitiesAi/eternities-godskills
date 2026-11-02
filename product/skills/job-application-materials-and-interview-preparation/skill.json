@@ -1,0 +1,44 @@
+{
+  "id": "job-application-materials-and-interview-preparation",
+  "category": "personal",
+  "summary": "Tailor a CV or resume and cover letter to a specific role from the person's real experience, and prepare interview answers and practice, without inventing anything.",
+  "triggers": [
+    "rewrite or tailor my cv or resume for a job",
+    "write a cover letter for a job application",
+    "prepare for a job interview and practise answers",
+    "mock interview with feedback",
+    "answer application questions for a job or course",
+    "update my professional profile for job hunting"
+  ],
+  "antiTriggers": [
+    "screen candidates for my company",
+    "make up experience",
+    "employment law advice"
+  ],
+  "taskTypes": [
+    "create",
+    "plan",
+    "communicate"
+  ],
+  "related": [
+    "voice-style-calibration",
+    "personal-outreach-and-introductions",
+    "structured-hiring-evaluation"
+  ],
+  "resources": [
+    "references/application-checklists.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. The situation-task-action-result story shape is a widely used public interview convention with no single owner; no third-party text copied. No interview or hiring outcome is claimed."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, an agent exercise or performance qualification."
+    }
+  ]
+}

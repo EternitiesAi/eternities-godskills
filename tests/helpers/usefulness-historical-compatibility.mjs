@@ -8,6 +8,22 @@ assert.equal(digest(bytes), 'a0352d27933aaf7d59420cb9bea36747b65179ab7e69b33a641
   'Named usefulness transition fixture drifted');
 const revision = JSON.parse(bytes);
 
+// Later named transition: the 2026-11-02 universal Lunari pack only ADDS ten
+// skills and changes no existing record. Remove exactly those declared records
+// (compared by full value, including entrypoint and resource hashes) before any
+// older projection runs. Live discovery still uses the unprojected catalog.
+const universalBytes = readFileSync(new URL('./universal-lunari-pack-20261102-v1.json', import.meta.url));
+assert.equal(digest(universalBytes), 'c66b8abde9cfd9c179ffe64953b65d027d9b98d7ddb40248409d5b6efa19c7e4',
+  'Named universal-lunari-pack-20261102 addition fixture drifted');
+const universal = JSON.parse(universalBytes);
+export const universalLunariPack20261102SkillIds = universal.added.map(skill => skill.id);
+export function projectCatalogBeforeUniversalLunariPack20261102(catalog) {
+  const ids = new Set(universalLunariPack20261102SkillIds);
+  assert.deepEqual(catalog.skills.filter(skill => ids.has(skill.id)), universal.added,
+    'Only the exact declared universal-lunari-pack-20261102 additions are admitted');
+  return {...catalog, skills: catalog.skills.filter(skill => !ids.has(skill.id))};
+}
+
 // Admit only the inspected current values before restoring their literal prior
 // values. Unlisted fields remain visible to historical comparisons. Actual
 // discovery behavior must continue to use the unprojected current catalog.
@@ -27,7 +43,8 @@ export function projectBeforeUsefulnessRelease20261016(skill) {
 // order, not just the five changed owners. No external baseline export is needed
 // at test time; its exact byte and value identities are recorded in the fixture.
 export function projectCatalogBeforeUsefulnessRelease20261016(catalog) {
-  const projected = {...catalog, skills: catalog.skills.map(projectBeforeUsefulnessRelease20261016)};
+  const later = projectCatalogBeforeUniversalLunariPack20261102(catalog);
+  const projected = {...later, skills: later.skills.map(projectBeforeUsefulnessRelease20261016)};
   assert.equal(digest(JSON.stringify(projected)), revision.baseline.catalogValueSha256,
     'Catalog drift outside the named usefulness-20261016 transition');
   return projected;

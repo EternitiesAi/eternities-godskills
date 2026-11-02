@@ -97,7 +97,10 @@ for (const [id, query] of [
 
 // Break caught: task inference invents candidates for no evidence or short words.
 test('unknown, stop-only and isolated conversational cues do not invent matches', () => {
-  for (const query of ['zzqv xyzzq plorpf', 'please help me', 'talking say', 'days job', 'old right']) {
+  // 2026-11-02: 'job' became a real metadata term with the everyday job-application skill,
+  // so 'days job' no longer tests filler; 'days anyway' keeps an isolated-cue pair
+  // that returns nothing on both the 93-skill and the 103-skill catalogs.
+  for (const query of ['zzqv xyzzq plorpf', 'please help me', 'talking say', 'days anyway', 'old right']) {
     assert.deepEqual(searchCatalog(catalog, query).results, [], query);
   }
 });

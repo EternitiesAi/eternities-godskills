@@ -1,0 +1,44 @@
+{
+  "id": "image-generation-brief-and-iteration",
+  "category": "design",
+  "summary": "Turn what a person wants to see into a clear image-generator brief and improve results one change at a time, with rights, likeness and honesty checks.",
+  "triggers": [
+    "make a picture or illustration with an image generator",
+    "write a prompt for an AI image",
+    "image for a birthday card invitation or poster",
+    "the generated image isn't what I wanted how do I fix it",
+    "create a character or scene illustration",
+    "cover image or profile picture made with ai"
+  ],
+  "antiTriggers": [
+    "deepfake",
+    "fake photo of a real person",
+    "copy this artist's style exactly"
+  ],
+  "taskTypes": [
+    "create",
+    "verify"
+  ],
+  "related": [
+    "imaginative-concept-development",
+    "measured-paid-creative-iteration",
+    "scene-continuity-and-coverage"
+  ],
+  "specializes": "eternities-muse",
+  "resources": [
+    "references/brief-patterns.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. No tool-specific prompt syntax or third-party prompt collection copied. No claim about any image model's quality or the method's effect on results."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, an agent exercise or performance qualification."
+    }
+  ]
+}

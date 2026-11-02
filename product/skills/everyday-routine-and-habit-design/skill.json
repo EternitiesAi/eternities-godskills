@@ -1,0 +1,53 @@
+{
+  "id": "everyday-routine-and-habit-design",
+  "category": "personal",
+  "summary": "Design a small, specific everyday routine (exercise, sleep times, morning or evening routine) with a cue, less friction and a plan for misses; never medical advice.",
+  "triggers": [
+    "build a workout or exercise routine I can stick to",
+    "fix my sleep schedule and go to bed earlier",
+    "morning routine or evening routine",
+    "build a daily habit and stop a bad habit",
+    "move more walk more and sit less",
+    "keep a routine going after missing a day"
+  ],
+  "antiTriggers": [
+    "diagnose my symptoms",
+    "medication dose",
+    "calorie target for weight loss",
+    "treatment plan for my condition"
+  ],
+  "taskTypes": [
+    "plan",
+    "create"
+  ],
+  "related": [
+    "weekly-planning-and-life-admin",
+    "self-directed-learning-plan"
+  ],
+  "resources": [
+    "references/routine-examples.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "provenance/public-citations-20261102.jsonl#public-gollwitzer-implementation-intentions",
+      "note": "Implementation intentions concept (Gollwitzer 1999, American Psychologist; Gollwitzer and Sheeran 2006 meta-analysis). Cited as a concept from the published literature; not retrieved for this authoring, no text copied, effect presented as variable."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "provenance/public-citations-20261102.jsonl#public-who-physical-activity-fact-sheet",
+      "note": "WHO physical activity fact sheet, retrieved 2026-11-01 with its SHA-256 in the public-citations file. Used only as a pointer the person can read; no guideline text is restated as personal advice."
+    },
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. No health, adherence or wellbeing outcome is claimed."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, clinical review, agent exercise or performance qualification."
+    }
+  ]
+}

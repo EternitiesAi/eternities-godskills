@@ -4,7 +4,7 @@
 run operations, investigate evidence, create experiences and carry difficult
 work through to a usable result—without loading thousands of instructions.
 
-The portable pack currently contains **93 skills across 21 categories**.
+The released pack contains **93 skills across 21 categories**. The unreleased branch `universal/lunari-pack-20261102` adds ten methods for everyday life (103 skills across 22 categories), pending review; see [the gap audit](docs/universal/GAP-AUDIT-20261102.md).
 It works as Markdown on any agent that can read files. The optional offline
 CLI adds discovery, integrity checks, export and backed-up installation.
 Godagents, Codex, a model provider, the Keel and our source warehouse are not

@@ -1,0 +1,44 @@
+{
+  "id": "personal-occasion-writing",
+  "category": "writing",
+  "summary": "Write toasts, speeches, eulogies, cards, thank-you notes, apologies and personal letters from the person's own memories, sized to the occasion.",
+  "triggers": [
+    "write a wedding toast or best man maid of honour speech",
+    "write a eulogy or memorial speech for a funeral",
+    "birthday retirement or leaving speech",
+    "card message thank you note or condolence note",
+    "write an apology letter to a friend or family member",
+    "personal letter for a special occasion"
+  ],
+  "antiTriggers": [
+    "fiction chapter or short story",
+    "marketing or brand copy",
+    "impersonate a real person"
+  ],
+  "taskTypes": [
+    "create",
+    "communicate"
+  ],
+  "related": [
+    "voice-style-calibration",
+    "interpersonal-understanding-and-dialogue",
+    "narrative-structure-and-revision"
+  ],
+  "specializes": "eternities-logos",
+  "resources": [
+    "references/occasion-notes.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. The spoken-pace figure is a commonly cited rough range, labelled as such, not a measurement. No third-party prose or templates used; no audience-reaction outcome is claimed."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, an agent exercise or performance qualification."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ section of the [full directory](INDEX.md), then its selected `SKILL.md`:
 | Run and improve a business | [Business](INDEX.md#business), [finance](INDEX.md#finance), [marketing](INDEX.md#marketing), [legal](INDEX.md#legal) |
 | Make experiences and communicate | [Design](INDEX.md#design), [games](INDEX.md#games), [audio and video](INDEX.md#audio), [writing](INDEX.md#writing), [social](INDEX.md#social) |
 | Investigate, analyze and teach | [Research](INDEX.md#research), [science](INDEX.md#science), [data](INDEX.md#data), [models](INDEX.md#models), [education](INDEX.md#education), [agriculture](INDEX.md#agriculture) |
+| Everyday life | [Personal](INDEX.md#personal) (planning, routines, trips, job applications, choosing what to buy), plus everyday methods filed under [writing](INDEX.md#writing), [social](INDEX.md#social), [finance](INDEX.md#finance), [education](INDEX.md#education) and [design](INDEX.md#design) |
 | Retain context and finish work | [Memory](INDEX.md#memory), [agent workflows](INDEX.md#agent-workflows) |
 
 Categories are primary filing locations, not strict capability boundaries.

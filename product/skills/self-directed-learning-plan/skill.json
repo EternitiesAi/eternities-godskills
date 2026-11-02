@@ -1,0 +1,48 @@
+{
+  "id": "self-directed-learning-plan",
+  "category": "education",
+  "summary": "Help one person learn a skill, language or subject by themselves with an observable goal, a realistic weekly plan, recall and spaced practice, and progress checks.",
+  "triggers": [
+    "teach myself a language on my own",
+    "teach myself a new skill or hobby",
+    "study plan for learning by myself",
+    "pick up an instrument drawing or cooking by myself",
+    "self study for an exam with practice and review",
+    "keep forgetting what I studied and want to remember it"
+  ],
+  "antiTriggers": [
+    "lesson plan for my class",
+    "guaranteed fluency",
+    "professional certification requirements"
+  ],
+  "taskTypes": [
+    "plan",
+    "create",
+    "verify"
+  ],
+  "related": [
+    "evidence-linked-learning-design",
+    "everyday-routine-and-habit-design"
+  ],
+  "resources": [
+    "references/practice-design.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "provenance/public-citations-20261102.jsonl#public-dunlosky-2013-learning-techniques",
+      "note": "General finding that practice testing and distributed practice rank among the more useful study techniques, from Dunlosky et al. 2013 (Psychological Science in the Public Interest, doi 10.1177/1529100612453266). Cited as a concept from the published review; the page was not retrieved for this authoring and no text was copied. The finding is presented as general evidence, not a guarantee for a person."
+    },
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. No learning outcome is claimed."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, an agent exercise or performance qualification."
+    }
+  ]
+}

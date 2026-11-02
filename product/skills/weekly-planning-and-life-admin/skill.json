@@ -1,0 +1,43 @@
+{
+  "id": "weekly-planning-and-life-admin",
+  "category": "personal",
+  "summary": "Plan a realistic personal week from commitments, chores, errands and paperwork, surfacing real deadlines and deferring the rest explicitly.",
+  "triggers": [
+    "plan my week",
+    "too many chores errands and things to do",
+    "get on top of paperwork bills forms and renewals",
+    "personal to-do list prioritise what matters this week",
+    "fit tasks around work school and family commitments",
+    "life admin backlog I keep putting off"
+  ],
+  "antiTriggers": [
+    "company approval queue or team capacity planning",
+    "investment or tax advice",
+    "medical or mental health treatment"
+  ],
+  "taskTypes": [
+    "plan",
+    "communicate"
+  ],
+  "related": [
+    "household-money-organisation",
+    "everyday-routine-and-habit-design",
+    "long-horizon-work-continuity"
+  ],
+  "resources": [
+    "references/planning-patterns.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. No third-party prose or templates used. No effectiveness, adherence or wellbeing outcome is claimed."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, an agent exercise or performance qualification."
+    }
+  ]
+}

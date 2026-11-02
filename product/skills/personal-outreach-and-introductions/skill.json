@@ -1,0 +1,44 @@
+{
+  "id": "personal-outreach-and-introductions",
+  "category": "social",
+  "summary": "Draft one-to-one outreach (cold email, networking note, favour or introduction request, guest pitch) and polite follow-ups that are short, specific and easy to decline.",
+  "triggers": [
+    "write a cold email to someone I don't know",
+    "ask someone for advice a favour or a quick call",
+    "pitch myself as a podcast guest or speaker",
+    "ask a contact for an introduction",
+    "follow up when someone never replied to my email",
+    "networking message to reconnect with a former colleague"
+  ],
+  "antiTriggers": [
+    "bulk email campaign",
+    "mass outreach automation",
+    "pretend to be someone else"
+  ],
+  "taskTypes": [
+    "create",
+    "communicate"
+  ],
+  "related": [
+    "interpersonal-understanding-and-dialogue",
+    "voice-style-calibration",
+    "eternities-agora",
+    "job-application-materials-and-interview-preparation"
+  ],
+  "resources": [
+    "references/outreach-examples.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. Follow-up timing is labelled a common norm, not an evidence-based rule. No reply-rate or outcome is claimed."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, an agent exercise or performance qualification."
+    }
+  ]
+}

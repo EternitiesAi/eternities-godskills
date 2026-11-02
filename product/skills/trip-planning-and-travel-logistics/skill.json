@@ -1,0 +1,44 @@
+{
+  "id": "trip-planning-and-travel-logistics",
+  "category": "personal",
+  "summary": "Plan a trip or holiday around the travellers' dates, budget, pace and needs, with a day outline, logistics checked against official sources and booking left to the person.",
+  "triggers": [
+    "plan a trip or holiday or weekend away",
+    "travel itinerary day by day for a city break",
+    "road trip or family trip plan on a budget",
+    "what do I need to sort out before travelling abroad",
+    "plan a group trip with friends",
+    "packing list and travel documents checklist"
+  ],
+  "antiTriggers": [
+    "do i qualify for this visa",
+    "immigration legal advice",
+    "book it for me without asking"
+  ],
+  "taskTypes": [
+    "plan",
+    "research",
+    "communicate"
+  ],
+  "related": [
+    "everyday-option-comparison-and-purchase-decision",
+    "household-money-organisation",
+    "weekly-planning-and-life-admin"
+  ],
+  "resources": [
+    "references/trip-templates.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. The worked example is synthetic and makes no claim about current prices, transport or entry rules. No trip outcome is claimed."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, an agent exercise or performance qualification."
+    }
+  ]
+}

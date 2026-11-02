@@ -56,6 +56,7 @@ For smaller bundled methods and their separate review/execution states, use the 
 - [accessibility-audit-and-remediation](skills/accessibility-audit-and-remediation/SKILL.md): Audit and repair complete interface journeys with keyboard, assistive-technology, focus, error recovery, adaptation and motion evidence. Specialist of eternities-muse.
 - [bounded-parametric-design-iteration](skills/bounded-parametric-design-iteration/SKILL.md): Improve an existing solved parametric design through isolated changes, solver-backed comparison, hard-constraint checks, and finite accept-or-rollback evidence. Specialist of eternities-forge.
 - [eternities-muse](skills/eternities-muse/SKILL.md): Direct visual forensics, interface direction, operational data views, motion, accessibility, and rendered acceptance through coherent evidence.
+- [image-generation-brief-and-iteration](skills/image-generation-brief-and-iteration/SKILL.md): Turn what a person wants to see into a clear image-generator brief and improve results one change at a time, with rights, likeness and honesty checks. Specialist of eternities-muse.
 - [imaginative-concept-development](skills/imaginative-concept-development/SKILL.md): Explore and develop distinct concept mechanisms under constraints, then select by declared criteria without confusing invention with fact.
 - [interface-localization-and-bidirectionality](skills/interface-localization-and-bidirectionality/SKILL.md): Implement and verify locale-aware content, formatting, RTL/LTR layout, mixed-direction text, controls, accessibility, and human translation review. Specialist of eternities-muse.
 - [motion-design-and-animation-engineering](skills/motion-design-and-animation-engineering/SKILL.md): Build purposeful interactive motion with easing, spring choreography, gesture retargeting, responsive layout, cancellation and reduced-motion acceptance. Specialist of eternities-muse.
@@ -65,6 +66,7 @@ For smaller bundled methods and their separate review/execution states, use the 
 ## education
 
 - [evidence-linked-learning-design](skills/evidence-linked-learning-design/SKILL.md): Design evidence-linked lessons, assessments, teaching handoffs and learner reports from observable goals and supplied achievement evidence.
+- [self-directed-learning-plan](skills/self-directed-learning-plan/SKILL.md): Help one person learn a skill, language or subject by themselves with an observable goal, a realistic weekly plan, recall and spaced practice, and progress checks.
 
 ## engineering
 
@@ -89,6 +91,7 @@ For smaller bundled methods and their separate review/execution states, use the 
 
 - [cashflow-forecast-scenario-integrity](skills/cashflow-forecast-scenario-integrity/SKILL.md): Build time-bucketed cash forecasts with traceable settlement timing, explicit liquidity constraints and scenario changes tied to declared drivers. Specialist of financial-statement-reconciliation.
 - [financial-statement-reconciliation](skills/financial-statement-reconciliation/SKILL.md): Reconcile reported financial statements, trace calculated ratios, and stress-test assumptions without inventing assurance or investment certainty.
+- [household-money-organisation](skills/household-money-organisation/SKILL.md): Organise personal or household money from the person's own figures: where it goes, a simple spending plan, bills and subscriptions, set-asides for known costs; never investment advice.
 
 ## games
 
@@ -117,6 +120,14 @@ For smaller bundled methods and their separate review/execution states, use the 
 
 - [eternities-hephaestus](skills/eternities-hephaestus/SKILL.md): Qualify model, runtime, hardware, and serving choices against matched quality, capacity, operational, privacy, license, and cost evidence.
 - [experiment-artifact-lineage](skills/experiment-artifact-lineage/SKILL.md): Verify model training checkpoint lineage, dataset splits and cached feature dependencies before reuse, resume, warm-start or reproducibility claims. Specialist of eternities-hephaestus.
+
+## personal
+
+- [everyday-option-comparison-and-purchase-decision](skills/everyday-option-comparison-and-purchase-decision/SKILL.md): Help a person choose between a few real options (a laptop, a flat, a plan, a contractor) using their own priorities, deal-breakers, dated sources and total cost.
+- [everyday-routine-and-habit-design](skills/everyday-routine-and-habit-design/SKILL.md): Design a small, specific everyday routine (exercise, sleep times, morning or evening routine) with a cue, less friction and a plan for misses; never medical advice.
+- [job-application-materials-and-interview-preparation](skills/job-application-materials-and-interview-preparation/SKILL.md): Tailor a CV or resume and cover letter to a specific role from the person's real experience, and prepare interview answers and practice, without inventing anything.
+- [trip-planning-and-travel-logistics](skills/trip-planning-and-travel-logistics/SKILL.md): Plan a trip or holiday around the travellers' dates, budget, pace and needs, with a day outline, logistics checked against official sources and booking left to the person.
+- [weekly-planning-and-life-admin](skills/weekly-planning-and-life-admin/SKILL.md): Plan a realistic personal week from commitments, chores, errands and paperwork, surfacing real deadlines and deferring the rest explicitly.
 
 ## release
 
@@ -152,10 +163,12 @@ For smaller bundled methods and their separate review/execution states, use the 
 
 - [eternities-chorus](skills/eternities-chorus/SKILL.md): Create evidence-led communication, editorial, community, measurement, and share-preview artifacts with identity and access intact.
 - [interpersonal-understanding-and-dialogue](skills/interpersonal-understanding-and-dialogue/SKILL.md): Clarify interpersonal meaning and prepare respectful dialogue by separating observed evidence from tentative interpretations.
+- [personal-outreach-and-introductions](skills/personal-outreach-and-introductions/SKILL.md): Draft one-to-one outreach (cold email, networking note, favour or introduction request, guest pitch) and polite follow-ups that are short, specific and easy to decline.
 
 ## writing
 
 - [docx-package-redline-and-render-verification](skills/docx-package-redline-and-render-verification/SKILL.md): Edit DOCX packages with minimal relationship-safe changes and verify review markup, package integrity, external targets, and rendered pagination. Specialist of eternities-logos.
 - [eternities-logos](skills/eternities-logos/SKILL.md): Create precise technical, editorial, documentation, reporting, narrative, extraction, and structural-review artifacts from supplied evidence.
 - [narrative-structure-and-revision](skills/narrative-structure-and-revision/SKILL.md): Write and revise fiction through particular desires, scene turns, voice and imagery, preserving canon, reader promise, and consequential interactive states. Specialist of eternities-logos.
+- [personal-occasion-writing](skills/personal-occasion-writing/SKILL.md): Write toasts, speeches, eulogies, cards, thank-you notes, apologies and personal letters from the person's own memories, sized to the occasion. Specialist of eternities-logos.
 - [voice-style-calibration](skills/voice-style-calibration/SKILL.md): Infer and apply an evidence-based written voice across contexts while preserving meaning, attribution, and register distinctions. Specialist of eternities-logos.

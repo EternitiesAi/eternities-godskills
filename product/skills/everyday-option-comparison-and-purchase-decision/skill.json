@@ -1,0 +1,49 @@
+{
+  "id": "everyday-option-comparison-and-purchase-decision",
+  "category": "personal",
+  "summary": "Help a person choose between a few real options (a laptop, a flat, a plan, a contractor) using their own priorities, deal-breakers, dated sources and total cost.",
+  "triggers": [
+    "should I buy this or that",
+    "compare options before I buy or rent",
+    "choose between apartments flats or houses to rent",
+    "which laptop phone or car should I get",
+    "compare quotes from contractors or tradespeople",
+    "repair or replace an appliance"
+  ],
+  "antiTriggers": [
+    "which stocks should i buy",
+    "investment advice",
+    "choose a supplier for my company"
+  ],
+  "taskTypes": [
+    "research",
+    "plan",
+    "verify"
+  ],
+  "related": [
+    "vendor-evaluation-and-exit-planning",
+    "household-money-organisation",
+    "eternities-oracle"
+  ],
+  "resources": [
+    "references/comparison-worksheets.md"
+  ],
+  "maturity": "instruction-reviewed",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "product/skills/vendor-evaluation-and-exit-planning/SKILL.md",
+      "note": "First-party method. Its separation of mandatory requirements from weighed preferences and comparable total cost informed the everyday version; no business procurement steps imported."
+    },
+    {
+      "kind": "authoring",
+      "source": "artifacts/universal-lunari-pack-20261102/authoring-ledger.md",
+      "note": "Original method written for the universal Lunari pack on 2026-11-02 by Claude Opus 5.5. No third-party prose copied. No decision-quality outcome is claimed."
+    },
+    {
+      "kind": "instruction-review",
+      "source": "artifacts/universal-lunari-pack-20261102/review.md",
+      "note": "SHA-256 d9c36ef2a72afef35f1c5b771e09b64ad02bb67847e00a17f6cbb4110dd9da67. Independent document review by a separate Claude Haiku 5.5 agent that did not author the method; findings and repairs recorded there. Not a founder review, an agent exercise or performance qualification."
+    }
+  ]
+}

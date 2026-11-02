@@ -1,0 +1,375 @@
+{
+  "schema": "eternities-godskills-addition-transition-v1",
+  "id": "universal-lunari-pack-20261102-v1",
+  "note": "The ten everyday skills added on branch universal/lunari-pack-20261102, as exact normalized catalog records. Historical projections remove exactly these records before comparing with older gold. Any change to these skills changes this fixture and its pinned digest in usefulness-historical-compatibility.mjs.",
+  "added": [
+    {
+      "id": "everyday-option-comparison-and-purchase-decision",
+      "category": "personal",
+      "summary": "Help a person choose between a few real options (a laptop, a flat, a plan, a contractor) using their own priorities, deal-breakers, dated sources and total cost.",
+      "triggers": [
+        "should I buy this or that",
+        "compare options before I buy or rent",
+        "choose between apartments flats or houses to rent",
+        "which laptop phone or car should I get",
+        "compare quotes from contractors or tradespeople",
+        "repair or replace an appliance"
+      ],
+      "antiTriggers": [
+        "which stocks should i buy",
+        "investment advice",
+        "choose a supplier for my company"
+      ],
+      "taskTypes": [
+        "research",
+        "plan",
+        "verify"
+      ],
+      "related": [
+        "eternities-oracle",
+        "household-money-organisation",
+        "vendor-evaluation-and-exit-planning"
+      ],
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/everyday-option-comparison-and-purchase-decision/SKILL.md",
+      "entrypointSha256": "5f4f81b3bc91d862d71b6c447476fc125e6f77de128a7d2951d4be2cd004c31c",
+      "resources": [
+        {
+          "path": "skills/everyday-option-comparison-and-purchase-decision/references/comparison-worksheets.md",
+          "sha256": "03ed6b1d1753c59b65c70d1ac948e20f6cd40659e88d29f2e3912dc36f7f029e"
+        }
+      ]
+    },
+    {
+      "id": "everyday-routine-and-habit-design",
+      "category": "personal",
+      "summary": "Design a small, specific everyday routine (exercise, sleep times, morning or evening routine) with a cue, less friction and a plan for misses; never medical advice.",
+      "triggers": [
+        "build a workout or exercise routine I can stick to",
+        "fix my sleep schedule and go to bed earlier",
+        "morning routine or evening routine",
+        "build a daily habit and stop a bad habit",
+        "move more walk more and sit less",
+        "keep a routine going after missing a day"
+      ],
+      "antiTriggers": [
+        "diagnose my symptoms",
+        "medication dose",
+        "calorie target for weight loss",
+        "treatment plan for my condition"
+      ],
+      "taskTypes": [
+        "plan",
+        "create"
+      ],
+      "related": [
+        "self-directed-learning-plan",
+        "weekly-planning-and-life-admin"
+      ],
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/everyday-routine-and-habit-design/SKILL.md",
+      "entrypointSha256": "a43a62ff6b3abaf79496c887ee4c2ebe481f3035594465b4405c81a7771039bd",
+      "resources": [
+        {
+          "path": "skills/everyday-routine-and-habit-design/references/routine-examples.md",
+          "sha256": "75ab7263aa07a17a7e4c5358b44a448adf4d236c1b0316f3175ef8627384350e"
+        }
+      ]
+    },
+    {
+      "id": "household-money-organisation",
+      "category": "finance",
+      "summary": "Organise personal or household money from the person's own figures: where it goes, a simple spending plan, bills and subscriptions, set-asides for known costs; never investment advice.",
+      "triggers": [
+        "where does my money go every month",
+        "make a simple household budget or spending plan",
+        "keep track of bills subscriptions and due dates",
+        "save up for a holiday deposit or known cost",
+        "split shared bills with my partner or housemates",
+        "personal money is a mess and I want to get organised"
+      ],
+      "antiTriggers": [
+        "which stocks should i buy",
+        "investment advice",
+        "company cash flow forecast",
+        "file my tax return"
+      ],
+      "taskTypes": [
+        "plan",
+        "verify",
+        "communicate"
+      ],
+      "related": [
+        "cashflow-forecast-scenario-integrity",
+        "everyday-option-comparison-and-purchase-decision",
+        "weekly-planning-and-life-admin"
+      ],
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/household-money-organisation/SKILL.md",
+      "entrypointSha256": "751d77c86954d067850fdf14428832c22e6509c98f2deddc9346709f4bb1741b",
+      "resources": [
+        {
+          "path": "skills/household-money-organisation/references/money-worksheets.md",
+          "sha256": "a364136ff7974585a4ec83c585b5cdb89a7fd84c0d4250f191042c16af166119"
+        }
+      ]
+    },
+    {
+      "id": "image-generation-brief-and-iteration",
+      "category": "design",
+      "summary": "Turn what a person wants to see into a clear image-generator brief and improve results one change at a time, with rights, likeness and honesty checks.",
+      "triggers": [
+        "make a picture or illustration with an image generator",
+        "write a prompt for an AI image",
+        "image for a birthday card invitation or poster",
+        "the generated image isn't what I wanted how do I fix it",
+        "create a character or scene illustration",
+        "cover image or profile picture made with ai"
+      ],
+      "antiTriggers": [
+        "deepfake",
+        "fake photo of a real person",
+        "copy this artist's style exactly"
+      ],
+      "taskTypes": [
+        "create",
+        "verify"
+      ],
+      "related": [
+        "imaginative-concept-development",
+        "measured-paid-creative-iteration",
+        "scene-continuity-and-coverage"
+      ],
+      "specializes": "eternities-muse",
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/image-generation-brief-and-iteration/SKILL.md",
+      "entrypointSha256": "8c9b5a68aaf72cfba3acf5858b47e4d9b300286651aac8dc5bf24bdbee45ce22",
+      "resources": [
+        {
+          "path": "skills/image-generation-brief-and-iteration/references/brief-patterns.md",
+          "sha256": "04b752a5bbabef03739ab8712f20c36258a01e9f825f8f058d5da64231af2285"
+        }
+      ]
+    },
+    {
+      "id": "job-application-materials-and-interview-preparation",
+      "category": "personal",
+      "summary": "Tailor a CV or resume and cover letter to a specific role from the person's real experience, and prepare interview answers and practice, without inventing anything.",
+      "triggers": [
+        "rewrite or tailor my cv or resume for a job",
+        "write a cover letter for a job application",
+        "prepare for a job interview and practise answers",
+        "mock interview with feedback",
+        "answer application questions for a job or course",
+        "update my professional profile for job hunting"
+      ],
+      "antiTriggers": [
+        "screen candidates for my company",
+        "make up experience",
+        "employment law advice"
+      ],
+      "taskTypes": [
+        "create",
+        "plan",
+        "communicate"
+      ],
+      "related": [
+        "personal-outreach-and-introductions",
+        "structured-hiring-evaluation",
+        "voice-style-calibration"
+      ],
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/job-application-materials-and-interview-preparation/SKILL.md",
+      "entrypointSha256": "b431066dcb7628bd967828facd53b6770589455737d53fe5034278b89549812a",
+      "resources": [
+        {
+          "path": "skills/job-application-materials-and-interview-preparation/references/application-checklists.md",
+          "sha256": "db8f7c3e515e956812b8649efb17c1256b91fcbc63c45f4198335c6bd30fc34a"
+        }
+      ]
+    },
+    {
+      "id": "personal-occasion-writing",
+      "category": "writing",
+      "summary": "Write toasts, speeches, eulogies, cards, thank-you notes, apologies and personal letters from the person's own memories, sized to the occasion.",
+      "triggers": [
+        "write a wedding toast or best man maid of honour speech",
+        "write a eulogy or memorial speech for a funeral",
+        "birthday retirement or leaving speech",
+        "card message thank you note or condolence note",
+        "write an apology letter to a friend or family member",
+        "personal letter for a special occasion"
+      ],
+      "antiTriggers": [
+        "fiction chapter or short story",
+        "marketing or brand copy",
+        "impersonate a real person"
+      ],
+      "taskTypes": [
+        "create",
+        "communicate"
+      ],
+      "related": [
+        "interpersonal-understanding-and-dialogue",
+        "narrative-structure-and-revision",
+        "voice-style-calibration"
+      ],
+      "specializes": "eternities-logos",
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/personal-occasion-writing/SKILL.md",
+      "entrypointSha256": "839c447e385831bc8c7407dada9c20c65d2089a77024d60d8885c0915eb603db",
+      "resources": [
+        {
+          "path": "skills/personal-occasion-writing/references/occasion-notes.md",
+          "sha256": "d2b1921605e25c32deb590b2f3cc9ad86fae8856d1b896f74a980ee6c2e67599"
+        }
+      ]
+    },
+    {
+      "id": "personal-outreach-and-introductions",
+      "category": "social",
+      "summary": "Draft one-to-one outreach (cold email, networking note, favour or introduction request, guest pitch) and polite follow-ups that are short, specific and easy to decline.",
+      "triggers": [
+        "write a cold email to someone I don't know",
+        "ask someone for advice a favour or a quick call",
+        "pitch myself as a podcast guest or speaker",
+        "ask a contact for an introduction",
+        "follow up when someone never replied to my email",
+        "networking message to reconnect with a former colleague"
+      ],
+      "antiTriggers": [
+        "bulk email campaign",
+        "mass outreach automation",
+        "pretend to be someone else"
+      ],
+      "taskTypes": [
+        "create",
+        "communicate"
+      ],
+      "related": [
+        "eternities-agora",
+        "interpersonal-understanding-and-dialogue",
+        "job-application-materials-and-interview-preparation",
+        "voice-style-calibration"
+      ],
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/personal-outreach-and-introductions/SKILL.md",
+      "entrypointSha256": "c54cf9f6c122c3ab5962712b05383763e4fc65b2072d18f92c91be7e72edaec9",
+      "resources": [
+        {
+          "path": "skills/personal-outreach-and-introductions/references/outreach-examples.md",
+          "sha256": "6a80872d42f0b684397dcd3fb1e185ad11a50c8fdc37a55be975bd8e3679861d"
+        }
+      ]
+    },
+    {
+      "id": "self-directed-learning-plan",
+      "category": "education",
+      "summary": "Help one person learn a skill, language or subject by themselves with an observable goal, a realistic weekly plan, recall and spaced practice, and progress checks.",
+      "triggers": [
+        "teach myself a language on my own",
+        "teach myself a new skill or hobby",
+        "study plan for learning by myself",
+        "pick up an instrument drawing or cooking by myself",
+        "self study for an exam with practice and review",
+        "keep forgetting what I studied and want to remember it"
+      ],
+      "antiTriggers": [
+        "lesson plan for my class",
+        "guaranteed fluency",
+        "professional certification requirements"
+      ],
+      "taskTypes": [
+        "plan",
+        "create",
+        "verify"
+      ],
+      "related": [
+        "everyday-routine-and-habit-design",
+        "evidence-linked-learning-design"
+      ],
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/self-directed-learning-plan/SKILL.md",
+      "entrypointSha256": "6020d942201863d68b4bdc62bea090bd0e686b9ac4ce9272af248b9f947c184e",
+      "resources": [
+        {
+          "path": "skills/self-directed-learning-plan/references/practice-design.md",
+          "sha256": "e069af7ab6cdd0948a28e7bfbe7f59166be83e710a4327de9fb95f193dc14601"
+        }
+      ]
+    },
+    {
+      "id": "trip-planning-and-travel-logistics",
+      "category": "personal",
+      "summary": "Plan a trip or holiday around the travellers' dates, budget, pace and needs, with a day outline, logistics checked against official sources and booking left to the person.",
+      "triggers": [
+        "plan a trip or holiday or weekend away",
+        "travel itinerary day by day for a city break",
+        "road trip or family trip plan on a budget",
+        "what do I need to sort out before travelling abroad",
+        "plan a group trip with friends",
+        "packing list and travel documents checklist"
+      ],
+      "antiTriggers": [
+        "do i qualify for this visa",
+        "immigration legal advice",
+        "book it for me without asking"
+      ],
+      "taskTypes": [
+        "plan",
+        "research",
+        "communicate"
+      ],
+      "related": [
+        "everyday-option-comparison-and-purchase-decision",
+        "household-money-organisation",
+        "weekly-planning-and-life-admin"
+      ],
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/trip-planning-and-travel-logistics/SKILL.md",
+      "entrypointSha256": "700f45188888f03d9349005bb47785fd651a4c9c404202e0a86293d6a7b660fc",
+      "resources": [
+        {
+          "path": "skills/trip-planning-and-travel-logistics/references/trip-templates.md",
+          "sha256": "31ceb257d347dca7483c5dd747cd8985cb158f62648903efa4e0bed1c6113267"
+        }
+      ]
+    },
+    {
+      "id": "weekly-planning-and-life-admin",
+      "category": "personal",
+      "summary": "Plan a realistic personal week from commitments, chores, errands and paperwork, surfacing real deadlines and deferring the rest explicitly.",
+      "triggers": [
+        "plan my week",
+        "too many chores errands and things to do",
+        "get on top of paperwork bills forms and renewals",
+        "personal to-do list prioritise what matters this week",
+        "fit tasks around work school and family commitments",
+        "life admin backlog I keep putting off"
+      ],
+      "antiTriggers": [
+        "company approval queue or team capacity planning",
+        "investment or tax advice",
+        "medical or mental health treatment"
+      ],
+      "taskTypes": [
+        "plan",
+        "communicate"
+      ],
+      "related": [
+        "everyday-routine-and-habit-design",
+        "household-money-organisation",
+        "long-horizon-work-continuity"
+      ],
+      "maturity": "instruction-reviewed",
+      "entrypoint": "skills/weekly-planning-and-life-admin/SKILL.md",
+      "entrypointSha256": "fc4d44b18fa07b52bdc1b2ffcc36f922e54c9ec629a1fdf704e4786b33fb654e",
+      "resources": [
+        {
+          "path": "skills/weekly-planning-and-life-admin/references/planning-patterns.md",
+          "sha256": "5e74a594d3e1e896e46f2e7797d262f1d0c079bc932a0e8c49546caef16695bc"
+        }
+      ]
+    }
+  ]
+}
