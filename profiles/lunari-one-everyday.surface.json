@@ -1,0 +1,47 @@
+{
+  "schema": "eternities-godskills-surface-profile-v1",
+  "name": "lunari-one-everyday",
+  "date": "2026-11-02",
+  "status": "proposed, not adopted; dom's lunari session reviews before Lunari One reads it",
+  "purpose": "Which Godskills Lunari One offers by default to everyday people. Surfacing means the host may list or suggest these first; every other skill in the pack stays findable through search, browse and inspect.",
+  "crewNote": "crew is a suggested owner inside Lunari One, not a binding route.",
+  "notAnInstallLock": "Unlike the *.lock.json profiles, this file links, installs and activates nothing, names no destination directory and grants no authority. A skill never grants authority; the host's own consent gates still apply to every action.",
+  "pack": {
+    "root": "product",
+    "skillCount": 103,
+    "releaseIdAtAuthoring": "see product/release.json on this branch; it changes with any pack byte"
+  },
+  "redistributionAudit": "docs/universal/REDISTRIBUTION-AUDIT-20261102.md",
+  "surface": [
+    {"id": "weekly-planning-and-life-admin", "crew": "raven", "reason": "plans a real week around chores, errands and paperwork, with deadlines surfaced"},
+    {"id": "personal-occasion-writing", "crew": "nova", "reason": "toasts, eulogies, cards and personal letters built only from the person's own memories"},
+    {"id": "self-directed-learning-plan", "crew": "atlas", "reason": "a realistic self-study plan with recall practice and progress checks"},
+    {"id": "everyday-routine-and-habit-design", "crew": "raven", "reason": "small exercise, sleep and daily routines, with health questions routed to professionals"},
+    {"id": "household-money-organisation", "crew": "raven", "reason": "see where money goes, bills and set-asides, never investment advice"},
+    {"id": "trip-planning-and-travel-logistics", "crew": "atlas", "reason": "trip outlines and logistics with entry rules sent to official sources"},
+    {"id": "job-application-materials-and-interview-preparation", "crew": "nova", "reason": "CVs, cover letters and interview practice without invented experience"},
+    {"id": "personal-outreach-and-introductions", "crew": "gen", "reason": "one-to-one outreach and follow-ups that are short and easy to decline"},
+    {"id": "image-generation-brief-and-iteration", "crew": "pixel", "reason": "turns what someone wants to see into a brief and improves it round by round, with likeness checks"},
+    {"id": "everyday-option-comparison-and-purchase-decision", "crew": "atlas", "reason": "compare a few real options by the person's own priorities and total cost"},
+    {"id": "interpersonal-understanding-and-dialogue", "crew": "raven", "reason": "prepare a hard conversation by separating what happened from guesses about motives"},
+    {"id": "voice-style-calibration", "crew": "nova", "reason": "make writing sound like the person, from their own samples"},
+    {"id": "narrative-structure-and-revision", "crew": "nova", "reason": "fiction and story revision for people writing their own work"},
+    {"id": "imaginative-concept-development", "crew": "nova", "reason": "distinct ideas under constraints, kept separate from facts"},
+    {"id": "eternities-oracle", "crew": "atlas", "reason": "look something up properly, with sources and honest conclusions"},
+    {"id": "eternities-orpheus", "crew": "echo", "reason": "transcripts and timelines from audio the person supplies, such as voice memos"},
+    {"id": "jurisdiction-aware-contract-review", "crew": "raven", "reason": "read a lease or contract for obligations and dates, without giving legal conclusions"},
+    {"id": "venture-falsification-and-planning", "crew": "raven", "reason": "test a side-business idea cheaply before spending on it"},
+    {"id": "eternities-beacon", "crew": "gen", "reason": "small-business marketing and a landing page that converts, with truthful claims"},
+    {"id": "pricing-and-packaging-experimentation", "crew": "gen", "reason": "what to charge and how to package an offer, as a testable decision"},
+    {"id": "customer-support-triage-and-resolution", "crew": "raven", "reason": "small-business customer issues answered honestly and closed properly"},
+    {"id": "cashflow-forecast-scenario-integrity", "crew": "raven", "reason": "a small business's cash timing, kept separate from household money"}
+  ],
+  "pendingRightsCheck": [
+    {"id": "eternities-logos", "reason": "useful for documents and reports, but a bundled conditional method draws on six source identities its own metadata says are still held for rights and access review"},
+    {"id": "eternities-athena", "reason": "useful for checking a claim, but its prospective-comparison reference keeps unresolved rights and access holds on its pattern source"},
+    {"id": "eternities-chorus", "reason": "useful for social posts and community, but one pattern source (easedup/educator-skills) is recorded as license unresolved"},
+    {"id": "evidence-linked-learning-design", "reason": "useful for parents and tutors, but pattern sources include a CC-BY-SA-4.0 pack and packs recorded as license unresolved"},
+    {"id": "scene-continuity-and-coverage", "reason": "useful for creators storyboarding video, but its two pattern sources carry only license hints, not observed notices"}
+  ],
+  "notSurfaced": "All other skills in the pack: engineering, release, data, science, models, security and agent-workflow methods. They stay findable; Lunari One does not suggest them to everyday people by default."
+}
