@@ -1,0 +1,244 @@
+[
+ {
+  "q": "help me plan my week",
+  "ok": [
+   "weekly-planning-and-life-admin"
+  ],
+  "top": [
+   "weekly-planning-and-life-admin",
+   "self-directed-learning-plan",
+   "infrastructure-plan-apply-isolation"
+  ],
+  "hit": true
+ },
+ {
+  "q": "write a toast for my sister's wedding",
+  "ok": [
+   "personal-occasion-writing"
+  ],
+  "top": [
+   "personal-occasion-writing",
+   "eternities-logos",
+   "narrative-structure-and-revision"
+  ],
+  "hit": true
+ },
+ {
+  "q": "my landing page isn't converting",
+  "ok": [
+   "eternities-beacon",
+   "measured-paid-creative-iteration",
+   "user-research-and-usability-study"
+  ],
+  "top": [
+   "eternities-beacon",
+   "image-generation-brief-and-iteration",
+   "docx-package-redline-and-render-verification"
+  ],
+  "hit": true
+ },
+ {
+  "q": "i have a pile of paperwork and bills and don't know where to start",
+  "ok": [
+   "weekly-planning-and-life-admin",
+   "household-money-organisation"
+  ],
+  "top": [
+   "household-money-organisation",
+   "weekly-planning-and-life-admin",
+   "personal-outreach-and-introductions"
+  ],
+  "hit": true
+ },
+ {
+  "q": "i want to learn spanish on my own in six months",
+  "ok": [
+   "self-directed-learning-plan"
+  ],
+  "top": [
+   "self-directed-learning-plan",
+   "eternities-muse",
+   "everyday-option-comparison-and-purchase-decision"
+  ],
+  "hit": true
+ },
+ {
+  "q": "make me a workout routine i can actually stick to",
+  "ok": [
+   "everyday-routine-and-habit-design"
+  ],
+  "top": [
+   "everyday-routine-and-habit-design"
+  ],
+  "hit": true
+ },
+ {
+  "q": "where does all my money go every month",
+  "ok": [
+   "household-money-organisation"
+  ],
+  "top": [
+   "household-money-organisation",
+   "eternities-beacon",
+   "everyday-routine-and-habit-design"
+  ],
+  "hit": true
+ },
+ {
+  "q": "plan a 5 day trip to lisbon for two on a budget",
+  "ok": [
+   "trip-planning-and-travel-logistics"
+  ],
+  "top": [
+   "trip-planning-and-travel-logistics",
+   "semantic-implementation-diff",
+   "household-money-organisation"
+  ],
+  "hit": true
+ },
+ {
+  "q": "rewrite my cv for a marketing job",
+  "ok": [
+   "job-application-materials-and-interview-preparation"
+  ],
+  "top": [
+   "job-application-materials-and-interview-preparation",
+   "semantic-implementation-diff",
+   "eternities-beacon"
+  ],
+  "hit": true
+ },
+ {
+  "q": "i have an interview on friday, help me prepare",
+  "ok": [
+   "job-application-materials-and-interview-preparation"
+  ],
+  "top": [
+   "job-application-materials-and-interview-preparation",
+   "audio-dsp-integrity-review",
+   "memory-retention-and-recovery"
+  ],
+  "hit": true
+ },
+ {
+  "q": "write a cold email to a podcast host asking to be a guest",
+  "ok": [
+   "personal-outreach-and-introductions"
+  ],
+  "top": [
+   "personal-outreach-and-introductions",
+   "eternities-logos",
+   "narrative-structure-and-revision"
+  ],
+  "hit": true
+ },
+ {
+  "q": "they never replied to my email, how do i follow up",
+  "ok": [
+   "personal-outreach-and-introductions"
+  ],
+  "top": [
+   "personal-outreach-and-introductions",
+   "household-money-organisation",
+   "geospatial-coordinate-integrity"
+  ],
+  "hit": true
+ },
+ {
+  "q": "i need a picture of a fox reading in a library for my kid's birthday card",
+  "ok": [
+   "image-generation-brief-and-iteration"
+  ],
+  "top": [
+   "image-generation-brief-and-iteration",
+   "personal-occasion-writing",
+   "native-mobile-interaction-testing"
+  ],
+  "hit": true
+ },
+ {
+  "q": "should i buy the macbook air or the thinkpad",
+  "ok": [
+   "everyday-option-comparison-and-purchase-decision"
+  ],
+  "top": [
+   "everyday-option-comparison-and-purchase-decision",
+   "bounded-parametric-design-iteration",
+   "fp-ts-functional-refactoring"
+  ],
+  "hit": true
+ },
+ {
+  "q": "i need to talk to my roommate about the dishes without a fight",
+  "ok": [
+   "interpersonal-understanding-and-dialogue"
+  ],
+  "top": [
+   "formula-preserving-workbook-engineering",
+   "narrative-structure-and-revision",
+   "agricultural-observation-and-trial"
+  ],
+  "hit": false
+ },
+ {
+  "q": "write a eulogy for my grandfather",
+  "ok": [
+   "personal-occasion-writing"
+  ],
+  "top": [
+   "personal-occasion-writing",
+   "eternities-logos",
+   "narrative-structure-and-revision"
+  ],
+  "hit": true
+ },
+ {
+  "q": "help me write the first chapter of my fantasy novel",
+  "ok": [
+   "narrative-structure-and-revision"
+  ],
+  "top": [
+   "eternities-logos",
+   "eternities-daedalus",
+   "narrative-structure-and-revision"
+  ],
+  "hit": true
+ },
+ {
+  "q": "what should i charge for my freelance design work",
+  "ok": [
+   "pricing-and-packaging-experimentation",
+   "eternities-beacon"
+  ],
+  "top": [
+   "bounded-parametric-design-iteration",
+   "image-generation-brief-and-iteration",
+   "api-contract-design-and-evolution"
+  ],
+  "hit": false
+ },
+ {
+  "q": "i keep going to bed at 2am and want to fix my sleep",
+  "ok": [
+   "everyday-routine-and-habit-design"
+  ],
+  "top": [
+   "everyday-routine-and-habit-design",
+   "image-generation-brief-and-iteration",
+   "household-money-organisation"
+  ],
+  "hit": true
+ },
+ {
+  "q": "compare three apartments i'm looking at",
+  "ok": [
+   "everyday-option-comparison-and-purchase-decision"
+  ],
+  "top": [
+   "everyday-option-comparison-and-purchase-decision",
+   "counterbalanced-agent-evaluation",
+   "agricultural-observation-and-trial"
+  ],
+  "hit": true
+ }
+]

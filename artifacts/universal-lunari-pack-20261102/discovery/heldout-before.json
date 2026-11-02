@@ -1,0 +1,94 @@
+[
+ {
+  "q": "my week is a total mess, i keep forgetting the bins and the dentist. can you lay out the next seven days so the chores actually fit in",
+  "ok": null,
+  "top": [
+   "vendor-evaluation-and-exit-planning",
+   "eternities-agora",
+   "eternities-hephaestus"
+  ],
+  "hit": null
+ },
+ {
+  "q": "need something to say at my dad's 70th on saturday. nothing cheesy, just something true about him",
+  "ok": null,
+  "top": [],
+  "hit": null
+ },
+ {
+  "q": "i want to start speaking spanish before we go away in march, but i don't want classes. just me, at home, in the evenings",
+  "ok": null,
+  "top": [
+   "experiment-artifact-lineage",
+   "eternities-beacon",
+   "narrative-structure-and-revision"
+  ],
+  "hit": null
+ },
+ {
+  "q": "i go to bed around 2am every night and want to get to sleep earlier without feeling wrecked the next day, how do i wind down",
+  "ok": null,
+  "top": [
+   "eternities-atlas",
+   "eternities-beacon",
+   "evidence-linked-learning-design"
+  ],
+  "hit": null
+ },
+ {
+  "q": "too many direct debits and subscriptions coming out of the account, i never know what's due when. help me get a handle on it",
+  "ok": null,
+  "top": [
+   "eternities-agora",
+   "eternities-chorus",
+   "customer-support-triage-and-resolution"
+  ],
+  "hit": null
+ },
+ {
+  "q": "me and my sister have four days free in may and nothing booked, somewhere warm, not too pricey. what would you do",
+  "ok": null,
+  "top": [
+   "audio-dsp-integrity-review",
+   "memory-retention-and-recovery",
+   "experiment-artifact-lineage"
+  ],
+  "hit": null
+ },
+ {
+  "q": "i've been out of work for a year and my last job was stacking shelves. i need to look like i can do office work now, where do i start",
+  "ok": null,
+  "top": [
+   "experiment-artifact-lineage",
+   "product-discovery-and-prioritization",
+   "counterbalanced-agent-evaluation"
+  ],
+  "hit": null
+ },
+ {
+  "q": "haven't spoken to an old college mate in ages and want to ask if he'd put in a word at his firm. how do i ask without it being weird",
+  "ok": null,
+  "top": [
+   "formula-preserving-workbook-engineering",
+   "narrative-structure-and-revision",
+   "agricultural-observation-and-trial"
+  ],
+  "hit": null
+ },
+ {
+  "q": "can you make a picture of my dog dressed as a knight, like an old oil painting in a gold frame",
+  "ok": null,
+  "top": [],
+  "hit": null
+ },
+ {
+  "q": "should i buy a second hand car outright or lease a new one? i only drive about 10k miles a year",
+  "ok": null,
+  "top": [
+   "bounded-parametric-design-iteration",
+   "app-store-discovery-experiments",
+   "interface-localization-and-bidirectionality"
+  ],
+  "hit": null
+ }
+]
