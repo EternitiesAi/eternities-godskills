@@ -32,7 +32,7 @@
     {
       "kind": "pattern-reference",
       "source": "provenance/public-citations-20261102.jsonl#public-gollwitzer-implementation-intentions",
-      "note": "Implementation intentions concept (Gollwitzer 1999, American Psychologist; Gollwitzer and Sheeran 2006 meta-analysis). Cited as a concept from the published literature; not retrieved for this authoring, no text copied, effect presented as variable."
+      "note": "Implementation intentions concept (Gollwitzer 1999, American Psychologist; Gollwitzer and Sheeran 2006 meta-analysis). Cited as a concept; no text copied. The meta-analysis (Advances in Experimental Social Psychology 38, 69-119, doi 10.1016/S0065-2601(06)38002-1) reports d = .65 across 94 tests, checked 2026-11-02 against its repository record and secondary summaries. Domain subgroup figures were not checked, and a 2024 meta-analysis (Sheeran, Listrom and Gollwitzer, 642 tests) finds the effect depends on plan format and motivation, so the method presents the effect as variable."
     },
     {
       "kind": "pattern-reference",

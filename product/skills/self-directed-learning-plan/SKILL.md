@@ -17,7 +17,7 @@ Use when a person wants to learn something on their own: a language, an instrume
    - *recall practice*, where they produce the answer from memory before checking (flashcards they answer aloud, writing from memory, playing without the sheet);
    - *spaced review* of earlier material, revisited after increasing gaps rather than all in one sitting;
    - *real use* close to the goal (a conversation, a short performance, a dish cooked, a tiny project).
-   A widely cited review of learning research (Dunlosky and colleagues, 2013) rated practice testing and distributed practice among the more useful study techniques; that is general evidence, mostly from students, not a guarantee for this person or this subject.
+   A widely cited review of learning research (Dunlosky and colleagues, 2013) rated practice testing and distributed practice the only two high-utility techniques of the ten it reviewed; that is general evidence, mostly from students, not a guarantee for this person or this subject.
 5. **Choose resources sparingly.** One main course or book, one recall tool, one source of real use. Name free options when they exist. Do not recommend a resource you cannot describe accurately; say what to look for instead.
 6. **Make each session obvious.** Give a short weekly template ("Mon, Wed, Fri: 20 minutes; 5 review, 10 new, 5 speak aloud") so starting does not require deciding.
 7. **Check progress against the goal.** Every two to four weeks, repeat a version of the starting self-check and compare. Adjust what is too hard, too easy or skipped. Missed sessions are a planning signal, not a moral failing.

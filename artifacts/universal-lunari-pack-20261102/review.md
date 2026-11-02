@@ -41,3 +41,9 @@ All ten: accept-with-repairs. None rejected. The reviewer did not verify the Dun
 - Trigger wording changed to keep existing discovery tests passing: weekly planning no longer says "next few days"; routine design says "missing a day"; outreach says "former colleague"; the learning plan's triggers no longer use the bare word "learn" (it moved to the summary), which had pushed product discovery out of a protected top three.
 - The two literature citations and the two WHO pointers moved from `provenance/source-ledger.jsonl` to `provenance/public-citations-20261102.jsonl`; the source ledger is reserved for certified warehouse records.
 - Whether those metadata changes alter any finding above was not re-checked by the reviewer.
+
+## citation check, 2026-11-02 (lunari session)
+
+- Dunlosky et al. 2013: checked against the Association for Psychological Science release on the monograph. Of ten techniques, practice testing and distributed practice were the only two rated high utility. The skill now says that.
+- Gollwitzer and Sheeran 2006: checked against the paper's repository record and secondary summaries: d = .65 across 94 tests (Advances in Experimental Social Psychology 38, 69-119). The skill now gives that figure, and cites the 2024 meta-analysis of 642 tests showing the effect depends on plan format and motivation. Domain subgroup figures are still not checked, and the skill doesn't state any.
+- Neither full paper was read. The authoring ledger's "not retrieved" entries describe the authoring pass, not this check.

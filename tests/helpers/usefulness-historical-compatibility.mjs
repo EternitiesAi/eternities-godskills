@@ -13,7 +13,7 @@ const revision = JSON.parse(bytes);
 // (compared by full value, including entrypoint and resource hashes) before any
 // older projection runs. Live discovery still uses the unprojected catalog.
 const universalBytes = readFileSync(new URL('./universal-lunari-pack-20261102-v1.json', import.meta.url));
-assert.equal(digest(universalBytes), 'c66b8abde9cfd9c179ffe64953b65d027d9b98d7ddb40248409d5b6efa19c7e4',
+assert.equal(digest(universalBytes), 'd3a9c45553f15cf2659ee7d28dfa28d3ee6ba17a75913e4df1874f149dcc938c',
   'Named universal-lunari-pack-20261102 addition fixture drifted');
 const universal = JSON.parse(universalBytes);
 export const universalLunariPack20261102SkillIds = universal.added.map(skill => skill.id);

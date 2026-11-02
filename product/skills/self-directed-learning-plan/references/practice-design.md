@@ -31,7 +31,7 @@ These patterns apply recall and spacing to common kinds of learning. They are st
 
 ## Source note
 
-The general claim that practice testing and distributed practice rank among the more useful study techniques comes from a published review of learning-technique research (Dunlosky and colleagues, 2013, Psychological Science in the Public Interest). It summarises many studies of mostly students and verbal or factual material; transfer to every skill and person is not established.
+The general claim comes from a published review of learning-technique research (Dunlosky and colleagues, 2013, Psychological Science in the Public Interest): of ten techniques, practice testing and distributed practice were the only two rated high utility, and the authors note the evidence is limited in some respects. It summarises many studies of mostly students and verbal or factual material; transfer to every skill and person is not established.
 
 ## Worked example (synthetic)
 

@@ -32,7 +32,7 @@
     {
       "kind": "pattern-reference",
       "source": "provenance/public-citations-20261102.jsonl#public-dunlosky-2013-learning-techniques",
-      "note": "General finding that practice testing and distributed practice rank among the more useful study techniques, from Dunlosky et al. 2013 (Psychological Science in the Public Interest, doi 10.1177/1529100612453266). Cited as a concept from the published review; the page was not retrieved for this authoring and no text was copied. The finding is presented as general evidence, not a guarantee for a person."
+      "note": "General finding that practice testing and distributed practice rank among the more useful study techniques, from Dunlosky et al. 2013 (Psychological Science in the Public Interest, doi 10.1177/1529100612453266). Cited as a concept from the published review; no text was copied. Checked 2026-11-02 against the Association for Psychological Science's release on the monograph: of ten techniques, practice testing and distributed practice were the only two rated high utility. The finding is presented as general evidence, not a guarantee for a person."
     },
     {
       "kind": "authoring",

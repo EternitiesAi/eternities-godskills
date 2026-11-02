@@ -72,7 +72,7 @@
       "resources": [
         {
           "path": "skills/everyday-routine-and-habit-design/references/routine-examples.md",
-          "sha256": "75ab7263aa07a17a7e4c5358b44a448adf4d236c1b0316f3175ef8627384350e"
+          "sha256": "ef47dce0ac9d9c5e53de036e1359adad99a7398758224ee291c38ff038022998"
         }
       ]
     },
@@ -290,11 +290,11 @@
       ],
       "maturity": "instruction-reviewed",
       "entrypoint": "skills/self-directed-learning-plan/SKILL.md",
-      "entrypointSha256": "6020d942201863d68b4bdc62bea090bd0e686b9ac4ce9272af248b9f947c184e",
+      "entrypointSha256": "1a347208c195f6fb0946941d6299a45f6b9aec04e3890542099d2161f0a01f33",
       "resources": [
         {
           "path": "skills/self-directed-learning-plan/references/practice-design.md",
-          "sha256": "e069af7ab6cdd0948a28e7bfbe7f59166be83e710a4327de9fb95f193dc14601"
+          "sha256": "29dd0faedf039bd68f8ca08b70f844a71b37fc332a52a6183bbc908bad75a60a"
         }
       ]
     },
