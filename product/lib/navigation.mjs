@@ -53,7 +53,11 @@ export async function inspectSkill(root,catalog,id){
   }
   const bytes=await readFile(file);
   check(createHash('sha256').update(bytes).digest('hex')===skill.entrypointSha256,'Skill entrypoint changed after validation');
+  return inspectionRecord(skill,bytes.toString('utf8'));
+}
+
+export function inspectionRecord(skill,content){
   return {...envelope('eternities-godskills-inspection-v1'),skill:brief(skill),
-    content:bytes.toString('utf8'),resources:skill.resources.map(resource=>({...resource})),
+    content,resources:skill.resources.map(resource=>({...resource})),
     guidance:'Read the complete entrypoint, check task fit, and open only needed references. Related IDs are suggestions; nothing is selected or activated.'};
 }

@@ -35,8 +35,10 @@ test("corpus refinery foundation certifies honest all-source coverage", async ()
   const reviews = jsonLines(reviewText);
 
   assert.equal(packageJson.name, "@eternities/skills");
-  // Current product branding; the historical foundation receipts below remain frozen.
-  assert.match(readme, /^# Eternities Godskills$/m);
+  // Renaissance uses a shorter repository heading. The portable pack keeps
+  // the full name and the foundation receipts below retain their exact hashes.
+  assert.match(readme, /^# GODSKILLS\r?\n/);
+  assert.match(await text("product/README.md"), /^# Eternities Godskills\r?\n/);
   assert.equal(certification.schemaVersion, 1);
   assert.equal(certification.status, "certified-foundation");
   assert.deepEqual(certification.criticalFailures, []);

@@ -1,0 +1,56 @@
+{
+  "id": "parallel-agent-integration",
+  "category": "agent-workflows",
+  "summary": "Coordinate independent agent assignments using explicit file ownership, versioned interfaces and integration tests on the combined changes.",
+  "triggers": [
+    "coordinate parallel agents across worktrees",
+    "split work among multiple coding agents",
+    "merge subagent contributions with shared contracts",
+    "agent handoff integration conflicts ownership",
+    "verify parallel work together"
+  ],
+  "antiTriggers": [
+    "routine solo implementation",
+    "one dependency chain with no independent tasks",
+    "request to explain concurrency",
+    "ordinary Git merge with no task coordination"
+  ],
+  "taskTypes": [
+    "plan",
+    "orchestrate",
+    "verify",
+    "recover"
+  ],
+  "specializes": "eternities-forge",
+  "related": [
+    "git-change-integration-and-recovery",
+    "long-horizon-work-continuity",
+    "tool-call-replay-and-recovery"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md",
+      "note": "Independent failures can be investigated separately when their inputs and state do not overlap."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md",
+      "note": "An isolated checkout can separate file changes without separating services or other external effects."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
+      "note": "Require fresh verification at the stage for which success is claimed."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/parallel-agent-integration/",
+      "note": "Defines a shared-state ownership check and invalidation of evidence after integration. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

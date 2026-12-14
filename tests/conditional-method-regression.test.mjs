@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { projectBeforeAtlasSuppliedDataRevision } from './helpers/atlas-discovery-revision.mjs';
 import { projectBeforeArcadiaAssetRevision, assetIntegrationResource } from './helpers/arcadia-asset-revision.mjs';
 import { projectBeforeCohesiveProduct20261015, assertSelectedDirectoryEvolution, maintainedTestCommand } from './helpers/nietzsche-historical-compatibility.mjs';
-import { projectCatalogBeforeUsefulnessRelease20261016, projectDirectoryBeforeUsefulnessRelease20261016, universalLunariPack20261102SkillIds } from './helpers/usefulness-historical-compatibility.mjs';
+import { projectCatalogBeforeUsefulnessRelease20261016, projectDirectoryBeforeUsefulnessRelease20261016, universalLunariPack20261102SkillIds, renaissanceSkillIds } from './helpers/usefulness-historical-compatibility.mjs';
 
 const testDirectory = dirname(fileURLToPath(import.meta.url));
 const productRoot = resolve(
@@ -557,6 +557,6 @@ test("frozen candidate validates locally without executing its scenarios", async
   assert.equal(releaseManifest.schema, "eternities-godskills-release-v1");
   assert.equal(validation.releaseId, releaseManifest.releaseId);
   assert.equal(validation.skillCount, releaseManifest.skillCount);
-  // The live release also carries the ten declared universal-lunari-pack-20261102 additions.
-  assert.equal(releaseManifest.skillCount, 68 + admittedAdditionIds.length + universalLunariPack20261102SkillIds.length);
+  // Both later additions are pinned to complete normalized catalog records.
+  assert.equal(releaseManifest.skillCount, 68 + admittedAdditionIds.length + universalLunariPack20261102SkillIds.length + renaissanceSkillIds.length);
 });

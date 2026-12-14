@@ -3,6 +3,26 @@
 A portable library of practical methods for AI agents: engineering, research,
 design, science, games, writing, operations, marketing, audio, and more.
 
+## Complete agent library
+
+This pack includes **115 native methods plus 328 complete curated upstream
+skills from 40 repositories**. Imported methods retain useful references,
+helpers, source identities and notices. Read [AGENT-LIBRARY.md](AGENT-LIBRARY.md)
+for unified discovery, exact-version reads, host profiles and private learning.
+
+```sh
+node bin/godskills.mjs library
+node bin/godskills.mjs resolve "the actual task" --budget 6000
+node bin/godskills.mjs context "the actual task" --format markdown
+node bin/godskills.mjs mcp
+```
+
+The older 96-entry registry is a separate directory of source references.
+The full export and runtime installation include the new source library.
+The native-loader installation below exposes the **115 native folders**;
+use MCP or the unified runtime to retrieve all 443 methods without adding
+hundreds of descriptions to every prompt. No source helper runs at installation.
+
 ## Start here
 
 1. Start with [the short capability map](START-HERE.md), browse one domain, or search for the current task. The [full skill directory](INDEX.md) and [selected smaller-method directory](METHODS.v1.md) are available when needed; do not load the whole catalog by default.
@@ -136,8 +156,10 @@ versions into the named backup. It writes a durable installation journal and
 verifies the installed files. It does not edit global agent instructions, enable
 tasks, install dependencies, call providers, or alter model settings. An existing
 backup directory is refused. Do not run concurrent installers against one target.
-Automated installation exposes all skills in this pack; for a subset, use the manual
-folder-copy path described above and preserve its referenced resources.
+Automated installation exposes all 115 native skill folders by default. Add
+`--skills id-one,id-two` to install only an explicit subset; complete referenced
+resources are retained and the runtime keeps the full verified pack for discovery.
+The manual folder-copy path also remains available.
 An existing runtime directory must already be an intact Godskills pack; the
 installer will not replace an unrelated folder or a modified runtime snapshot.
 
@@ -155,6 +177,9 @@ or application reload. File installation alone does not prove UI discovery.
 
 ## What the evidence means
 
+- **Authored:** a new first-party method with source provenance and package
+  validation, awaiting a separately recorded instruction review. This is the
+  initial state of the twelve Renaissance additions.
 - **Instruction-reviewed:** the established skill route has been rewritten and
   reviewed for its documented scope. This is the default skill-level maturity
   label of this release. A method explicitly marked DRAFT remains a proposal
@@ -187,11 +212,11 @@ identity excludes checkout paths and timestamps. A hash proves consistency with
 the manifest, not publisher authenticity. Distribute through a trusted channel or
 pin a separately obtained release ID when authenticity matters.
 
-Discovery, eligibility, selection, and activation are separate operations. This
-library returns metadata only: `authority: none`, `activation: none`. A host may
-apply its own risk and resource policies, but must not infer permission from a
-match score. Legacy Godagents protocols and frozen receipts are not silently
-replaced by this versioned catalog.
+Discovery, eligibility, selection, and activation are separate operations.
+Search returns metadata. Inspection and composition can return complete
+entrypoints. Results carry `authority: none` and `activation: none`. The host
+applies its own risk and resource policies. A match score grants no permission.
+Legacy Godagents protocols and frozen receipts retain their original scope.
 
 `skill.json` retains provenance relationships. Independent rewriting does not
 automatically remove upstream obligations. Do not redistribute upstream source

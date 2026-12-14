@@ -1,0 +1,59 @@
+{
+  "id": "mcp-tool-contract-and-conformance",
+  "category": "automation",
+  "summary": "Build an MCP connector around a specific action and verify capability discovery, input and output schemas, authorization and error handling.",
+  "triggers": [
+    "design an MCP server tool contract",
+    "test model context protocol tools list and call",
+    "validate MCP structuredContent outputSchema",
+    "debug MCP connector discovery and capability negotiation",
+    "build MCP integration conformance tests"
+  ],
+  "antiTriggers": [
+    "use an already configured tool for its normal task",
+    "generic REST API versioning",
+    "review a package license only"
+  ],
+  "taskTypes": [
+    "plan",
+    "build",
+    "verify"
+  ],
+  "specializes": "eternities-hermes",
+  "related": [
+    "api-contract-design-and-evolution",
+    "structured-output-contracts",
+    "tool-call-replay-and-recovery"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/SKILL.md",
+      "note": "Task-oriented tools and realistic usage tests informed the design sequence."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/modelcontextprotocol/inspector/blob/e2a07b2019bc885bc5a36b4a13eb3b37a0d87b0a/skills/mcpdo/SKILL.md",
+      "note": "The inspector workflow informed the independent discovery and invocation checks."
+    },
+    {
+      "kind": "specification",
+      "source": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f440e1ea5997b8d47a736435652f99ccb7b5eeed/docs/specification/2026-07-28/server/tools.mdx",
+      "note": "Protocol revision 2026-07-28 defines the error split, structured results and multi-round input responses."
+    },
+    {
+      "kind": "specification",
+      "source": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f440e1ea5997b8d47a736435652f99ccb7b5eeed/docs/specification/2026-07-28/architecture/index.mdx",
+      "note": "Revision-specific capability discovery and per-request negotiation inform the compatibility check."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/mcp-tool-contract-and-conformance/",
+      "note": "Includes a read-only fixture and a separate replay decision for writes. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

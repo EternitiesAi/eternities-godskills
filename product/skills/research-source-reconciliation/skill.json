@@ -1,0 +1,55 @@
+{
+  "id": "research-source-reconciliation",
+  "category": "research",
+  "summary": "Reconcile conflicting sources by tracing each claim to its original evidence, effective date, scope and independent corroboration.",
+  "triggers": [
+    "reconcile conflicting research sources and claims",
+    "trace syndicated articles to primary evidence",
+    "resolve contradictory documentation and changelog dates",
+    "verify conflicting figures in reports and citations",
+    "distinguish independent corroboration from repeated claims"
+  ],
+  "antiTriggers": [
+    "merge conflicting spreadsheet rows by identifier",
+    "generic literature search without a disputed claim",
+    "statistical model fitting",
+    "summarize one supplied article"
+  ],
+  "taskTypes": [
+    "research",
+    "verify",
+    "communicate"
+  ],
+  "specializes": "eternities-oracle",
+  "related": [
+    "retrieval-grounded-answering",
+    "diagnostic-statistical-model-inference",
+    "completeness-and-consistency-audit"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/enterprise-search/skills/knowledge-synthesis/SKILL.md",
+      "note": "Distinguish independent observations from duplicates before combining search results."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/enterprise-search/skills/search-strategy/SKILL.md",
+      "note": "Choose queries suited to the type and time horizon of the question."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/firecrawl/skills/blob/62553b444434279dff0954480192c6a59fe2cddc/skills/workflows/firecrawl-deep-research/SKILL.md",
+      "note": "Seek contrary evidence and keep open questions visible in the result."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/research-source-reconciliation/",
+      "note": "Adds a claim-level ledger and an example separating announcement, availability and measurement. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

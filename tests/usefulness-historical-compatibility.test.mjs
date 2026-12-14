@@ -59,6 +59,7 @@ for (const change of revision.changes) test(`usefulness admission rejects declar
 });
 
 test('unlisted owner fields stay visible and the whole-catalog guard rejects their drift', () => {
+  const historical = projectCatalogBeforeUsefulnessRelease20261016(catalog);
   for (const change of revision.changes) for (const [field, value] of [
     ['summary', 'Unadmitted summary'], ['antiTriggers', []],
     ['taskTypes', ['unadmitted-task']], ['unlistedField', 'visible'],
@@ -66,8 +67,19 @@ test('unlisted owner fields stay visible and the whole-catalog guard rejects the
     const altered = structuredClone(catalog);
     const owner = altered.skills.find(row => row.id === change.id);
     owner[field] = value;
-    assert.deepEqual(projectBeforeUsefulnessRelease20261016(owner)[field], value);
-    assert.throws(() => projectCatalogBeforeUsefulnessRelease20261016(altered), /outside the named usefulness/);
+    const projected = projectBeforeUsefulnessRelease20261016(owner);
+    assert.deepEqual(projected[field], value);
+    // The new transition checks all 103 preceding records before the older
+    // projections run. Require that exact failure and its pinned baseline.
+    assert.throws(() => projectCatalogBeforeUsefulnessRelease20261016(altered), {
+      code: 'ERR_ASSERTION',
+      message: /^Catalog drift outside the named Renaissance-20261214 transition(?:\n|$)/,
+      expected: '67ce2350a95827b2e2a210810db393efc363128789f3f11b1880dda38d5abac9',
+    });
+    // Independently confirm that the changed row also breaks the original
+    // portable93 digest after restoring the five declared owner deltas.
+    const prior = {...historical, skills: historical.skills.map(row => row.id === owner.id ? projected : row)};
+    assert.notEqual(valueDigest(prior), revision.baseline.catalogValueSha256);
   }
   const unrelated = {id: 'unlisted-owner', summary: 'visible'};
   assert.equal(projectBeforeUsefulnessRelease20261016(unrelated), unrelated);
