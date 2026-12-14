@@ -1,0 +1,55 @@
+{
+  "id": "figma-component-implementation",
+  "category": "design",
+  "summary": "Translate a selected Figma component into reusable code by mapping variants, layout constraints, assets and tokens to the existing project.",
+  "triggers": [
+    "implement a Figma component in code",
+    "translate Figma frame into a responsive interface",
+    "map Figma variants to React props",
+    "reuse Code Connect mappings and design tokens",
+    "compare rendered component with design node"
+  ],
+  "antiTriggers": [
+    "implement from a prose brief with no design file",
+    "publish a design library",
+    "general UI critique",
+    "redraw a logo"
+  ],
+  "taskTypes": [
+    "plan",
+    "build",
+    "verify"
+  ],
+  "specializes": "eternities-muse",
+  "related": [
+    "design-token-migration",
+    "responsive-visual-regression",
+    "accessibility-audit-and-remediation"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/skills/figma-design-to-code/SKILL.md",
+      "note": "Use a selected design context and a matching rendered target, then inspect existing project components."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/skills/figma-code-connect/SKILL.md",
+      "note": "Distinguish a component set, variant and instance when mapping design properties to code."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/design/skills/design-handoff/SKILL.md",
+      "note": "Document responsive states and interaction details alongside visual properties."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/figma-component-implementation/",
+      "note": "Provides a property mapping table with an accessible alternative for a missing state. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

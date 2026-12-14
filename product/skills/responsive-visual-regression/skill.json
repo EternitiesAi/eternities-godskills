@@ -1,0 +1,55 @@
+{
+  "id": "responsive-visual-regression",
+  "category": "design",
+  "summary": "Compare matched screenshots and layout measurements across breakpoints, content states and themes to identify and repair visual regressions.",
+  "triggers": [
+    "debug visual regression screenshot diff",
+    "fix responsive layout clipping near a breakpoint",
+    "compare mobile and desktop screenshots across themes",
+    "visual QA of spacing typography and layout",
+    "flaky Playwright screenshot baseline"
+  ],
+  "antiTriggers": [
+    "implement a new page with no comparison target",
+    "accessibility certification",
+    "measure request latency",
+    "image generation or photo editing"
+  ],
+  "taskTypes": [
+    "build",
+    "verify",
+    "recover"
+  ],
+  "specializes": "eternities-muse",
+  "related": [
+    "figma-component-implementation",
+    "accessibility-audit-and-remediation",
+    "interface-localization-and-bidirectionality"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/pbakaus/impeccable/blob/e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4/.agents/skills/impeccable/SKILL.md",
+      "note": "Inspect rendered work at the product’s real sizes and preserve the stated design direction."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/microsoft/playwright/blob/dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a/packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md",
+      "note": "An isolated story can make a component state reproducible in a browser."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/openai/plugins/blob/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/build-web-apps/skills/frontend-testing-debugging/SKILL.md",
+      "note": "Observe the affected rendered state before and after changing code."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/responsive-visual-regression/",
+      "note": "Adds boundary-width sampling, environment control and a separate baseline acceptance decision. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

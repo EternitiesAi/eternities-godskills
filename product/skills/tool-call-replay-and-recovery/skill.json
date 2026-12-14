@@ -1,0 +1,58 @@
+{
+  "id": "tool-call-replay-and-recovery",
+  "category": "automation",
+  "summary": "Resolve a timed-out or replayed tool call by checking the intended effect, durable receipts and the provider’s duplicate protection before retrying.",
+  "triggers": [
+    "tool call timed out after a write",
+    "replay an interrupted tool request safely",
+    "recover unknown outcome with idempotency key",
+    "prevent duplicate external actions after agent restart",
+    "reconcile side effects before retry",
+    "recover a lost response and deduplicate a background job",
+    "retry a tool invocation with lost acknowledgment and duplicate-write protection"
+  ],
+  "antiTriggers": [
+    "retry a read-only rate limited search",
+    "explain JSON syntax",
+    "general outage postmortem",
+    "schedule recurring tasks"
+  ],
+  "taskTypes": [
+    "plan",
+    "build",
+    "recover",
+    "verify"
+  ],
+  "specializes": "eternities-hermes",
+  "related": [
+    "api-rate-limit-recovery",
+    "long-horizon-work-continuity",
+    "mcp-tool-contract-and-conformance"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/skills/durable-objects/SKILL.md",
+      "note": "Durable coordination informed the need for a single owner when several workers observe the same unfinished operation."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/skills/agents-sdk/SKILL.md",
+      "note": "Stateful agent execution informed the restart and repeated-delivery cases."
+    },
+    {
+      "kind": "specification",
+      "source": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/f440e1ea5997b8d47a736435652f99ccb7b5eeed/docs/specification/2026-07-28/server/tools.mdx",
+      "note": "MCP multi-round requests illustrate why transport identifiers may change during one logical operation."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/tool-call-replay-and-recovery/",
+      "note": "Adds an effect reconciliation table and crash-point tests that work across providers. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

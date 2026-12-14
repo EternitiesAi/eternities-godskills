@@ -1,0 +1,57 @@
+{
+  "id": "react-render-and-data-flow",
+  "category": "engineering",
+  "summary": "Profile React updates and request dependencies, remove avoidable waterfalls and fix stale responses without losing state or changing user-visible behavior.",
+  "triggers": [
+    "React rerenders component profiling",
+    "fix React request waterfall and stale responses",
+    "trace Next.js loading performance data fetching",
+    "React effects duplicate requests or race conditions",
+    "debug React state and memoization",
+    "React renders twice after search input changes",
+    "older results overwrite the current React query"
+  ],
+  "antiTriggers": [
+    "generic web performance audit without React",
+    "CSS visual layout regression",
+    "database query tuning only",
+    "switch frontend frameworks"
+  ],
+  "taskTypes": [
+    "build",
+    "verify",
+    "recover"
+  ],
+  "specializes": "eternities-daedalus",
+  "related": [
+    "web-performance-optimization",
+    "responsive-visual-regression",
+    "service-observability-and-slo-design"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md",
+      "note": "Assess request ordering and unnecessary updates as separate possible causes."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/SKILL.md",
+      "note": "Review the state boundary and component structure before adding memoization."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/microsoft/playwright/blob/dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a/packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md",
+      "note": "Use an interaction trace to connect application behavior to network activity and the observed page state."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/react-render-and-data-flow/",
+      "note": "Includes a reversed-response exercise and a controlled comparison of dependency changes. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0d10">
+  <title>GODSKILLS Studio</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/studio.css">
+  <script type="module" src="/studio.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+  <header class="masthead">
+    <div class="wrap">
+      <a class="brand" href="#library" aria-label="Godskills Studio home">
+        <img width="40" height="40" src="/mark.svg" alt="">
+        <strong>GODSKILLS</strong><em>Studio</em>
+      </a>
+      <nav aria-label="Studio views">
+        <a href="#library" data-icon="library">Library</a>
+        <a href="#missions" data-icon="flag">Missions</a>
+        <a href="#atlas" data-icon="atlas">Atlas</a>
+        <a href="#sources" data-icon="source">Sources</a>
+      </nav>
+      <div class="utilities">
+        <span class="local">Local session</span>
+        <button id="guide" class="icon-only" type="button" aria-label="Studio guide and shortcuts" title="Studio guide and shortcuts" data-icon="help"></button>
+      </div>
+    </div>
+  </header>
+  <noscript>Enable JavaScript to browse Studio, or open START-HERE.md in the product folder.</noscript>
+  <p id="loading" class="wrap" role="status">Loading local catalog…</p>
+  <main hidden>
+    <section class="hero" aria-labelledby="heading">
+      <div class="wrap">
+        <div id="sky" aria-hidden="true"></div>
+        <div class="intro">
+          <div class="eyebrow" id="scope"></div>
+          <h1 id="heading"></h1>
+          <div class="tools">
+            <label for="query" class="search" data-icon="search">
+              <input id="query" type="search" maxlength="256" autocomplete="off" spellcheck="false">
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+            <button type="button" id="planner" class="primary" data-icon="spark">Plan a task</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="wrap workspace">
+      <section id="results" aria-label="Browse catalog" tabindex="-1">
+        <div id="filters"></div>
+        <p class="sr" id="matches" role="status"></p>
+        <div id="listing"></div>
+      </section>
+      <aside aria-label="Compose a skill selection" id="sidebar">
+        <div id="tray"></div>
+      </aside>
+    </div>
+    <button id="mobile-tray" type="button"></button>
+  </main>
+  <dialog id="mobile" aria-label="Context tray"></dialog>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <dialog id="details" aria-labelledby="skill-title"></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>

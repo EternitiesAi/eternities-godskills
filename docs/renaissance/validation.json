@@ -1,0 +1,268 @@
+{
+  "schema": "godskills-renaissance-validation-v1",
+  "editionDateChicago": "2026-12-13",
+  "sourceCommit": "bda1e3dfb2f7281506360d32501530985ee42289",
+  "releaseId": "aa4fe14e793c19787354e4424abe7cd07ed3a7073b6daf82a6755754f2fe7878",
+  "environment": {
+    "platform": "Linux",
+    "node": "v24.24.0"
+  },
+  "content": {
+    "nativeSkills": 115,
+    "priorNativeSkills": 103,
+    "newAuthoredSkills": 12,
+    "categories": 22,
+    "missions": 12,
+    "upstreamRepositories": 34,
+    "upstreamSkillPaths": 96,
+    "productManifestFiles": 451,
+    "upstreamCheckedAt": "2026-12-14T03:01:57Z"
+  },
+  "portableSuite": {
+    "summary": {
+      "tests": 529,
+      "suites": 0,
+      "pass": 528,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 1,
+      "todo": 0,
+      "duration_ms": 45602.102961
+    },
+    "failedTestNames": [],
+    "logSha256": "fd651bfb62bde1cfa34ba0aa4cd2d2ed3444cfa5f8d727190284926b49cd48b5"
+  },
+  "fullSuite": {
+    "summary": {
+      "tests": 2154,
+      "suites": 0,
+      "pass": 2108,
+      "fail": 44,
+      "cancelled": 0,
+      "skipped": 2,
+      "todo": 0,
+      "duration_ms": 66016.363578
+    },
+    "failedTestNames": [
+      "Aegis matrix preregistration binds model, host policy, prompt constructor, layers, and verifier",
+      "Athena contract exposes scientific validity and exact inert provenance",
+      "a canonical Aegis package verifies against exact package and policy roots",
+      "a stale live quarry audit cannot equal the frozen certification evidence",
+      "active compiler generalization v2 receipt reconciles exact current artifacts",
+      "active intent compiler v1 receipt reconciles its exact current artifacts",
+      "adaptive evidence writer restores all checked outputs after an injected later-file failure",
+      "archived Aegis environment preserves its exact host policy and trial envelope",
+      "attested continuity certification rebuilds from exact current artifacts",
+      "audio DSP candidate earns a cold promotion receipt without activating itself",
+      "body audit extracts at most eight unique command-shaped lines as inert data",
+      "body audit extracts bounded frontmatter and heading structure",
+      "body audit records exact inert file evidence",
+      "bounded parametric design candidate clears fixtures but remains cold",
+      "certification excludes source hooks and makes no host activation claim",
+      "checked package and receipt reverify from the repository checkout",
+      "checked shadow outputs commit transactionally and restore on a later failure",
+      "command line rejects unknown and apply-style flags",
+      "compiler generalization v2 remains cold and does not claim arbitrary-language proof",
+      "corpus coverage build is byte-stable and reconciles exact inputs",
+      "digest-bound activation decisions disclose only the authorized layer phase",
+      "failing tests:",
+      "file transport compiles and routes without reading a selected skill body",
+      "file transport routes from compact artifacts without loading the selected body",
+      "file transport writes byte-stable canonical results",
+      "final certificate preserves cold routing and explicit authority boundaries",
+      "generated file transaction restores every original after a later rename fails",
+      "historical Godskills system v1 certificate remains bound to its routing checkpoint",
+      "intent command rejects unknown and apply-style flags",
+      "intent compiler certification preserves universal safety boundaries",
+      "output mode writes canonical deterministic route receipts",
+      "profile refuses to overwrite an unrelated destination",
+      "rejects noncanonical JSON, extras, and missing package files",
+      "rejects stale trust roots, protocol drift, authority widening, and attestation drift",
+      "rejects symbolic links instead of following them",
+      "rejects unsafe, duplicate, or substituted manifest entries",
+      "rejects unsupported effects and stale evidence identity",
+      "summary reports verified intake progress without search results",
+      "the evolution contract is neutral, inert, and bound to exact quarry evidence",
+      "the neutral contract binds an independently implemented, inert provenance source",
+      "the original v1 compiler certification remains byte-identical in history",
+      "the repository writer commits every checked output through the real transaction",
+      "the selected mechanism source has an exact per-source gate decision",
+      "transport verifies the family map against compact card evidence",
+      "verification reads inert data only and never loads package source"
+    ],
+    "logSha256": "1b5386f71a5e5ac72b649a122d328b56a71ca31a0666a5b9ad6bb0538a206843"
+  },
+  "baselineFullSuite": {
+    "summary": {
+      "tests": 2123,
+      "suites": 0,
+      "pass": 2077,
+      "fail": 44,
+      "cancelled": 0,
+      "skipped": 2,
+      "todo": 0,
+      "duration_ms": 76836.714964
+    },
+    "failedTestNames": [
+      "Aegis matrix preregistration binds model, host policy, prompt constructor, layers, and verifier",
+      "Athena contract exposes scientific validity and exact inert provenance",
+      "a canonical Aegis package verifies against exact package and policy roots",
+      "a stale live quarry audit cannot equal the frozen certification evidence",
+      "active compiler generalization v2 receipt reconciles exact current artifacts",
+      "active intent compiler v1 receipt reconciles its exact current artifacts",
+      "adaptive evidence writer restores all checked outputs after an injected later-file failure",
+      "archived Aegis environment preserves its exact host policy and trial envelope",
+      "attested continuity certification rebuilds from exact current artifacts",
+      "audio DSP candidate earns a cold promotion receipt without activating itself",
+      "body audit extracts at most eight unique command-shaped lines as inert data",
+      "body audit extracts bounded frontmatter and heading structure",
+      "body audit records exact inert file evidence",
+      "bounded parametric design candidate clears fixtures but remains cold",
+      "certification excludes source hooks and makes no host activation claim",
+      "checked package and receipt reverify from the repository checkout",
+      "checked shadow outputs commit transactionally and restore on a later failure",
+      "command line rejects unknown and apply-style flags",
+      "compiler generalization v2 remains cold and does not claim arbitrary-language proof",
+      "corpus coverage build is byte-stable and reconciles exact inputs",
+      "digest-bound activation decisions disclose only the authorized layer phase",
+      "failing tests:",
+      "file transport compiles and routes without reading a selected skill body",
+      "file transport routes from compact artifacts without loading the selected body",
+      "file transport writes byte-stable canonical results",
+      "final certificate preserves cold routing and explicit authority boundaries",
+      "generated file transaction restores every original after a later rename fails",
+      "historical Godskills system v1 certificate remains bound to its routing checkpoint",
+      "intent command rejects unknown and apply-style flags",
+      "intent compiler certification preserves universal safety boundaries",
+      "output mode writes canonical deterministic route receipts",
+      "profile refuses to overwrite an unrelated destination",
+      "rejects noncanonical JSON, extras, and missing package files",
+      "rejects stale trust roots, protocol drift, authority widening, and attestation drift",
+      "rejects symbolic links instead of following them",
+      "rejects unsafe, duplicate, or substituted manifest entries",
+      "rejects unsupported effects and stale evidence identity",
+      "summary reports verified intake progress without search results",
+      "the evolution contract is neutral, inert, and bound to exact quarry evidence",
+      "the neutral contract binds an independently implemented, inert provenance source",
+      "the original v1 compiler certification remains byte-identical in history",
+      "the repository writer commits every checked output through the real transaction",
+      "the selected mechanism source has an exact per-source gate decision",
+      "transport verifies the family map against compact card evidence",
+      "verification reads inert data only and never loads package source"
+    ],
+    "logSha256": "57f291eba92cfae98b722f9add77976b9c9935b150bc159454df3682b84ad2ef"
+  },
+  "comparison": {
+    "additionalFailingTestNames": [],
+    "resolvedFailingTestNames": [],
+    "historicalFailureCountUnchanged": true
+  },
+  "browser": {
+    "engine": "Chromium",
+    "desktopWidths": [
+      1366,
+      1440
+    ],
+    "mobileWidths": [
+      320,
+      390
+    ],
+    "passedFlows": [
+      "library search and filters",
+      "mission selection",
+      "ordered context tray",
+      "budget deferral",
+      "Markdown and JSON downloads",
+      "clipboard and fallback",
+      "keyboard shortcuts and focus restoration",
+      "empty states",
+      "no horizontal overflow",
+      "no console or CSP errors",
+      "local-only network requests"
+    ],
+    "screenshots": [
+      "studio-desktop.png",
+      "studio-mobile.png",
+      "studio-atlas.png",
+      "studio-missions.png"
+    ],
+    "limits": [
+      "Firefox not exercised",
+      "Safari not exercised",
+      "physical mobile devices not exercised"
+    ]
+  },
+  "protocolReview": {
+    "stdioRequests": 24,
+    "modernResultsValidatedAgainstOfficialSchema": 16,
+    "localHttpChecks": 22,
+    "protocols": [
+      "2026-07-28",
+      "2025-11-25"
+    ],
+    "limits": [
+      "No external MCP host certification",
+      "No hosted multi-user service"
+    ]
+  },
+  "liveUpstreamCheck": {
+    "schema": "godskills-upstream-check-v1",
+    "checkedAt": "2026-12-14T03:10:22.581Z",
+    "registryCheckedAt": "2026-12-14T03:01:57Z",
+    "scope": "repository-head-and-selected-skill-blobs",
+    "sourceCount": 1,
+    "changedSources": 0,
+    "errors": 0,
+    "changedSkills": 0,
+    "sources": [
+      {
+        "id": "cloudflare-skills",
+        "repository": "cloudflare/skills",
+        "pinnedCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+        "headCommit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+        "status": "unchanged",
+        "committedAt": "2026-12-08T13:05:54Z",
+        "compareUrl": "https://github.com/cloudflare/skills/compare/a1a43d22585ad23bc4e51dc45dd70be030315939...a1a43d22585ad23bc4e51dc45dd70be030315939",
+        "skills": [
+          {
+            "id": "agents-sdk",
+            "path": "skills/agents-sdk/SKILL.md",
+            "pinnedBlob": "46dc611f3f7666461dbd14f5f809e82629b3bfa4",
+            "headBlob": "46dc611f3f7666461dbd14f5f809e82629b3bfa4",
+            "status": "unchanged"
+          },
+          {
+            "id": "durable-objects",
+            "path": "skills/durable-objects/SKILL.md",
+            "pinnedBlob": "80fb75785e42c023cd3cdcbf5b9a9ac6909ecc25",
+            "headBlob": "80fb75785e42c023cd3cdcbf5b9a9ac6909ecc25",
+            "status": "unchanged"
+          },
+          {
+            "id": "web-perf",
+            "path": "skills/web-perf/SKILL.md",
+            "pinnedBlob": "9c70b7079aef1fbac9af3669bd38d5dfb712f4b7",
+            "headBlob": "9c70b7079aef1fbac9af3669bd38d5dfb712f4b7",
+            "status": "unchanged"
+          },
+          {
+            "id": "workers-best-practices",
+            "path": "skills/workers-best-practices/SKILL.md",
+            "pinnedBlob": "d150906f403b130b68e7e47b958c4e46fbd053f3",
+            "headBlob": "d150906f403b130b68e7e47b958c4e46fbd053f3",
+            "status": "unchanged"
+          }
+        ]
+      }
+    ],
+    "guidance": "A moved repository head may not change a selected skill. A changed SKILL.md does not account for its references, scripts, notices or dependencies. Review the complete folder and applicable licenses before accepting an update. This command changed no product files."
+  },
+  "maturity": {
+    "newMethods": "authored",
+    "priorMethods": "instruction-reviewed",
+    "measuredTaskOutcomeImprovement": false
+  },
+  "installation": {
+    "status": "awaiting-workstation-verification"
+  }
+}

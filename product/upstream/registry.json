@@ -1,0 +1,2635 @@
+{
+  "schema": "godskills-upstream-registry-v1",
+  "checkedAt": "2026-12-14T03:01:57Z",
+  "sources": [
+    {
+      "id": "addyosmani-agent-skills",
+      "repository": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "committedAt": "2026-12-03T05:46:18Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Engineering practices for context management and grounding work in project evidence.",
+      "categories": [
+        "agent-workflows",
+        "engineering",
+        "research"
+      ],
+      "skills": [
+        {
+          "id": "context-engineering",
+          "name": "context-engineering",
+          "path": "skills/context-engineering/SKILL.md",
+          "blobSha": "7c8084e595107679326e5beed531f2cd3a1a8b84",
+          "summary": "Choose a small working set of source files and keep instructions relevant as work evolves.",
+          "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/context-engineering/SKILL.md",
+          "category": "agent-workflows",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Task scope",
+            "Project documents"
+          ]
+        },
+        {
+          "id": "observability-and-instrumentation",
+          "name": "observability-and-instrumentation",
+          "path": "skills/observability-and-instrumentation/SKILL.md",
+          "blobSha": "7cfd593d226bf66bdd557a2f248e6f95780d618e",
+          "summary": "Place traces, metrics and logs where they can explain live application behavior.",
+          "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/observability-and-instrumentation/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Application source",
+            "Telemetry backend"
+          ]
+        },
+        {
+          "id": "source-driven-development",
+          "name": "source-driven-development",
+          "path": "skills/source-driven-development/SKILL.md",
+          "blobSha": "6fa3f7080e1536ab68b5dbad8cdd4c38e8a96a1a",
+          "summary": "Resolve an implementation choice against primary documentation for the installed version.",
+          "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/skills/source-driven-development/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Versioned documentation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropics-knowledge-work-plugins",
+      "repository": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "committedAt": "2026-12-08T22:43:02Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Product design handoffs and multi-source research inside organizations.",
+      "categories": [
+        "design",
+        "research"
+      ],
+      "skills": [
+        {
+          "id": "design-handoff",
+          "name": "design-handoff",
+          "path": "design/skills/design-handoff/SKILL.md",
+          "blobSha": "74d7d9ee70836ce595b9a94e9c4e33cb46c34c4f",
+          "summary": "Specify spacing, variants, breakpoints and interaction details for implementers.",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/design/skills/design-handoff/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Design files"
+          ]
+        },
+        {
+          "id": "design-system",
+          "name": "design-system",
+          "path": "design/skills/design-system/SKILL.md",
+          "blobSha": "0346fc13900d4cd8dbf79461a4ad6d7500fb3858",
+          "summary": "Find inconsistent design tokens and document reusable component behavior.",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/design/skills/design-system/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Component inventory"
+          ]
+        },
+        {
+          "id": "knowledge-synthesis",
+          "name": "knowledge-synthesis",
+          "path": "enterprise-search/skills/knowledge-synthesis/SKILL.md",
+          "blobSha": "a5e816fb52c4d2055513eeaea446e79b81aa54f2",
+          "summary": "Reconcile overlapping documents into a cited answer that preserves disagreements.",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/enterprise-search/skills/knowledge-synthesis/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "enterprise-search/LICENSE",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/enterprise-search/LICENSE",
+            "redistribution": "review",
+            "notes": "Plugin license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Accessible source documents"
+          ]
+        },
+        {
+          "id": "search-strategy",
+          "name": "search-strategy",
+          "path": "enterprise-search/skills/search-strategy/SKILL.md",
+          "blobSha": "d42cddb978e6188bf5fd31af04c55bfd80bb4554",
+          "summary": "Split a broad question into source-specific searches and identify remaining gaps.",
+          "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/enterprise-search/skills/search-strategy/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "enterprise-search/LICENSE",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/enterprise-search/LICENSE",
+            "redistribution": "review",
+            "notes": "Plugin license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Searchable sources"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "anthropics-skills",
+      "repository": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "committedAt": "2026-12-04T17:28:56Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": null,
+        "path": null,
+        "url": null,
+        "redistribution": "reference-only",
+        "notes": "Terms vary by skill. Check each directory, including its bundled assets."
+      },
+      "summary": "Authoring, service integrations, frontend design and browser testing.",
+      "categories": [
+        "agent-workflows",
+        "automation",
+        "design"
+      ],
+      "skills": [
+        {
+          "id": "frontend-design",
+          "name": "frontend-design",
+          "path": "skills/frontend-design/SKILL.md",
+          "blobSha": "a5333457c414d20d625f307df945842c0952ecc3",
+          "summary": "Translate the product’s identity into typography, layout and implementation choices.",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "skills/frontend-design/LICENSE.txt",
+            "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/frontend-design/LICENSE.txt",
+            "redistribution": "review",
+            "notes": "Skill license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Product brief",
+            "Frontend code"
+          ]
+        },
+        {
+          "id": "mcp-builder",
+          "name": "mcp-builder",
+          "path": "skills/mcp-builder/SKILL.md",
+          "blobSha": "d61a9056202a0f8b2d064c896e62f415c45b1bf1",
+          "summary": "Define task-shaped MCP tools and exercise the server against realistic inputs.",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/SKILL.md",
+          "category": "automation",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "skills/mcp-builder/LICENSE.txt",
+            "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/mcp-builder/LICENSE.txt",
+            "redistribution": "review",
+            "notes": "Skill license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Service contract",
+            "MCP client"
+          ]
+        },
+        {
+          "id": "skill-creator",
+          "name": "skill-creator",
+          "path": "skills/skill-creator/SKILL.md",
+          "blobSha": "65b3a402dbd09b8e83f9d637c6b553875189085c",
+          "summary": "Test when a skill is selected and whether its instructions improve an example outcome.",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+          "category": "agent-workflows",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "skills/skill-creator/LICENSE.txt",
+            "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/LICENSE.txt",
+            "redistribution": "review",
+            "notes": "Skill license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Example prompts",
+            "Skill draft"
+          ]
+        },
+        {
+          "id": "webapp-testing",
+          "name": "webapp-testing",
+          "path": "skills/webapp-testing/SKILL.md",
+          "blobSha": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+          "summary": "Drive a local page through key states and collect screenshots and console evidence.",
+          "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md",
+          "category": "automation",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "skills/webapp-testing/LICENSE.txt",
+            "url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/LICENSE.txt",
+            "redistribution": "review",
+            "notes": "Skill license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Local app",
+            "Playwright"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloudflare-skills",
+      "repository": "cloudflare/skills",
+      "url": "https://github.com/cloudflare/skills",
+      "commit": "a1a43d22585ad23bc4e51dc45dd70be030315939",
+      "committedAt": "2026-12-08T13:05:54Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Worker development, stateful coordination and browser performance diagnostics.",
+      "categories": [
+        "agent-workflows",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "agents-sdk",
+          "name": "agents-sdk",
+          "path": "skills/agents-sdk/SKILL.md",
+          "blobSha": "46dc611f3f7666461dbd14f5f809e82629b3bfa4",
+          "summary": "Plan persistence, scheduling and connections for an agent running on Workers.",
+          "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/skills/agents-sdk/SKILL.md",
+          "category": "agent-workflows",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Cloudflare Agents SDK"
+          ]
+        },
+        {
+          "id": "durable-objects",
+          "name": "durable-objects",
+          "path": "skills/durable-objects/SKILL.md",
+          "blobSha": "80fb75785e42c023cd3cdcbf5b9a9ac6909ecc25",
+          "summary": "Design persistent object identity and coordination for shared state.",
+          "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/skills/durable-objects/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Workers runtime"
+          ]
+        },
+        {
+          "id": "web-perf",
+          "name": "web-perf",
+          "path": "skills/web-perf/SKILL.md",
+          "blobSha": "9c70b7079aef1fbac9af3669bd38d5dfb712f4b7",
+          "summary": "Find the loading or input bottleneck behind a measured browser performance problem.",
+          "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/skills/web-perf/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Browser diagnostics"
+          ]
+        },
+        {
+          "id": "workers-best-practices",
+          "name": "workers-best-practices",
+          "path": "skills/workers-best-practices/SKILL.md",
+          "blobSha": "d150906f403b130b68e7e47b958c4e46fbd053f3",
+          "summary": "Review request handling and runtime constraints before shipping a Worker.",
+          "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/skills/workers-best-practices/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/cloudflare/skills/blob/a1a43d22585ad23bc4e51dc45dd70be030315939/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Workers project"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coreyhaines31-marketingskills",
+      "repository": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "committedAt": "2026-12-11T18:26:58Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Product launch, conversion measurement and customer discovery practices.",
+      "categories": [
+        "marketing",
+        "research"
+      ],
+      "skills": [
+        {
+          "id": "conversion-tracking",
+          "name": "conversion-tracking",
+          "path": "skills/conversion-tracking/SKILL.md",
+          "blobSha": "07e3b904052fc66d919f2aaaa0614c2cadc7de73",
+          "summary": "Trace conversion events from the application into advertising measurement systems.",
+          "url": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/conversion-tracking/SKILL.md",
+          "category": "marketing",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Measurement plan",
+            "Authorized analytics access"
+          ]
+        },
+        {
+          "id": "customer-research",
+          "name": "customer-research",
+          "path": "skills/customer-research/SKILL.md",
+          "blobSha": "6fb68214bda721ddeff6a63266ce6d0ceaddefc9",
+          "summary": "Prepare customer interviews or organize existing feedback into testable findings.",
+          "url": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/customer-research/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Research question",
+            "Customer evidence"
+          ]
+        },
+        {
+          "id": "launch",
+          "name": "launch",
+          "path": "skills/launch/SKILL.md",
+          "blobSha": "f9b392c590f83b7bd839554798c3ae7f24aa37fe",
+          "summary": "Sequence a product launch around audience, channels and readiness checks.",
+          "url": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/skills/launch/SKILL.md",
+          "category": "marketing",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/coreyhaines31/marketingskills/blob/64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Product brief",
+            "Launch goal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs-skills",
+      "repository": "elevenlabs/skills",
+      "url": "https://github.com/elevenlabs/skills",
+      "commit": "19f67eb4da5a6f66466f2f57baf01909d137241f",
+      "committedAt": "2026-12-08T14:00:52Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Speech, transcription, sound effects and music production workflows.",
+      "categories": [
+        "audio"
+      ],
+      "skills": [
+        {
+          "id": "music",
+          "name": "music",
+          "path": "music/SKILL.md",
+          "blobSha": "4126f7fb1b99d3bd42d12a9a888f5766ba59be4b",
+          "summary": "Develop a track from a mood, instrumentation and section plan.",
+          "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/music/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "ElevenLabs access",
+            "Music brief"
+          ]
+        },
+        {
+          "id": "sound-effects",
+          "name": "sound-effects",
+          "path": "sound-effects/SKILL.md",
+          "blobSha": "587189da90f8694f0b594e9a43497d50af7db28f",
+          "summary": "Generate an effect for a defined action, duration and acoustic environment.",
+          "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/sound-effects/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "ElevenLabs access",
+            "Sound brief"
+          ]
+        },
+        {
+          "id": "speech-to-text",
+          "name": "speech-to-text",
+          "path": "speech-to-text/SKILL.md",
+          "blobSha": "a7c307138e699b6fc599f3c9e92949aa60b011ee",
+          "summary": "Produce a timed transcript for editing and caption preparation.",
+          "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/speech-to-text/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "ElevenLabs access",
+            "Audio recording"
+          ]
+        },
+        {
+          "id": "text-to-speech",
+          "name": "text-to-speech",
+          "path": "text-to-speech/SKILL.md",
+          "blobSha": "b3df511fda95efdda3241c517cde682db509cde2",
+          "summary": "Create speech from a script with control over voice choice and delivery.",
+          "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/text-to-speech/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "ElevenLabs access",
+            "Approved voice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expo-skills",
+      "repository": "expo/skills",
+      "url": "https://github.com/expo/skills",
+      "commit": "6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f",
+      "committedAt": "2026-12-11T02:59:02Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Native application design, navigation, animation and release engineering.",
+      "categories": [
+        "design",
+        "engineering",
+        "release"
+      ],
+      "skills": [
+        {
+          "id": "eas-workflows",
+          "name": "eas-workflows",
+          "path": "plugins/expo/skills/eas-workflows/SKILL.md",
+          "blobSha": "520d85299beacc93ec2a59964bd2e8887996410e",
+          "summary": "Write build and update workflows for Expo Application Services.",
+          "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/skills/eas-workflows/SKILL.md",
+          "category": "release",
+          "license": {
+            "spdx": "MIT",
+            "path": "plugins/expo/LICENSE",
+            "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/LICENSE",
+            "redistribution": "review",
+            "notes": "Plugin license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Expo project",
+            "EAS configuration"
+          ]
+        },
+        {
+          "id": "expo-animation",
+          "name": "expo-animation",
+          "path": "plugins/expo/skills/expo-animation/SKILL.md",
+          "blobSha": "4fd970800ec372cbd926d80481d30d0eefc61a18",
+          "summary": "Choose and test an animation approach for gesture-driven native transitions.",
+          "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/skills/expo-animation/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "MIT",
+            "path": "plugins/expo/skills/expo-animation/LICENSE",
+            "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/skills/expo-animation/LICENSE",
+            "redistribution": "review",
+            "notes": "Skill license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "React Native application"
+          ]
+        },
+        {
+          "id": "expo-design-system",
+          "name": "expo-design-system",
+          "path": "plugins/expo/skills/expo-design-system/SKILL.md",
+          "blobSha": "dd3da25db22e56b5884b7813d5246f08d39b6f2e",
+          "summary": "Set up reusable color, type and spacing decisions across native screens.",
+          "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/skills/expo-design-system/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "MIT",
+            "path": "plugins/expo/LICENSE",
+            "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/LICENSE",
+            "redistribution": "review",
+            "notes": "Plugin license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Expo application"
+          ]
+        },
+        {
+          "id": "expo-router",
+          "name": "expo-router",
+          "path": "plugins/expo/skills/expo-router/SKILL.md",
+          "blobSha": "37e6df8e7d046b2cd0ef0c29addf1ffe3e762704",
+          "summary": "Model nested navigation, route groups and links into specific application states.",
+          "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/skills/expo-router/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "plugins/expo/LICENSE",
+            "url": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/LICENSE",
+            "redistribution": "review",
+            "notes": "Plugin license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Expo Router"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "figma-mcp-server-guide",
+      "repository": "figma/mcp-server-guide",
+      "url": "https://github.com/figma/mcp-server-guide",
+      "commit": "68e6bc05f47ab860cb320d422a264e9a119f7c81",
+      "committedAt": "2026-12-11T13:23:49Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": null,
+        "path": "README.md",
+        "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/README.md",
+        "redistribution": "reference-only",
+        "notes": "README directs users of these beta skills to Figma Developer Terms. No open source grant assumed."
+      },
+      "summary": "Figma connector workflows for design handoff, component mapping and motion.",
+      "categories": [
+        "design"
+      ],
+      "skills": [
+        {
+          "id": "figma-code-connect",
+          "name": "figma-code-connect",
+          "path": "skills/figma-code-connect/SKILL.md",
+          "blobSha": "867ae9db76a0bdefa0ca233aab3f9b4c7dd006f9",
+          "summary": "Map component variants and properties to the code a developer should use.",
+          "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/skills/figma-code-connect/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": null,
+            "path": "README.md",
+            "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/README.md",
+            "redistribution": "reference-only",
+            "notes": "README directs users of these beta skills to Figma Developer Terms. No open source grant assumed."
+          },
+          "requires": [
+            "Figma component IDs",
+            "Code Connect"
+          ]
+        },
+        {
+          "id": "figma-design-to-code",
+          "name": "figma-design-to-code",
+          "path": "skills/figma-design-to-code/SKILL.md",
+          "blobSha": "a1c74581d0c1b20bd2a8efc3bb215e8533d0e050",
+          "summary": "Map a selected Figma frame into the project’s existing components and styles.",
+          "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/skills/figma-design-to-code/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": null,
+            "path": "README.md",
+            "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/README.md",
+            "redistribution": "reference-only",
+            "notes": "README directs users of these beta skills to Figma Developer Terms. No open source grant assumed."
+          },
+          "requires": [
+            "Figma access",
+            "MCP connection"
+          ]
+        },
+        {
+          "id": "figma-generate-library",
+          "name": "figma-generate-library",
+          "path": "skills/figma-generate-library/SKILL.md",
+          "blobSha": "b62e69bccae1ce95d5bde39fe6bb79628288b0d4",
+          "summary": "Build a Figma component library from an existing implementation and its tokens.",
+          "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/skills/figma-generate-library/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": null,
+            "path": "README.md",
+            "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/README.md",
+            "redistribution": "reference-only",
+            "notes": "README directs users of these beta skills to Figma Developer Terms. No open source grant assumed."
+          },
+          "requires": [
+            "Figma write access",
+            "Component source"
+          ]
+        },
+        {
+          "id": "figma-implement-motion",
+          "name": "figma-implement-motion",
+          "path": "skills/figma-implement-motion/SKILL.md",
+          "blobSha": "ba0d320b092089b11dc7f14a36e9baca5283a9d3",
+          "summary": "Translate animation timing and layer relationships into application motion.",
+          "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/skills/figma-implement-motion/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": null,
+            "path": "README.md",
+            "url": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/README.md",
+            "redistribution": "reference-only",
+            "notes": "README directs users of these beta skills to Figma Developer Terms. No open source grant assumed."
+          },
+          "requires": [
+            "Figma motion source"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firecrawl-skills",
+      "repository": "firecrawl/skills",
+      "url": "https://github.com/firecrawl/skills",
+      "commit": "62553b444434279dff0954480192c6a59fe2cddc",
+      "committedAt": "2026-12-10T21:41:10Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "ISC",
+        "path": "LICENSE",
+        "url": "https://github.com/firecrawl/skills/blob/62553b444434279dff0954480192c6a59fe2cddc/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Search, evidence collection and synthesis across public web sources.",
+      "categories": [
+        "research"
+      ],
+      "skills": [
+        {
+          "id": "firecrawl-deep-research",
+          "name": "firecrawl-deep-research",
+          "path": "skills/workflows/firecrawl-deep-research/SKILL.md",
+          "blobSha": "76c907214156746fda6c88415a6a68d35a32079c",
+          "summary": "Investigate a question across several angles and produce a cited analytical report.",
+          "url": "https://github.com/firecrawl/skills/blob/62553b444434279dff0954480192c6a59fe2cddc/skills/workflows/firecrawl-deep-research/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "ISC",
+            "path": "LICENSE",
+            "url": "https://github.com/firecrawl/skills/blob/62553b444434279dff0954480192c6a59fe2cddc/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Firecrawl access",
+            "Research question"
+          ]
+        },
+        {
+          "id": "firecrawl-research-papers",
+          "name": "firecrawl-research-papers",
+          "path": "skills/workflows/firecrawl-research-papers/SKILL.md",
+          "blobSha": "7d0f321f3fee6c41af00b55266ec04830e3d2b13",
+          "summary": "Find and compare papers, technical reports and supporting evidence in PDFs.",
+          "url": "https://github.com/firecrawl/skills/blob/62553b444434279dff0954480192c6a59fe2cddc/skills/workflows/firecrawl-research-papers/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "ISC",
+            "path": "LICENSE",
+            "url": "https://github.com/firecrawl/skills/blob/62553b444434279dff0954480192c6a59fe2cddc/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Firecrawl access"
+          ]
+        },
+        {
+          "id": "firecrawl-search",
+          "name": "firecrawl-search",
+          "path": "skills/core/firecrawl-search/SKILL.md",
+          "blobSha": "fccbeb6c6267756e352a2fa5c403305608e55486",
+          "summary": "Find candidate web sources and inspect evidence surrounding a matching passage.",
+          "url": "https://github.com/firecrawl/skills/blob/62553b444434279dff0954480192c6a59fe2cddc/skills/core/firecrawl-search/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "ISC",
+            "path": "LICENSE",
+            "url": "https://github.com/firecrawl/skills/blob/62553b444434279dff0954480192c6a59fe2cddc/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Firecrawl access"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "getsentry-skills",
+      "repository": "getsentry/skills",
+      "url": "https://github.com/getsentry/skills",
+      "commit": "c6bfe453920f579a497019f3b03e8adbf182c32d",
+      "committedAt": "2026-12-11T16:19:53Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/getsentry/skills/blob/c6bfe453920f579a497019f3b03e8adbf182c32d/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Maintainer practices for skill inspection, review and change documentation.",
+      "categories": [
+        "agent-workflows",
+        "engineering",
+        "security"
+      ],
+      "skills": [
+        {
+          "id": "agents-md",
+          "name": "agents-md",
+          "path": "skills/agents-md/SKILL.md",
+          "blobSha": "bd92e4a9df47f63bd943bc3d5011da0b3d6e04ff",
+          "summary": "Distill project conventions into a short agent guide with links to authoritative detail.",
+          "url": "https://github.com/getsentry/skills/blob/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/agents-md/SKILL.md",
+          "category": "agent-workflows",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/getsentry/skills/blob/c6bfe453920f579a497019f3b03e8adbf182c32d/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Repository instructions"
+          ]
+        },
+        {
+          "id": "code-review",
+          "name": "code-review",
+          "path": "skills/code-review/SKILL.md",
+          "blobSha": "621007b4da6639b9574e3e0a18054df73a5de807",
+          "summary": "Review behavior changes and missing tests using the project’s own risk areas.",
+          "url": "https://github.com/getsentry/skills/blob/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/code-review/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/getsentry/skills/blob/c6bfe453920f579a497019f3b03e8adbf182c32d/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Proposed change"
+          ]
+        },
+        {
+          "id": "skill-scanner",
+          "name": "skill-scanner",
+          "path": "skills/skill-scanner/SKILL.md",
+          "blobSha": "c4faa021ceb71271bfc1c379eb7f8510da1cf5d4",
+          "summary": "Inspect instructions, references and helper scripts before accepting an external skill.",
+          "url": "https://github.com/getsentry/skills/blob/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/skill-scanner/SKILL.md",
+          "category": "security",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/getsentry/skills/blob/c6bfe453920f579a497019f3b03e8adbf182c32d/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Candidate skill directory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "github-awesome-copilot",
+      "repository": "github/awesome-copilot",
+      "url": "https://github.com/github/awesome-copilot",
+      "commit": "230ca89f0670b8a598e2f7509236498704e4830c",
+      "committedAt": "2026-12-14T02:30:51Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/github/awesome-copilot/blob/230ca89f0670b8a598e2f7509236498704e4830c/LICENSE",
+        "redistribution": "review",
+        "notes": "Root MIT notice in a community collection. Check contributor and embedded third-party terms per file."
+      },
+      "summary": "Community-maintained issue reproduction, CI review and release practices in GitHub’s collection.",
+      "categories": [
+        "engineering",
+        "release"
+      ],
+      "skills": [
+        {
+          "id": "bug-reproduction-brief",
+          "name": "bug-reproduction-brief",
+          "path": "skills/bug-reproduction-brief/SKILL.md",
+          "blobSha": "add9ca292293ef860cb4cab05063b922c49d3c1f",
+          "summary": "Narrow an intermittent report into a minimal scenario and supporting evidence.",
+          "url": "https://github.com/github/awesome-copilot/blob/230ca89f0670b8a598e2f7509236498704e4830c/skills/bug-reproduction-brief/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/github/awesome-copilot/blob/230ca89f0670b8a598e2f7509236498704e4830c/LICENSE",
+            "redistribution": "review",
+            "notes": "Root MIT notice in a community collection. Check contributor and embedded third-party terms per file."
+          },
+          "requires": [
+            "Bug report",
+            "Reproduction environment"
+          ]
+        },
+        {
+          "id": "github-actions-efficiency",
+          "name": "github-actions-efficiency",
+          "path": "skills/github-actions-efficiency/SKILL.md",
+          "blobSha": "e63a2bad12e13978a52ddb655573856d12314746",
+          "summary": "Find avoidable CI work and estimate where minutes can be saved.",
+          "url": "https://github.com/github/awesome-copilot/blob/230ca89f0670b8a598e2f7509236498704e4830c/skills/github-actions-efficiency/SKILL.md",
+          "category": "release",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/github/awesome-copilot/blob/230ca89f0670b8a598e2f7509236498704e4830c/LICENSE",
+            "redistribution": "review",
+            "notes": "Root MIT notice in a community collection. Check contributor and embedded third-party terms per file."
+          },
+          "requires": [
+            "GitHub Actions configuration",
+            "Run history"
+          ]
+        },
+        {
+          "id": "github-release",
+          "name": "github-release",
+          "path": "skills/github-release/SKILL.md",
+          "blobSha": "afd9c4c24af18ca38b708fb908515ee4964b617a",
+          "summary": "Prepare a version change, changelog and release steps for a GitHub library.",
+          "url": "https://github.com/github/awesome-copilot/blob/230ca89f0670b8a598e2f7509236498704e4830c/skills/github-release/SKILL.md",
+          "category": "release",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/github/awesome-copilot/blob/230ca89f0670b8a598e2f7509236498704e4830c/LICENSE",
+            "redistribution": "review",
+            "notes": "Root MIT notice in a community collection. Check contributor and embedded third-party terms per file."
+          },
+          "requires": [
+            "Git repository",
+            "Release history"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google-labs-code-stitch-skills",
+      "repository": "google-labs-code/stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "commit": "953d8f86cb1d19517afc93350e376b56778ee73e",
+      "committedAt": "2026-12-10T13:13:02Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/google-labs-code/stitch-skills/blob/953d8f86cb1d19517afc93350e376b56778ee73e/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Google Stitch workflows for design systems, prompts and implementation.",
+      "categories": [
+        "design",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "design-md",
+          "name": "design-md",
+          "path": "plugins/stitch-utilities/skills/design-md/SKILL.md",
+          "blobSha": "3e495a5f14a8c3d0c2348ef9da49d060365c5bd1",
+          "summary": "Extract a reusable DESIGN.md description from an existing Stitch design.",
+          "url": "https://github.com/google-labs-code/stitch-skills/blob/953d8f86cb1d19517afc93350e376b56778ee73e/plugins/stitch-utilities/skills/design-md/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/google-labs-code/stitch-skills/blob/953d8f86cb1d19517afc93350e376b56778ee73e/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Stitch project"
+          ]
+        },
+        {
+          "id": "stitch-manage-design-system",
+          "name": "stitch::manage-design-system",
+          "path": "plugins/stitch-design/skills/manage-design-system/SKILL.md",
+          "blobSha": "7d6b1f1ef2da59c8c4f4207adc013e21b3768a71",
+          "summary": "Inspect or update shared design assets and themes across Stitch screens.",
+          "url": "https://github.com/google-labs-code/stitch-skills/blob/953d8f86cb1d19517afc93350e376b56778ee73e/plugins/stitch-design/skills/manage-design-system/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/google-labs-code/stitch-skills/blob/953d8f86cb1d19517afc93350e376b56778ee73e/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Stitch MCP",
+            "Project access"
+          ]
+        },
+        {
+          "id": "stitch-react-components",
+          "name": "stitch::react-components",
+          "path": "plugins/stitch-build/skills/react-components/SKILL.md",
+          "blobSha": "5f4b581e38c4a8173fbe9c5e0284fb894ec72c62",
+          "summary": "Decompose generated screens into maintainable React components.",
+          "url": "https://github.com/google-labs-code/stitch-skills/blob/953d8f86cb1d19517afc93350e376b56778ee73e/plugins/stitch-build/skills/react-components/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/google-labs-code/stitch-skills/blob/953d8f86cb1d19517afc93350e376b56778ee73e/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Stitch design",
+            "Vite and React"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "googleworkspace-cli",
+      "repository": "googleworkspace/cli",
+      "url": "https://github.com/googleworkspace/cli",
+      "commit": "8e945eed02a8230af122ec6247cc218d28c1f1ce",
+      "committedAt": "2026-11-24T21:29:50Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Meeting preparation, activity summaries and reporting across Workspace.",
+      "categories": [
+        "business",
+        "writing"
+      ],
+      "skills": [
+        {
+          "id": "gws-workflow-meeting-prep",
+          "name": "gws-workflow-meeting-prep",
+          "path": "skills/gws-workflow-meeting-prep/SKILL.md",
+          "blobSha": "f0edea82e4c23d7074668fa941f1256e477580df",
+          "summary": "Collect agenda, participants and source documents for the next meeting.",
+          "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-workflow-meeting-prep/SKILL.md",
+          "category": "business",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Workspace CLI",
+            "Authorized calendar and documents"
+          ]
+        },
+        {
+          "id": "gws-workflow-weekly-digest",
+          "name": "gws-workflow-weekly-digest",
+          "path": "skills/gws-workflow-weekly-digest/SKILL.md",
+          "blobSha": "f07df867c2f1f4edee1772b572eb787e885979bc",
+          "summary": "Summarize the week’s meeting load and unread message count.",
+          "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/gws-workflow-weekly-digest/SKILL.md",
+          "category": "business",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Workspace CLI",
+            "Authorized calendar and mail"
+          ]
+        },
+        {
+          "id": "recipe-generate-report-from-sheet",
+          "name": "recipe-generate-report-from-sheet",
+          "path": "skills/recipe-generate-report-from-sheet/SKILL.md",
+          "blobSha": "62bd1ed5ac8f51e63504ba4cdb8f60fc59c40546",
+          "summary": "Turn selected spreadsheet rows into a structured Google Docs report.",
+          "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/skills/recipe-generate-report-from-sheet/SKILL.md",
+          "category": "writing",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/googleworkspace/cli/blob/8e945eed02a8230af122ec6247cc218d28c1f1ce/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Workspace CLI",
+            "Sheet access",
+            "Document write access"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hashicorp-agent-skills",
+      "repository": "hashicorp/agent-skills",
+      "url": "https://github.com/hashicorp/agent-skills",
+      "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+      "committedAt": "2026-11-04T01:26:36Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MPL-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/hashicorp/agent-skills/blob/5e30fa5c867ba6777c37e4206babfd08049c396f/LICENSE",
+        "redistribution": "review",
+        "notes": "Root MPL notice. Review file-level obligations for changes or redistribution."
+      },
+      "summary": "Terraform testing, change management and policy authoring.",
+      "categories": [
+        "engineering",
+        "release"
+      ],
+      "skills": [
+        {
+          "id": "refactor-module",
+          "name": "refactor-module",
+          "path": "plugins/terraform/skills/refactor-module/SKILL.md",
+          "blobSha": "d6339a30f9be58d58d4d4a1a98d6ef29e0e01753",
+          "summary": "Extract reusable modules while accounting for resource addresses and state.",
+          "url": "https://github.com/hashicorp/agent-skills/blob/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/refactor-module/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MPL-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/hashicorp/agent-skills/blob/5e30fa5c867ba6777c37e4206babfd08049c396f/LICENSE",
+            "redistribution": "review",
+            "notes": "Root MPL notice. Review file-level obligations for changes or redistribution."
+          },
+          "requires": [
+            "Terraform configuration",
+            "State inventory"
+          ]
+        },
+        {
+          "id": "terraform-policy",
+          "name": "terraform-policy",
+          "path": "plugins/terraform/skills/terraform-policy/SKILL.md",
+          "blobSha": "d424e9ad4d7fa91839d1b809cd85074aae0698f8",
+          "summary": "Write and test infrastructure policies against representative plans.",
+          "url": "https://github.com/hashicorp/agent-skills/blob/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/terraform-policy/SKILL.md",
+          "category": "release",
+          "license": {
+            "spdx": "MPL-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/hashicorp/agent-skills/blob/5e30fa5c867ba6777c37e4206babfd08049c396f/LICENSE",
+            "redistribution": "review",
+            "notes": "Root MPL notice. Review file-level obligations for changes or redistribution."
+          },
+          "requires": [
+            "Terraform policy environment"
+          ]
+        },
+        {
+          "id": "terraform-test",
+          "name": "terraform-test",
+          "path": "plugins/terraform/skills/terraform-test/SKILL.md",
+          "blobSha": "2feebcc9f3c5b9e61a05119087f4fc328b9edf9f",
+          "summary": "Check module assumptions with Terraform test scenarios and assertions.",
+          "url": "https://github.com/hashicorp/agent-skills/blob/5e30fa5c867ba6777c37e4206babfd08049c396f/plugins/terraform/skills/terraform-test/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MPL-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/hashicorp/agent-skills/blob/5e30fa5c867ba6777c37e4206babfd08049c396f/LICENSE",
+            "redistribution": "review",
+            "notes": "Root MPL notice. Review file-level obligations for changes or redistribution."
+          },
+          "requires": [
+            "Terraform project",
+            "Test environment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heygen-com-hyperframes",
+      "repository": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "commit": "1d942b4516b1758417e476385ff429fe41f834ba",
+      "committedAt": "2026-12-14T02:28:40Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/heygen-com/hyperframes/blob/1d942b4516b1758417e476385ff429fe41f834ba/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "HTML motion design and media assembly in HyperFrames projects.",
+      "categories": [
+        "audio",
+        "design"
+      ],
+      "skills": [
+        {
+          "id": "hyperframes",
+          "name": "hyperframes",
+          "path": "skills/hyperframes/SKILL.md",
+          "blobSha": "759b2dcacf1cbbb284bb8ae6a4fc7bbc14166692",
+          "summary": "Build and render a timed motion sequence using HTML and web animation.",
+          "url": "https://github.com/heygen-com/hyperframes/blob/1d942b4516b1758417e476385ff429fe41f834ba/skills/hyperframes/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/heygen-com/hyperframes/blob/1d942b4516b1758417e476385ff429fe41f834ba/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "HyperFrames",
+            "HTML composition"
+          ]
+        },
+        {
+          "id": "media-use",
+          "name": "media-use",
+          "path": "skills/media-use/SKILL.md",
+          "blobSha": "5fff4523a5199bb7d81af67a39672e32800d974f",
+          "summary": "Select footage, artwork and sound for a HyperFrames production.",
+          "url": "https://github.com/heygen-com/hyperframes/blob/1d942b4516b1758417e476385ff429fe41f834ba/skills/media-use/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/heygen-com/hyperframes/blob/1d942b4516b1758417e476385ff429fe41f834ba/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Media brief",
+            "Asset sources"
+          ]
+        },
+        {
+          "id": "slideshow",
+          "name": "slideshow",
+          "path": "skills/slideshow/SKILL.md",
+          "blobSha": "506d7cea85380595578060c4bfa957dd1ba34b69",
+          "summary": "Arrange a live presentation with fragment reveals and branching navigation.",
+          "url": "https://github.com/heygen-com/hyperframes/blob/1d942b4516b1758417e476385ff429fe41f834ba/skills/slideshow/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/heygen-com/hyperframes/blob/1d942b4516b1758417e476385ff429fe41f834ba/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "HyperFrames",
+            "Slide outline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "huggingface-skills",
+      "repository": "huggingface/skills",
+      "url": "https://github.com/huggingface/skills",
+      "commit": "b6c2970abe68217cdca8236c92c1cb82cbb1b0c7",
+      "committedAt": "2026-12-11T12:04:33Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/huggingface/skills/blob/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Dataset preparation, papers and interactive model demos on the Hub.",
+      "categories": [
+        "data",
+        "models",
+        "research"
+      ],
+      "skills": [
+        {
+          "id": "huggingface-datasets",
+          "name": "huggingface-datasets",
+          "path": "skills/huggingface-datasets/SKILL.md",
+          "blobSha": "abafddcbe62bd6e549c095ee9ce23b921081fe22",
+          "summary": "Check splits, features and sample rows before adopting a hosted dataset.",
+          "url": "https://github.com/huggingface/skills/blob/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/skills/huggingface-datasets/SKILL.md",
+          "category": "data",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/huggingface/skills/blob/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Dataset identifier",
+            "Dataset Viewer API"
+          ]
+        },
+        {
+          "id": "huggingface-gradio",
+          "name": "huggingface-gradio",
+          "path": "skills/huggingface-gradio/SKILL.md",
+          "blobSha": "638a69b1126dc7206974fc77899e5f83f5d3752b",
+          "summary": "Connect a model to an interactive demo with inspectable inputs and outputs.",
+          "url": "https://github.com/huggingface/skills/blob/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/skills/huggingface-gradio/SKILL.md",
+          "category": "models",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/huggingface/skills/blob/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Python",
+            "Gradio"
+          ]
+        },
+        {
+          "id": "huggingface-papers",
+          "name": "huggingface-papers",
+          "path": "skills/huggingface-papers/SKILL.md",
+          "blobSha": "e65fc90acabc30208883238ec89a27c4cdc1b57e",
+          "summary": "Look up a paper and inspect its linked models, datasets and supporting material.",
+          "url": "https://github.com/huggingface/skills/blob/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/skills/huggingface-papers/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/huggingface/skills/blob/b6c2970abe68217cdca8236c92c1cb82cbb1b0c7/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Hugging Face Hub"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mattpocock-skills",
+      "repository": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
+      "committedAt": "2026-12-13T20:52:04Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Practical specification, domain modeling and test design for maintainers.",
+      "categories": [
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "domain-modeling",
+          "name": "domain-modeling",
+          "path": "skills/engineering/domain-modeling/SKILL.md",
+          "blobSha": "310b16e0b7147a1f566921273829574c11e02b39",
+          "summary": "Define domain entities and invariants before committing them to interfaces.",
+          "url": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/domain-modeling/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Project terminology"
+          ]
+        },
+        {
+          "id": "tdd",
+          "name": "tdd",
+          "path": "skills/engineering/tdd/SKILL.md",
+          "blobSha": "2b63efb42ec0ed6884b33a2e4e0bf9eb3383a1dd",
+          "summary": "Grow a behavior through small failing and passing examples at a public boundary.",
+          "url": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/tdd/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Test harness"
+          ]
+        },
+        {
+          "id": "to-spec",
+          "name": "to-spec",
+          "path": "skills/engineering/to-spec/SKILL.md",
+          "blobSha": "3f52599ae2a4347aee5a07432c2707518e691a7f",
+          "summary": "Turn a settled discussion into requirements, acceptance cases and an issue draft.",
+          "url": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/skills/engineering/to-spec/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/mattpocock/skills/blob/dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Agreed scope",
+            "Issue tracker for publication"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-playwright",
+      "repository": "microsoft/playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "commit": "dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a",
+      "committedAt": "2026-12-12T02:59:05Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/microsoft/playwright/blob/dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Browser trace analysis and isolated component testing by the Playwright team.",
+      "categories": [
+        "automation",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "playwright-component-testing",
+          "name": "playwright-component-testing",
+          "path": "packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md",
+          "blobSha": "60b97bf8604e3484ccf3a56d4dfc73b4b4277b80",
+          "summary": "Exercise component states in a browser through an isolated story gallery.",
+          "url": "https://github.com/microsoft/playwright/blob/dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a/packages/playwright-core/src/tools/skills/playwright-component-testing/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/microsoft/playwright/blob/dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Playwright",
+            "Component stories"
+          ]
+        },
+        {
+          "id": "playwright-trace",
+          "name": "playwright-trace",
+          "path": "packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md",
+          "blobSha": "b3b2aed2ab1d8ff06227b486c5be7f9339fe0b8c",
+          "summary": "Locate the failing action and inspect the corresponding network and page state.",
+          "url": "https://github.com/microsoft/playwright/blob/dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a/packages/playwright-core/src/tools/skills/playwright-trace/SKILL.md",
+          "category": "automation",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/microsoft/playwright/blob/dcbcc870499b8c4f05da35d9a52cc9c930cc5b7a/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Playwright trace archive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modelcontextprotocol-inspector",
+      "repository": "modelcontextprotocol/inspector",
+      "url": "https://github.com/modelcontextprotocol/inspector",
+      "commit": "e2a07b2019bc885bc5a36b4a13eb3b37a0d87b0a",
+      "committedAt": "2026-12-11T09:33:30Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": null,
+        "path": "LICENSE",
+        "url": "https://github.com/modelcontextprotocol/inspector/blob/e2a07b2019bc885bc5a36b4a13eb3b37a0d87b0a/LICENSE",
+        "redistribution": "reference-only",
+        "notes": "Root notice describes the MIT to Apache-2.0 transition and separate CC-BY-4.0 documentation terms. Check file history and scope."
+      },
+      "summary": "Protocol diagnostics for a running Model Context Protocol server.",
+      "categories": [
+        "automation"
+      ],
+      "skills": [
+        {
+          "id": "mcpdo",
+          "name": "mcpdo",
+          "path": "skills/mcpdo/SKILL.md",
+          "blobSha": "f21b41a9bbdc94c06b76aae9644822c669ca72ed",
+          "summary": "Inspect a server’s tools, prompts and resources from a command-line client.",
+          "url": "https://github.com/modelcontextprotocol/inspector/blob/e2a07b2019bc885bc5a36b4a13eb3b37a0d87b0a/skills/mcpdo/SKILL.md",
+          "category": "automation",
+          "license": {
+            "spdx": null,
+            "path": "LICENSE",
+            "url": "https://github.com/modelcontextprotocol/inspector/blob/e2a07b2019bc885bc5a36b4a13eb3b37a0d87b0a/LICENSE",
+            "redistribution": "reference-only",
+            "notes": "Root notice describes the MIT to Apache-2.0 transition and separate CC-BY-4.0 documentation terms. Check file history and scope."
+          },
+          "requires": [
+            "MCP server",
+            "mcpdo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modelcontextprotocol-typescript-sdk",
+      "repository": "modelcontextprotocol/typescript-sdk",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "commit": "afbf9de8303246c7af7a60fa5baa5c85fe6e20db",
+      "committedAt": "2026-12-08T15:36:35Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": null,
+        "path": "LICENSE",
+        "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/afbf9de8303246c7af7a60fa5baa5c85fe6e20db/LICENSE",
+        "redistribution": "reference-only",
+        "notes": "Root notice describes the MIT to Apache-2.0 transition and separate CC-BY-4.0 documentation terms. Check file history and scope."
+      },
+      "summary": "Official TypeScript integration and SDK migration guidance for MCP developers.",
+      "categories": [
+        "automation",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "mcp-typescript-sdk-skills",
+          "name": "mcp-typescript-sdk-skills",
+          "path": "skills/mcp-typescript-sdk-skills/SKILL.md",
+          "blobSha": "131b572e7965bdc88e92434828cf8656b09b758c",
+          "summary": "Publish or read a skill through the MCP Skills extension and resource interface.",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/afbf9de8303246c7af7a60fa5baa5c85fe6e20db/skills/mcp-typescript-sdk-skills/SKILL.md",
+          "category": "automation",
+          "license": {
+            "spdx": null,
+            "path": "LICENSE",
+            "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/afbf9de8303246c7af7a60fa5baa5c85fe6e20db/LICENSE",
+            "redistribution": "reference-only",
+            "notes": "Root notice describes the MIT to Apache-2.0 transition and separate CC-BY-4.0 documentation terms. Check file history and scope."
+          },
+          "requires": [
+            "TypeScript SDK",
+            "Compatible MCP host"
+          ]
+        },
+        {
+          "id": "mcp-typescript-sdk-upgrade-to-v2",
+          "name": "mcp-typescript-sdk-upgrade-to-v2",
+          "path": "skills/mcp-typescript-sdk-upgrade-to-v2/SKILL.md",
+          "blobSha": "d80ddc2041fb30f690671aa47ebdcdefc28a2c35",
+          "summary": "Migrate TypeScript SDK imports and server or client behavior across major versions.",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/afbf9de8303246c7af7a60fa5baa5c85fe6e20db/skills/mcp-typescript-sdk-upgrade-to-v2/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": null,
+            "path": "LICENSE",
+            "url": "https://github.com/modelcontextprotocol/typescript-sdk/blob/afbf9de8303246c7af7a60fa5baa5c85fe6e20db/LICENSE",
+            "redistribution": "reference-only",
+            "notes": "Root notice describes the MIT to Apache-2.0 transition and separate CC-BY-4.0 documentation terms. Check file history and scope."
+          },
+          "requires": [
+            "TypeScript project",
+            "SDK version inventory"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "neondatabase-agent-skills",
+      "repository": "neondatabase/agent-skills",
+      "url": "https://github.com/neondatabase/agent-skills",
+      "commit": "974866428f5ac6b479f35e6e8f876a067ae991b9",
+      "committedAt": "2026-12-11T20:16:55Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/neondatabase/agent-skills/blob/974866428f5ac6b479f35e6e8f876a067ae991b9/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Serverless Postgres and identity integration on Neon.",
+      "categories": [
+        "data",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "neon-auth",
+          "name": "neon-auth",
+          "path": "skills/neon-auth/SKILL.md",
+          "blobSha": "7c518d324c196928b08567530224cc5b71fd3328",
+          "summary": "Connect authentication flows and session handling to a Neon-backed application.",
+          "url": "https://github.com/neondatabase/agent-skills/blob/974866428f5ac6b479f35e6e8f876a067ae991b9/skills/neon-auth/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/neondatabase/agent-skills/blob/974866428f5ac6b479f35e6e8f876a067ae991b9/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Neon Auth",
+            "Application source"
+          ]
+        },
+        {
+          "id": "neon-postgres",
+          "name": "neon-postgres",
+          "path": "skills/neon-postgres/SKILL.md",
+          "blobSha": "187f35f3f7035c1d07f821694476543aa686006f",
+          "summary": "Choose a connection mode and plan branch-aware Postgres changes.",
+          "url": "https://github.com/neondatabase/agent-skills/blob/974866428f5ac6b479f35e6e8f876a067ae991b9/skills/neon-postgres/SKILL.md",
+          "category": "data",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/neondatabase/agent-skills/blob/974866428f5ac6b479f35e6e8f876a067ae991b9/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Neon project"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netlify-context-and-tools",
+      "repository": "netlify/context-and-tools",
+      "url": "https://github.com/netlify/context-and-tools",
+      "commit": "7b7bae3041df96c61854a20459f6775b1bcc9d63",
+      "committedAt": "2026-12-10T19:06:21Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/netlify/context-and-tools/blob/7b7bae3041df96c61854a20459f6775b1bcc9d63/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Site deployments and MCP server hosting on Netlify.",
+      "categories": [
+        "automation",
+        "release"
+      ],
+      "skills": [
+        {
+          "id": "netlify-deploy",
+          "name": "netlify-deploy",
+          "path": "agent-plugin/skills/netlify-deploy/SKILL.md",
+          "blobSha": "bb9688a39f24768960210b8dba21e634d93c9cf0",
+          "summary": "Configure deployment settings and compare preview behavior with the intended release.",
+          "url": "https://github.com/netlify/context-and-tools/blob/7b7bae3041df96c61854a20459f6775b1bcc9d63/agent-plugin/skills/netlify-deploy/SKILL.md",
+          "category": "release",
+          "license": {
+            "spdx": "MIT",
+            "path": "agent-plugin/LICENSE",
+            "url": "https://github.com/netlify/context-and-tools/blob/7b7bae3041df96c61854a20459f6775b1bcc9d63/agent-plugin/LICENSE",
+            "redistribution": "review",
+            "notes": "Plugin license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Netlify site",
+            "Deployment access"
+          ]
+        },
+        {
+          "id": "netlify-mcp-servers",
+          "name": "netlify-mcp-servers",
+          "path": "agent-plugin/skills/netlify-mcp-servers/SKILL.md",
+          "blobSha": "2a74ce35a9b0f7360659875ae49a767dd02eaa15",
+          "summary": "Plan hosting, authentication and testing for an MCP server on Netlify.",
+          "url": "https://github.com/netlify/context-and-tools/blob/7b7bae3041df96c61854a20459f6775b1bcc9d63/agent-plugin/skills/netlify-mcp-servers/SKILL.md",
+          "category": "automation",
+          "license": {
+            "spdx": "MIT",
+            "path": "agent-plugin/LICENSE",
+            "url": "https://github.com/netlify/context-and-tools/blob/7b7bae3041df96c61854a20459f6775b1bcc9d63/agent-plugin/LICENSE",
+            "redistribution": "review",
+            "notes": "Plugin license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Netlify project",
+            "MCP client"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obra-superpowers",
+      "repository": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "committedAt": "2026-12-12T00:00:15Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Structured engineering techniques for debugging, parallel work and verification.",
+      "categories": [
+        "agent-workflows",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "dispatching-parallel-agents",
+          "name": "dispatching-parallel-agents",
+          "path": "skills/dispatching-parallel-agents/SKILL.md",
+          "blobSha": "3fa091b348bbe0a18eaa0e17e9092c97f7005cbe",
+          "summary": "Separate independent investigations and reconcile overlapping findings.",
+          "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/dispatching-parallel-agents/SKILL.md",
+          "category": "agent-workflows",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Delegation support",
+            "Independent tasks"
+          ]
+        },
+        {
+          "id": "systematic-debugging",
+          "name": "systematic-debugging",
+          "path": "skills/systematic-debugging/SKILL.md",
+          "blobSha": "49ac00f03e8d6cd4e5bcc231baab562530e0841d",
+          "summary": "Trace a failure to its cause and test the smallest explanation before repair.",
+          "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Failure reproduction"
+          ]
+        },
+        {
+          "id": "using-git-worktrees",
+          "name": "using-git-worktrees",
+          "path": "skills/using-git-worktrees/SKILL.md",
+          "blobSha": "6c582179f7859f267ff34de225828f69dd208430",
+          "summary": "Isolate work in a separate checkout and verify its starting revision.",
+          "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/using-git-worktrees/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Git repository"
+          ]
+        },
+        {
+          "id": "verification-before-completion",
+          "name": "verification-before-completion",
+          "path": "skills/verification-before-completion/SKILL.md",
+          "blobSha": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc",
+          "summary": "Rerun the checks behind a proposed completion claim and record any exceptions.",
+          "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
+          "category": "agent-workflows",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Acceptance checks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openai-plugins",
+      "repository": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "commit": "31d70cc1dabdeb08f4e12e9b2209de4d262e7f96",
+      "committedAt": "2026-12-10T22:55:23Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": null,
+        "path": null,
+        "url": null,
+        "redistribution": "reference-only",
+        "notes": "No shared license file at the repository root. Check each skill and plugin separately."
+      },
+      "summary": "Application building and test guidance from the public plugin collection.",
+      "categories": [
+        "agent-workflows",
+        "automation",
+        "data",
+        "design",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "agents-sdk",
+          "name": "agents-sdk",
+          "path": "plugins/openai-developers/skills/agents-sdk/SKILL.md",
+          "blobSha": "fad004d18f94c7d1f06fe44902003014f6d23e0a",
+          "summary": "Model agent responsibilities, tool calls and evaluations for an SDK application.",
+          "url": "https://github.com/openai/plugins/blob/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/openai-developers/skills/agents-sdk/SKILL.md",
+          "category": "agent-workflows",
+          "license": {
+            "spdx": null,
+            "path": null,
+            "url": null,
+            "redistribution": "reference-only",
+            "notes": "No shared license file at the repository root. Check each skill and plugin separately."
+          },
+          "requires": [
+            "OpenAI Agents SDK"
+          ]
+        },
+        {
+          "id": "build-chatgpt-app",
+          "name": "build-chatgpt-app",
+          "path": "plugins/openai-developers/skills/build-chatgpt-app/SKILL.md",
+          "blobSha": "0ff80dbe7e8863b37d0ea38f70250ba6df97e8b9",
+          "summary": "Connect an interactive ChatGPT app widget to an MCP tool contract.",
+          "url": "https://github.com/openai/plugins/blob/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/openai-developers/skills/build-chatgpt-app/SKILL.md",
+          "category": "automation",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "plugins/openai-developers/skills/build-chatgpt-app/LICENSE.txt",
+            "url": "https://github.com/openai/plugins/blob/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/openai-developers/skills/build-chatgpt-app/LICENSE.txt",
+            "redistribution": "review",
+            "notes": "Skill license file inspected. Verify third-party assets and any required notices."
+          },
+          "requires": [
+            "Apps SDK",
+            "MCP server"
+          ]
+        },
+        {
+          "id": "frontend-app-builder",
+          "name": "frontend-app-builder",
+          "path": "plugins/build-web-apps/skills/frontend-app-builder/SKILL.md",
+          "blobSha": "986beda228c1b4ee6a8882dc54eddd95ebcf2be6",
+          "summary": "Build a new application interface around the product’s content and core journey.",
+          "url": "https://github.com/openai/plugins/blob/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/build-web-apps/skills/frontend-app-builder/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": null,
+            "path": null,
+            "url": null,
+            "redistribution": "reference-only",
+            "notes": "No shared license file at the repository root. Check each skill and plugin separately."
+          },
+          "requires": [
+            "Product brief",
+            "Frontend workspace"
+          ]
+        },
+        {
+          "id": "frontend-testing-debugging",
+          "name": "frontend-testing-debugging",
+          "path": "plugins/build-web-apps/skills/frontend-testing-debugging/SKILL.md",
+          "blobSha": "ef1203a0f13dfac578bca75139c6ffdfafa730d3",
+          "summary": "Reproduce a rendered UI failure and verify a targeted change in the browser.",
+          "url": "https://github.com/openai/plugins/blob/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/build-web-apps/skills/frontend-testing-debugging/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": null,
+            "path": null,
+            "url": null,
+            "redistribution": "reference-only",
+            "notes": "No shared license file at the repository root. Check each skill and plugin separately."
+          },
+          "requires": [
+            "Running frontend",
+            "Interactive browser"
+          ]
+        },
+        {
+          "id": "jupyter-notebooks",
+          "name": "jupyter-notebooks",
+          "path": "plugins/data-analytics/skills/jupyter-notebooks/SKILL.md",
+          "blobSha": "bd7d3b74f5acc85ef6c08e0fe12ebedc9e7470e0",
+          "summary": "Build and rerun a SQL or Python notebook with inspectable intermediate results.",
+          "url": "https://github.com/openai/plugins/blob/31d70cc1dabdeb08f4e12e9b2209de4d262e7f96/plugins/data-analytics/skills/jupyter-notebooks/SKILL.md",
+          "category": "data",
+          "license": {
+            "spdx": null,
+            "path": null,
+            "url": null,
+            "redistribution": "reference-only",
+            "notes": "No shared license file at the repository root. Check each skill and plugin separately."
+          },
+          "requires": [
+            "Jupyter",
+            "Sample data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pbakaus-impeccable",
+      "repository": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "commit": "e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4",
+      "committedAt": "2026-12-14T01:16:49Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/pbakaus/impeccable/blob/e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4/LICENSE",
+        "redistribution": "review",
+        "notes": "Root Apache license and NOTICE.md. Check attribution for adapted material."
+      },
+      "summary": "A design critique and refinement toolkit for shipped interfaces.",
+      "categories": [
+        "design"
+      ],
+      "skills": [
+        {
+          "id": "impeccable",
+          "name": "impeccable",
+          "path": ".agents/skills/impeccable/SKILL.md",
+          "blobSha": "43463a173c74106dac07b537f4ffbd6ec2d1f885",
+          "summary": "Check visual hierarchy, typography and interaction quality before a focused redesign.",
+          "url": "https://github.com/pbakaus/impeccable/blob/e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4/.agents/skills/impeccable/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/pbakaus/impeccable/blob/e009f2ec23b43ddc9ff975ec7cdf15aa17f904f4/LICENSE",
+            "redistribution": "review",
+            "notes": "Root Apache license and NOTICE.md. Check attribution for adapted material."
+          },
+          "requires": [
+            "Rendered interface"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "railwayapp-railway-skills",
+      "repository": "railwayapp/railway-skills",
+      "url": "https://github.com/railwayapp/railway-skills",
+      "commit": "38dc49f8f6dbc5c9fe808be05f6e619001ab6dfc",
+      "committedAt": "2026-12-09T09:07:19Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/railwayapp/railway-skills/blob/38dc49f8f6dbc5c9fe808be05f6e619001ab6dfc/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Service and environment management with Railway.",
+      "categories": [
+        "release"
+      ],
+      "skills": [
+        {
+          "id": "use-railway",
+          "name": "use-railway",
+          "path": "plugins/railway/skills/use-railway/SKILL.md",
+          "blobSha": "4e9ae391ca6aa2aefad089f88beb0cb223d25611",
+          "summary": "Inspect linked environments and trace deployment behavior across Railway services.",
+          "url": "https://github.com/railwayapp/railway-skills/blob/38dc49f8f6dbc5c9fe808be05f6e619001ab6dfc/plugins/railway/skills/use-railway/SKILL.md",
+          "category": "release",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/railwayapp/railway-skills/blob/38dc49f8f6dbc5c9fe808be05f6e619001ab6dfc/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Railway project",
+            "Service access"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remotion-dev-skills",
+      "repository": "remotion-dev/skills",
+      "url": "https://github.com/remotion-dev/skills",
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "committedAt": "2026-12-07T10:56:42Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": null,
+        "path": null,
+        "url": null,
+        "redistribution": "reference-only",
+        "notes": "No root or selected skill license file located. Remotion software terms are a separate question."
+      },
+      "summary": "Video creation, captioning, composition and output using Remotion.",
+      "categories": [
+        "audio"
+      ],
+      "skills": [
+        {
+          "id": "remotion-captions",
+          "name": "remotion-captions",
+          "path": "skills/remotion-captions/SKILL.md",
+          "blobSha": "682180162f8f716c957d1bcab96b5e676e269953",
+          "summary": "Group words into caption pages and animate them against the composition clock.",
+          "url": "https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-captions/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": null,
+            "path": null,
+            "url": null,
+            "redistribution": "reference-only",
+            "notes": "No root or selected skill license file located. Remotion software terms are a separate question."
+          },
+          "requires": [
+            "Timed transcript",
+            "Remotion"
+          ]
+        },
+        {
+          "id": "remotion-create",
+          "name": "remotion-create",
+          "path": "skills/remotion-create/SKILL.md",
+          "blobSha": "aaca8825a82b8393da771dfade3668c8dd08284b",
+          "summary": "Organize an initial video composition around target dimensions, scenes and assets.",
+          "url": "https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-create/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": null,
+            "path": null,
+            "url": null,
+            "redistribution": "reference-only",
+            "notes": "No root or selected skill license file located. Remotion software terms are a separate question."
+          },
+          "requires": [
+            "Remotion project",
+            "Creative brief"
+          ]
+        },
+        {
+          "id": "remotion-multimedia",
+          "name": "remotion-multimedia",
+          "path": "skills/remotion-multimedia/SKILL.md",
+          "blobSha": "4b9dce11432a3253a3651c3a4ee75c90cca1ef3a",
+          "summary": "Inspect and process source tracks for a Remotion timeline.",
+          "url": "https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-multimedia/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": null,
+            "path": null,
+            "url": null,
+            "redistribution": "reference-only",
+            "notes": "No root or selected skill license file located. Remotion software terms are a separate question."
+          },
+          "requires": [
+            "Media assets",
+            "Mediabunny"
+          ]
+        },
+        {
+          "id": "remotion-render",
+          "name": "remotion-render",
+          "path": "skills/remotion-render/SKILL.md",
+          "blobSha": "27cd87ca8700f373881856785c013881980ff74d",
+          "summary": "Export a composition to a video, still or editable timeline and inspect the result.",
+          "url": "https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-render/SKILL.md",
+          "category": "audio",
+          "license": {
+            "spdx": null,
+            "path": null,
+            "url": null,
+            "redistribution": "reference-only",
+            "notes": "No root or selected skill license file located. Remotion software terms are a separate question."
+          },
+          "requires": [
+            "Remotion project",
+            "Render environment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resend-resend-skills",
+      "repository": "resend/resend-skills",
+      "url": "https://github.com/resend/resend-skills",
+      "commit": "5ac4f42e1b50a6f507c77195c36c1cbde0484725",
+      "committedAt": "2026-12-11T16:07:58Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/resend/resend-skills/blob/5ac4f42e1b50a6f507c77195c36c1cbde0484725/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Transactional email infrastructure and template authoring.",
+      "categories": [
+        "design",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "email-best-practices",
+          "name": "email-best-practices",
+          "path": "skills/email-best-practices/SKILL.md",
+          "blobSha": "efcf55486157cc2322c33e16d918d39bc5e1695b",
+          "summary": "Diagnose delivery failures and plan domain authentication or bounce handling.",
+          "url": "https://github.com/resend/resend-skills/blob/5ac4f42e1b50a6f507c77195c36c1cbde0484725/skills/email-best-practices/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/resend/resend-skills/blob/5ac4f42e1b50a6f507c77195c36c1cbde0484725/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Email service",
+            "Delivery logs"
+          ]
+        },
+        {
+          "id": "react-email",
+          "name": "react-email",
+          "path": "skills/react-email/SKILL.md",
+          "blobSha": "0b495e5bf5273c068f5c28a6dd8377d27a08c45a",
+          "summary": "Create reusable HTML email components and check rendering across mail clients.",
+          "url": "https://github.com/resend/resend-skills/blob/5ac4f42e1b50a6f507c77195c36c1cbde0484725/skills/react-email/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/resend/resend-skills/blob/5ac4f42e1b50a6f507c77195c36c1cbde0484725/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "React Email"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shadcn-ui-ui",
+      "repository": "shadcn-ui/ui",
+      "url": "https://github.com/shadcn-ui/ui",
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "committedAt": "2026-12-07T21:07:39Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE.md",
+        "url": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/LICENSE.md",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Component selection and migration in shadcn projects.",
+      "categories": [
+        "design",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "migrate-radix-to-base",
+          "name": "migrate-radix-to-base",
+          "path": "skills/migrate-radix-to-base/SKILL.md",
+          "blobSha": "5eb5dc5700eb2665e1f36075dd2f1587a63577d3",
+          "summary": "Plan a move to Base UI while retaining keyboard behavior and component state.",
+          "url": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/skills/migrate-radix-to-base/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE.md",
+            "url": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/LICENSE.md",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "React project",
+            "Radix components"
+          ]
+        },
+        {
+          "id": "shadcn",
+          "name": "shadcn",
+          "path": "skills/shadcn/SKILL.md",
+          "blobSha": "13c9260a410d3d35676be1acbbe5cce606cbbde6",
+          "summary": "Select registry components and adapt variants to the installed project’s conventions.",
+          "url": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/skills/shadcn/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE.md",
+            "url": "https://github.com/shadcn-ui/ui/blob/c666d3cf934de461faf5ebfb24717cf06ab3bbd5/LICENSE.md",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "shadcn project"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stripe-ai",
+      "repository": "stripe/ai",
+      "url": "https://github.com/stripe/ai",
+      "commit": "ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0",
+      "committedAt": "2026-12-10T18:17:35Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/stripe/ai/blob/ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Payment integration and connected account onboarding guidance.",
+      "categories": [
+        "business",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "connect-recommend",
+          "name": "connect-recommend",
+          "path": "skills/connect-recommend/SKILL.md",
+          "blobSha": "fafab9b0fb71b3dfa0fd45bc4a31258ec4c34e8a",
+          "summary": "Compare Connect configurations against account ownership and charge flows.",
+          "url": "https://github.com/stripe/ai/blob/ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0/skills/connect-recommend/SKILL.md",
+          "category": "business",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/stripe/ai/blob/ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Platform payment model"
+          ]
+        },
+        {
+          "id": "connect-required-verification-information",
+          "name": "connect-required-verification-information",
+          "path": "skills/connect-required-verification-information/SKILL.md",
+          "blobSha": "3e3d759799dfb04239b8a6e9f3e80b455411c055",
+          "summary": "Identify which verification information a connected account still needs.",
+          "url": "https://github.com/stripe/ai/blob/ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0/skills/connect-required-verification-information/SKILL.md",
+          "category": "business",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/stripe/ai/blob/ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Connected account requirements"
+          ]
+        },
+        {
+          "id": "stripe-best-practices",
+          "name": "stripe-best-practices",
+          "path": "skills/stripe-best-practices/SKILL.md",
+          "blobSha": "b4b3bdd6b954041c014bfcd23d32db4cc66c4c84",
+          "summary": "Choose an integration shape for checkout, billing or payment event handling.",
+          "url": "https://github.com/stripe/ai/blob/ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0/skills/stripe-best-practices/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/stripe/ai/blob/ddbb32594e7eddc992b49cd610ba1d63b6ce8dd0/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Stripe integration",
+            "Test environment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supabase-agent-skills",
+      "repository": "supabase/agent-skills",
+      "url": "https://github.com/supabase/agent-skills",
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "committedAt": "2026-10-02T12:34:48Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Postgres performance and application development on Supabase.",
+      "categories": [
+        "data",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "supabase",
+          "name": "supabase",
+          "path": "skills/supabase/SKILL.md",
+          "blobSha": "66093e0a0f8d9268094c1a4b38c04419b787ca89",
+          "summary": "Connect database, authentication and storage behavior to a Supabase application.",
+          "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Supabase project"
+          ]
+        },
+        {
+          "id": "supabase-postgres-best-practices",
+          "name": "supabase-postgres-best-practices",
+          "path": "skills/supabase-postgres-best-practices/SKILL.md",
+          "blobSha": "6400792389dfcc82c81953054e546bd72ebcd259",
+          "summary": "Check indexes, query shape, concurrency and policies against measured workloads.",
+          "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices/SKILL.md",
+          "category": "data",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/supabase/agent-skills/blob/c9be0e931b7930f7d02126d04774d904c381e7d7/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Postgres schema",
+            "Query plans"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "upstash-context7",
+      "repository": "upstash/context7",
+      "url": "https://github.com/upstash/context7",
+      "commit": "bd79dd99ee929d0dacd0265d69255c8955529b11",
+      "committedAt": "2026-12-11T09:32:43Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "url": "https://github.com/upstash/context7/blob/bd79dd99ee929d0dacd0265d69255c8955529b11/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Version-aware library documentation lookup using Context7.",
+      "categories": [
+        "research"
+      ],
+      "skills": [
+        {
+          "id": "context7-mcp",
+          "name": "context7-mcp",
+          "path": "skills/context7-mcp/SKILL.md",
+          "blobSha": "a3d816a38fe1a3a864dde55828c6c2b16464cc63",
+          "summary": "Identify a library and retrieve documentation for the relevant release or API.",
+          "url": "https://github.com/upstash/context7/blob/bd79dd99ee929d0dacd0265d69255c8955529b11/skills/context7-mcp/SKILL.md",
+          "category": "research",
+          "license": {
+            "spdx": "MIT",
+            "path": "LICENSE",
+            "url": "https://github.com/upstash/context7/blob/bd79dd99ee929d0dacd0265d69255c8955529b11/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Context7 MCP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vercel-labs-agent-browser",
+      "repository": "vercel-labs/agent-browser",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "commit": "8e9f220d597179f9176e1b0c99f569fd2ef40f8e",
+      "committedAt": "2026-12-12T06:11:09Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "url": "https://github.com/vercel-labs/agent-browser/blob/8e9f220d597179f9176e1b0c99f569fd2ef40f8e/LICENSE",
+        "redistribution": "review",
+        "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+      },
+      "summary": "Command-line browser automation for repeatable web journeys.",
+      "categories": [
+        "automation"
+      ],
+      "skills": [
+        {
+          "id": "agent-browser",
+          "name": "agent-browser",
+          "path": "skills/agent-browser/SKILL.md",
+          "blobSha": "f2e2ce9eba0ffb82b201fc76689ec8740f17eba4",
+          "summary": "Navigate a page using element references and observe state across actions.",
+          "url": "https://github.com/vercel-labs/agent-browser/blob/8e9f220d597179f9176e1b0c99f569fd2ef40f8e/skills/agent-browser/SKILL.md",
+          "category": "automation",
+          "license": {
+            "spdx": "Apache-2.0",
+            "path": "LICENSE",
+            "url": "https://github.com/vercel-labs/agent-browser/blob/8e9f220d597179f9176e1b0c99f569fd2ef40f8e/LICENSE",
+            "redistribution": "review",
+            "notes": "Root license observed. Check the selected files, notices and dependencies before reuse."
+          },
+          "requires": [
+            "Agent Browser CLI",
+            "Test browser"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vercel-labs-agent-skills",
+      "repository": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "committedAt": "2026-12-11T12:33:57Z",
+      "checkedAt": "2026-12-14T03:01:57Z",
+      "license": {
+        "spdx": "MIT",
+        "path": "README.md",
+        "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/README.md",
+        "redistribution": "reference-only",
+        "notes": "README declares MIT. A full license notice was not located at the root."
+      },
+      "summary": "React performance, component architecture, transitions and interface review.",
+      "categories": [
+        "design",
+        "engineering"
+      ],
+      "skills": [
+        {
+          "id": "vercel-composition-patterns",
+          "name": "vercel-composition-patterns",
+          "path": "skills/composition-patterns/SKILL.md",
+          "blobSha": "c254967f2c09fab17a8c2f123a4f1d55d95a4eae",
+          "summary": "Replace growing sets of Boolean props with explicit component variants and composition.",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "skills/composition-patterns/SKILL.md",
+            "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns/SKILL.md",
+            "redistribution": "reference-only",
+            "notes": "Skill header declares MIT, as does the README. Confirm the full notice before copying."
+          },
+          "requires": [
+            "React components"
+          ]
+        },
+        {
+          "id": "vercel-react-best-practices",
+          "name": "vercel-react-best-practices",
+          "path": "skills/react-best-practices/SKILL.md",
+          "blobSha": "f5a51b96071cb285913badc2376c2aa56d9124a7",
+          "summary": "Trace request waterfalls, oversized bundles and avoidable React rendering work.",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md",
+          "category": "engineering",
+          "license": {
+            "spdx": "MIT",
+            "path": "skills/react-best-practices/SKILL.md",
+            "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices/SKILL.md",
+            "redistribution": "reference-only",
+            "notes": "Skill header declares MIT, as does the README. Confirm the full notice before copying."
+          },
+          "requires": [
+            "React or Next.js code"
+          ]
+        },
+        {
+          "id": "vercel-react-view-transitions",
+          "name": "vercel-react-view-transitions",
+          "path": "skills/react-view-transitions/SKILL.md",
+          "blobSha": "02fe6393105985130408cab4ad07deee8f17411f",
+          "summary": "Coordinate route or element changes with React view transitions.",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-view-transitions/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "MIT",
+            "path": "skills/react-view-transitions/SKILL.md",
+            "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-view-transitions/SKILL.md",
+            "redistribution": "reference-only",
+            "notes": "Skill header declares MIT, as does the README. Confirm the full notice before copying."
+          },
+          "requires": [
+            "React project",
+            "Supported browser"
+          ]
+        },
+        {
+          "id": "web-design-guidelines",
+          "name": "web-design-guidelines",
+          "path": "skills/web-design-guidelines/SKILL.md",
+          "blobSha": "6e67f6e080d104973fe89a7903464c74d980edca",
+          "summary": "Review interface code against the linked web guidelines and identify affected lines.",
+          "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md",
+          "category": "design",
+          "license": {
+            "spdx": "MIT",
+            "path": "README.md",
+            "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/README.md",
+            "redistribution": "reference-only",
+            "notes": "README declares MIT. A full license notice was not located at the root."
+          },
+          "requires": [
+            "UI source",
+            "Web Interface Guidelines"
+          ]
+        }
+      ]
+    }
+  ]
+}

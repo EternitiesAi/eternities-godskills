@@ -25,7 +25,62 @@ not user-supplied paths. Unknown categories/IDs and malformed commands are error
 The result still requires host applicability judgment; reading a method does not
 select or activate it, or prove that a consumer followed it.
 
-## Retrieval, not selection
+## How search ranks a request
+
+The CLI `search` and `route` commands, Studio search API, MCP search tool and
+task planner share the `offline-lexical-context-v5` ranking method. The Studio
+library also has a fast local metadata filter for browsing. Both work offline.
+
+1. Host need and narrow exclusions can return an empty shortlist. Category and
+   task filters constrain membership. Exact negative phrases in a skill’s
+   metadata still apply.
+2. A normalized skill ID or title takes first priority. For other queries, a
+   corroborated teaching activity ranks before incidental vocabulary matches.
+3. Within a tier, weighted terms, matching phrases and domain-specific request
+   cues contribute to a score. Ties resolve by skill ID. Some common expressions
+   expand to matching catalog phrases. For example, `fix a crash` can match
+   `bug diagnosis`. The explanation records the phrase behind that expansion.
+   These finite English rules can miss unfamiliar terms or misread a refusal.
+4. Check the top candidates and their exclusions. Scores compare lexical
+   evidence within this catalog. They do not measure confidence, quality or
+   permission to act.
+
+In the JavaScript API, `openWorkbench(root)` verifies and retains an immutable
+snapshot. Reopen it after changing the pack. `board.search(query, options)`
+uses the current ranking. Direct calls to `searchCatalog(catalog, query)` and
+`routeTask(catalog, query, context)` preserve the historical
+`offline-lexical-intent-phrases-v4` default for consumers with pinned results.
+Pass `{ranking: 'context'}` in their search options to use the newer rules.
+The workbench additionally provides entrypoint titles and size estimates.
+
+## Compose a working set
+
+```sh
+node bin/godskills.mjs plan "design a landing page" --budget 3000
+node bin/godskills.mjs plan --mission incident-repair --format markdown
+node bin/godskills.mjs plan --skills eternities-muse,eternities-arcadia --budget 4000
+```
+
+A task-only plan considers up to 20 search hits. It favors distinct task
+evidence and defaults to at most three complete entrypoints. A named mission
+or explicit list of up to 20 unique IDs preserves the supplied order. An
+optional task can narrow that list without adding unrelated methods. The
+default limit for these ordered plans is 20. Use `--need none` to abstain.
+
+The default budget is 6,000 estimated tokens. Set `--budget` between 1 and
+1,000,000. Each estimate rounds UTF-8 entrypoint bytes divided by four up to a
+whole token. Check the actual provider tokenizer and reserve room for your
+task, tool calls, references and response. A method that does not fit is
+deferred intact. A later, smaller one may still fit.
+
+JSON output includes exclusions, reasons and deferred IDs. Markdown writes
+only complete selected entrypoints to standard output and reports deferrals
+on standard error. For a portable copy with references, use `bundle` with the
+same plan options and a new absolute `--output` ZIP path. The bundle omits the
+task text and upstream registry. `PLAN.json` identifies selected files and the
+source release. Only a full `export` carries the portable CLI and release manifest.
+
+## Shared lexical profiles
 
 Search combines weighted terms, a small explicit synonym vocabulary, stable
 ties, and bounded lexical intent profiles. A profile requires several request
@@ -41,8 +96,7 @@ The usability profile requires people performing a task, observed interaction,
 a findings action, and an interface or task artifact. Isolated usability words
 are not enough. These rules are not a general semantic classifier. Search
 returns matched terms, profile reasons and related IDs; it never executes
-anything. `offline-lexical-intent-phrases-v4` describes deterministic lexical
-retrieval, not vector inference or a claim of superior semantic understanding.
+anything. Both ranking methods use deterministic local metadata.
 
 The host still judges applicability. A low-quality match is not an instruction
 to force a skill into the task. Category/task filters and anti-triggers restrict

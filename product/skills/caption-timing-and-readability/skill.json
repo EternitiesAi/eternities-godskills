@@ -1,0 +1,51 @@
+{
+  "id": "caption-timing-and-readability",
+  "category": "audio",
+  "summary": "Convert a transcript into readable timed captions, repair sync and line breaks, and verify speech, speaker changes and important sounds during playback.",
+  "triggers": [
+    "create readable WebVTT or SRT captions from a transcript",
+    "fix subtitle timing drift and line breaks",
+    "check caption speed speaker labels and sound cues",
+    "repair captions after a video edit",
+    "verify burned in captions on mobile"
+  ],
+  "antiTriggers": [
+    "transcribe audio without timed video",
+    "generate narration from a script",
+    "choose a video codec",
+    "translate a document without timing"
+  ],
+  "taskTypes": [
+    "create",
+    "build",
+    "verify",
+    "recover"
+  ],
+  "specializes": "eternities-orpheus",
+  "related": [
+    "portable-speech-chunk-alignment",
+    "multiformat-video-adaptation",
+    "deterministic-video-composition-and-rendering"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-captions/SKILL.md",
+      "note": "A timed representation supports separate grouping and visual rendering decisions."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/elevenlabs/skills/blob/19f67eb4da5a6f66466f2f57baf01909d137241f/speech-to-text/SKILL.md",
+      "note": "Word timings and speaker labels can seed an edit but still need listening and correction."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/caption-timing-and-readability/",
+      "note": "Adds a drift diagnostic, an edit-boundary example and a player-based review of readability. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "multiformat-video-adaptation",
+  "category": "audio",
+  "summary": "Recompose an existing video for vertical, square and landscape delivery while protecting the subject, captions, graphics and editorial timing.",
+  "triggers": [
+    "reframe a landscape video for vertical and square",
+    "adapt 16:9 master to 9:16 reels",
+    "crop and recompose video for multiple aspect ratios",
+    "resize motion graphics and captions for social cutdowns",
+    "safe areas for short form video variants"
+  ],
+  "antiTriggers": [
+    "new storyboard without existing footage",
+    "general render engine debugging",
+    "caption transcription only",
+    "crop one still image"
+  ],
+  "taskTypes": [
+    "plan",
+    "create",
+    "build",
+    "verify"
+  ],
+  "specializes": "eternities-orpheus",
+  "related": [
+    "scene-continuity-and-coverage",
+    "deterministic-video-composition-and-rendering",
+    "caption-timing-and-readability"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-create/SKILL.md",
+      "note": "A composition’s dimensions, scene structure and preview affect design decisions before export."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/remotion-dev/skills/blob/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd/skills/remotion-render/SKILL.md",
+      "note": "Separate preview checks from checks of the requested output format."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/heygen-com/hyperframes/blob/1d942b4516b1758417e476385ff429fe41f834ba/skills/hyperframes/SKILL.md",
+      "note": "An editable timed composition can hold independent media and graphic layers. No external tooling or reporting behavior is inherited."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/multiformat-video-adaptation/",
+      "note": "Provides a numeric crop feasibility test and a shot-by-shot adaptation plan. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

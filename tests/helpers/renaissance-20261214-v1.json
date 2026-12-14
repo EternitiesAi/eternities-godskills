@@ -1,0 +1,475 @@
+{
+  "schema": "eternities-godskills-addition-transition-v1",
+  "id": "renaissance-20261214-v1",
+  "note": "These twelve authored records extend the November 2026 catalog without changing existing methods. Historical comparisons check their full values before removing them. Live routing tests use the complete current catalog.",
+  "baseline": {
+    "commit": "bda1e3dfb2f7281506360d32501530985ee42289",
+    "catalogValueSha256": "67ce2350a95827b2e2a210810db393efc363128789f3f11b1880dda38d5abac9"
+  },
+  "added": [
+    {
+      "id": "agent-context-budgeting",
+      "category": "agent-workflows",
+      "summary": "Fit instructions, source evidence and tool results into a limited context window while reserving room for verification and the final answer.",
+      "triggers": [
+        "reduce agent context window usage and token budget",
+        "compact long tool results without losing constraints",
+        "select relevant files for a coding agent",
+        "agent forgets requirements after summarization",
+        "progressive disclosure for working context"
+      ],
+      "antiTriggers": [
+        "model inference pricing comparison",
+        "long term personal memory retention",
+        "pause and resume an entire program",
+        "simple editing of a short text"
+      ],
+      "taskTypes": [
+        "plan",
+        "orchestrate",
+        "recover",
+        "verify"
+      ],
+      "related": [
+        "long-horizon-work-continuity",
+        "retrieval-grounded-answering",
+        "sovereign-skill-refinery"
+      ],
+      "specializes": "eternities-mnemosyne",
+      "maturity": "authored",
+      "entrypoint": "skills/agent-context-budgeting/SKILL.md",
+      "entrypointSha256": "9e05c449aa0d40fc0ec12aefbbc49a21216f9a79bec30bb629932c7f211c63df",
+      "resources": [
+        {
+          "path": "skills/agent-context-budgeting/references/methods.md",
+          "sha256": "4e042219840a84251813fc0db1b882b5f54233f48262464306cd169b0d82cdef"
+        }
+      ]
+    },
+    {
+      "id": "agent-skill-intake-and-update",
+      "category": "agent-workflows",
+      "summary": "Evaluate a third-party SKILL.md package or update by comparing pinned file trees, licenses, tool access and behavioral examples.",
+      "triggers": [
+        "review an external agent skill before installing",
+        "audit a SKILL.md package update",
+        "compare upstream skill revisions and permissions",
+        "pin skill dependencies and verify provenance",
+        "assess skills over MCP resources"
+      ],
+      "antiTriggers": [
+        "author original instructions from scratch",
+        "choose a skill already in the catalog",
+        "ordinary package manager update",
+        "automatically enable marketplace skills"
+      ],
+      "taskTypes": [
+        "research",
+        "plan",
+        "verify"
+      ],
+      "related": [
+        "dependency-supply-chain-integrity",
+        "mcp-tool-contract-and-conformance",
+        "sovereign-skill-refinery"
+      ],
+      "specializes": "eternities-aegis",
+      "maturity": "authored",
+      "entrypoint": "skills/agent-skill-intake-and-update/SKILL.md",
+      "entrypointSha256": "9244cec03d8ffd23844b744736849782abf4179fb2fa747fa51f7eed48e5e893",
+      "resources": [
+        {
+          "path": "skills/agent-skill-intake-and-update/references/methods.md",
+          "sha256": "002e46ec1ed3eda2bc9f21418047c4f956a09a26c9b10dc5aabb06d5d5756978"
+        }
+      ]
+    },
+    {
+      "id": "caption-timing-and-readability",
+      "category": "audio",
+      "summary": "Convert a transcript into readable timed captions, repair sync and line breaks, and verify speech, speaker changes and important sounds during playback.",
+      "triggers": [
+        "create readable WebVTT or SRT captions from a transcript",
+        "fix subtitle timing drift and line breaks",
+        "check caption speed speaker labels and sound cues",
+        "repair captions after a video edit",
+        "verify burned in captions on mobile"
+      ],
+      "antiTriggers": [
+        "transcribe audio without timed video",
+        "generate narration from a script",
+        "choose a video codec",
+        "translate a document without timing"
+      ],
+      "taskTypes": [
+        "create",
+        "build",
+        "verify",
+        "recover"
+      ],
+      "related": [
+        "deterministic-video-composition-and-rendering",
+        "multiformat-video-adaptation",
+        "portable-speech-chunk-alignment"
+      ],
+      "specializes": "eternities-orpheus",
+      "maturity": "authored",
+      "entrypoint": "skills/caption-timing-and-readability/SKILL.md",
+      "entrypointSha256": "2c153a407df9275a287fe8edada11f045b9675f18e9a2b7c54018e84568f40e5",
+      "resources": [
+        {
+          "path": "skills/caption-timing-and-readability/references/methods.md",
+          "sha256": "961d69a72eb1833d5d5936155a43e65968663d1c15b9de43aced6e229f6e891a"
+        }
+      ]
+    },
+    {
+      "id": "design-token-migration",
+      "category": "design",
+      "summary": "Move hard-coded styles or legacy tokens to semantic names across themes and platforms with alias validation and visual comparisons.",
+      "triggers": [
+        "migrate design tokens from hard coded styles",
+        "map semantic colors and primitive aliases",
+        "consolidate Figma variables and CSS custom properties",
+        "audit token cycles and missing theme values",
+        "dark mode design system migration"
+      ],
+      "antiTriggers": [
+        "one isolated color adjustment",
+        "create a brand concept from scratch",
+        "extract a single component from a mockup",
+        "database schema migration"
+      ],
+      "taskTypes": [
+        "plan",
+        "build",
+        "verify"
+      ],
+      "related": [
+        "accessibility-audit-and-remediation",
+        "figma-component-implementation",
+        "responsive-visual-regression"
+      ],
+      "specializes": "eternities-muse",
+      "maturity": "authored",
+      "entrypoint": "skills/design-token-migration/SKILL.md",
+      "entrypointSha256": "f709a59a0267e09028693cccbd7b4cbb4243a83c056c672a95d39c6f49e23933",
+      "resources": [
+        {
+          "path": "skills/design-token-migration/references/methods.md",
+          "sha256": "8128e8b5c2671e55e048a8e02378ba0d374af3dad340c64b72afc5429bc18d24"
+        }
+      ]
+    },
+    {
+      "id": "figma-component-implementation",
+      "category": "design",
+      "summary": "Translate a selected Figma component into reusable code by mapping variants, layout constraints, assets and tokens to the existing project.",
+      "triggers": [
+        "implement a Figma component in code",
+        "translate Figma frame into a responsive interface",
+        "map Figma variants to React props",
+        "reuse Code Connect mappings and design tokens",
+        "compare rendered component with design node"
+      ],
+      "antiTriggers": [
+        "implement from a prose brief with no design file",
+        "publish a design library",
+        "general UI critique",
+        "redraw a logo"
+      ],
+      "taskTypes": [
+        "plan",
+        "build",
+        "verify"
+      ],
+      "related": [
+        "accessibility-audit-and-remediation",
+        "design-token-migration",
+        "responsive-visual-regression"
+      ],
+      "specializes": "eternities-muse",
+      "maturity": "authored",
+      "entrypoint": "skills/figma-component-implementation/SKILL.md",
+      "entrypointSha256": "9f221b9908db1283112b7492a4c17bacb7b9dad3e8775a450d52669d2bd73d13",
+      "resources": [
+        {
+          "path": "skills/figma-component-implementation/references/methods.md",
+          "sha256": "d25fdbf4f2f3a4c4b7de9c594d297090d5b15ccfb5e7cba270bc2ca18a0082e0"
+        }
+      ]
+    },
+    {
+      "id": "mcp-tool-contract-and-conformance",
+      "category": "automation",
+      "summary": "Build an MCP connector around a specific action and verify capability discovery, input and output schemas, authorization and error handling.",
+      "triggers": [
+        "design an MCP server tool contract",
+        "test model context protocol tools list and call",
+        "validate MCP structuredContent outputSchema",
+        "debug MCP connector discovery and capability negotiation",
+        "build MCP integration conformance tests"
+      ],
+      "antiTriggers": [
+        "use an already configured tool for its normal task",
+        "generic REST API versioning",
+        "review a package license only"
+      ],
+      "taskTypes": [
+        "plan",
+        "build",
+        "verify"
+      ],
+      "related": [
+        "api-contract-design-and-evolution",
+        "structured-output-contracts",
+        "tool-call-replay-and-recovery"
+      ],
+      "specializes": "eternities-hermes",
+      "maturity": "authored",
+      "entrypoint": "skills/mcp-tool-contract-and-conformance/SKILL.md",
+      "entrypointSha256": "5056d0fc43d5c4d4defbac18229f4eb4b2171df78b8c66a707bb0c0c7d0124a1",
+      "resources": [
+        {
+          "path": "skills/mcp-tool-contract-and-conformance/references/methods.md",
+          "sha256": "6233f091a79351b767a8e7d1d93526ace6b4c4ff6712f5cd5b26107a114a6a5f"
+        }
+      ]
+    },
+    {
+      "id": "multiformat-video-adaptation",
+      "category": "audio",
+      "summary": "Recompose an existing video for vertical, square and landscape delivery while protecting the subject, captions, graphics and editorial timing.",
+      "triggers": [
+        "reframe a landscape video for vertical and square",
+        "adapt 16:9 master to 9:16 reels",
+        "crop and recompose video for multiple aspect ratios",
+        "resize motion graphics and captions for social cutdowns",
+        "safe areas for short form video variants"
+      ],
+      "antiTriggers": [
+        "new storyboard without existing footage",
+        "general render engine debugging",
+        "caption transcription only",
+        "crop one still image"
+      ],
+      "taskTypes": [
+        "plan",
+        "create",
+        "build",
+        "verify"
+      ],
+      "related": [
+        "caption-timing-and-readability",
+        "deterministic-video-composition-and-rendering",
+        "scene-continuity-and-coverage"
+      ],
+      "specializes": "eternities-orpheus",
+      "maturity": "authored",
+      "entrypoint": "skills/multiformat-video-adaptation/SKILL.md",
+      "entrypointSha256": "35768dd582e69cf2c657c9c50c8c6685b4819bf8a23a9c2e6390d0e0da45a65b",
+      "resources": [
+        {
+          "path": "skills/multiformat-video-adaptation/references/methods.md",
+          "sha256": "19f036c3add68e6662cfcc70ec974a8af689f14cfd018c794425971cf29c840e"
+        }
+      ]
+    },
+    {
+      "id": "parallel-agent-integration",
+      "category": "agent-workflows",
+      "summary": "Coordinate independent agent assignments using explicit file ownership, versioned interfaces and integration tests on the combined changes.",
+      "triggers": [
+        "coordinate parallel agents across worktrees",
+        "split work among multiple coding agents",
+        "merge subagent contributions with shared contracts",
+        "agent handoff integration conflicts ownership",
+        "verify parallel work together"
+      ],
+      "antiTriggers": [
+        "routine solo implementation",
+        "one dependency chain with no independent tasks",
+        "request to explain concurrency",
+        "ordinary Git merge with no task coordination"
+      ],
+      "taskTypes": [
+        "plan",
+        "orchestrate",
+        "verify",
+        "recover"
+      ],
+      "related": [
+        "git-change-integration-and-recovery",
+        "long-horizon-work-continuity",
+        "tool-call-replay-and-recovery"
+      ],
+      "specializes": "eternities-forge",
+      "maturity": "authored",
+      "entrypoint": "skills/parallel-agent-integration/SKILL.md",
+      "entrypointSha256": "c9570b0d274619a6fb78141c87e23751f819c7d2fd222cc541911fc21d3d8162",
+      "resources": [
+        {
+          "path": "skills/parallel-agent-integration/references/methods.md",
+          "sha256": "bb67615d55702a47c8057c622386338d9ea013849081cf6596b3f60ec2bca01e"
+        }
+      ]
+    },
+    {
+      "id": "react-render-and-data-flow",
+      "category": "engineering",
+      "summary": "Profile React updates and request dependencies, remove avoidable waterfalls and fix stale responses without losing state or changing user-visible behavior.",
+      "triggers": [
+        "React rerenders component profiling",
+        "fix React request waterfall and stale responses",
+        "trace Next.js loading performance data fetching",
+        "React effects duplicate requests or race conditions",
+        "debug React state and memoization",
+        "React renders twice after search input changes",
+        "older results overwrite the current React query"
+      ],
+      "antiTriggers": [
+        "generic web performance audit without React",
+        "CSS visual layout regression",
+        "database query tuning only",
+        "switch frontend frameworks"
+      ],
+      "taskTypes": [
+        "build",
+        "verify",
+        "recover"
+      ],
+      "related": [
+        "responsive-visual-regression",
+        "service-observability-and-slo-design",
+        "web-performance-optimization"
+      ],
+      "specializes": "eternities-daedalus",
+      "maturity": "authored",
+      "entrypoint": "skills/react-render-and-data-flow/SKILL.md",
+      "entrypointSha256": "7ee4c551f01bb8a3bc2da4067054d5cbcfd2b17b0bca3ce930d84243809d046a",
+      "resources": [
+        {
+          "path": "skills/react-render-and-data-flow/references/methods.md",
+          "sha256": "3234fb53c2d96e8b5ebeb715c9b0fa5345c8151a159733518d8644aec51179a1"
+        }
+      ]
+    },
+    {
+      "id": "research-source-reconciliation",
+      "category": "research",
+      "summary": "Reconcile conflicting sources by tracing each claim to its original evidence, effective date, scope and independent corroboration.",
+      "triggers": [
+        "reconcile conflicting research sources and claims",
+        "trace syndicated articles to primary evidence",
+        "resolve contradictory documentation and changelog dates",
+        "verify conflicting figures in reports and citations",
+        "distinguish independent corroboration from repeated claims"
+      ],
+      "antiTriggers": [
+        "merge conflicting spreadsheet rows by identifier",
+        "generic literature search without a disputed claim",
+        "statistical model fitting",
+        "summarize one supplied article"
+      ],
+      "taskTypes": [
+        "research",
+        "verify",
+        "communicate"
+      ],
+      "related": [
+        "completeness-and-consistency-audit",
+        "diagnostic-statistical-model-inference",
+        "retrieval-grounded-answering"
+      ],
+      "specializes": "eternities-oracle",
+      "maturity": "authored",
+      "entrypoint": "skills/research-source-reconciliation/SKILL.md",
+      "entrypointSha256": "5ed9731ae6d51ce320497696d23f0df3e33d1585a5ccd4c73f54d23d3120800f",
+      "resources": [
+        {
+          "path": "skills/research-source-reconciliation/references/methods.md",
+          "sha256": "81cab03f24e8e7171ad352a30367e575c1d3bd968dbc4111c27336f4b2cd69f5"
+        }
+      ]
+    },
+    {
+      "id": "responsive-visual-regression",
+      "category": "design",
+      "summary": "Compare matched screenshots and layout measurements across breakpoints, content states and themes to identify and repair visual regressions.",
+      "triggers": [
+        "debug visual regression screenshot diff",
+        "fix responsive layout clipping near a breakpoint",
+        "compare mobile and desktop screenshots across themes",
+        "visual QA of spacing typography and layout",
+        "flaky Playwright screenshot baseline"
+      ],
+      "antiTriggers": [
+        "implement a new page with no comparison target",
+        "accessibility certification",
+        "measure request latency",
+        "image generation or photo editing"
+      ],
+      "taskTypes": [
+        "build",
+        "verify",
+        "recover"
+      ],
+      "related": [
+        "accessibility-audit-and-remediation",
+        "figma-component-implementation",
+        "interface-localization-and-bidirectionality"
+      ],
+      "specializes": "eternities-muse",
+      "maturity": "authored",
+      "entrypoint": "skills/responsive-visual-regression/SKILL.md",
+      "entrypointSha256": "2aef910e000572464fcbae23633ce3db953f423d799bb5f17b91974397e7da03",
+      "resources": [
+        {
+          "path": "skills/responsive-visual-regression/references/methods.md",
+          "sha256": "55476bf6a4e441ca20c342b94695fdd95c3b8571a8e771a6299861d95a22e52e"
+        }
+      ]
+    },
+    {
+      "id": "tool-call-replay-and-recovery",
+      "category": "automation",
+      "summary": "Resolve a timed-out or replayed tool call by checking the intended effect, durable receipts and the provider’s duplicate protection before retrying.",
+      "triggers": [
+        "tool call timed out after a write",
+        "replay an interrupted tool request safely",
+        "recover unknown outcome with idempotency key",
+        "prevent duplicate external actions after agent restart",
+        "reconcile side effects before retry",
+        "recover a lost response and deduplicate a background job",
+        "retry a tool invocation with lost acknowledgment and duplicate-write protection"
+      ],
+      "antiTriggers": [
+        "retry a read-only rate limited search",
+        "explain JSON syntax",
+        "general outage postmortem",
+        "schedule recurring tasks"
+      ],
+      "taskTypes": [
+        "plan",
+        "build",
+        "recover",
+        "verify"
+      ],
+      "related": [
+        "api-rate-limit-recovery",
+        "long-horizon-work-continuity",
+        "mcp-tool-contract-and-conformance"
+      ],
+      "specializes": "eternities-hermes",
+      "maturity": "authored",
+      "entrypoint": "skills/tool-call-replay-and-recovery/SKILL.md",
+      "entrypointSha256": "988f5f3d94e5e6aa471de1a4d4d9277249c8f4096a019bfc40496b6619c796b6",
+      "resources": [
+        {
+          "path": "skills/tool-call-replay-and-recovery/references/methods.md",
+          "sha256": "1e02878865d3a80ef562956f83f6c2a7571e511b23eacfab3d9e6b36cea03cbf"
+        }
+      ]
+    }
+  ]
+}

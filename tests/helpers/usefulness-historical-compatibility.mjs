@@ -8,6 +8,23 @@ assert.equal(digest(bytes), 'a0352d27933aaf7d59420cb9bea36747b65179ab7e69b33a641
   'Named usefulness transition fixture drifted');
 const revision = JSON.parse(bytes);
 
+// Admit only the exact authored Renaissance records. The complete preceding
+// 103-skill catalog must match its pinned value before older projections run.
+const renaissanceBytes = readFileSync(new URL('./renaissance-20261214-v1.json', import.meta.url));
+assert.equal(digest(renaissanceBytes), 'a4f56ab1d03921a625b451d30cc51671bf74f18fe4b2c6a8c5a1016d45fae86a',
+  'Named Renaissance-20261214 addition fixture drifted');
+const renaissance = JSON.parse(renaissanceBytes);
+export const renaissanceSkillIds = renaissance.added.map(skill => skill.id);
+export function projectCatalogBeforeRenaissance20261214(catalog) {
+  const ids = new Set(renaissanceSkillIds);
+  assert.deepEqual(catalog.skills.filter(skill => ids.has(skill.id)), renaissance.added,
+    'Only the exact declared Renaissance-20261214 additions are admitted');
+  const prior = {...catalog, skills: catalog.skills.filter(skill => !ids.has(skill.id))};
+  assert.equal(digest(JSON.stringify(prior)), renaissance.baseline.catalogValueSha256,
+    'Catalog drift outside the named Renaissance-20261214 transition');
+  return prior;
+}
+
 // Later named transition: the 2026-11-02 universal Lunari pack only ADDS ten
 // skills and changes no existing record. Remove exactly those declared records
 // (compared by full value, including entrypoint and resource hashes) before any
@@ -18,6 +35,7 @@ assert.equal(digest(universalBytes), 'd3a9c45553f15cf2659ee7d28dfa28d3ee6ba17a75
 const universal = JSON.parse(universalBytes);
 export const universalLunariPack20261102SkillIds = universal.added.map(skill => skill.id);
 export function projectCatalogBeforeUniversalLunariPack20261102(catalog) {
+  catalog = projectCatalogBeforeRenaissance20261214(catalog);
   const ids = new Set(universalLunariPack20261102SkillIds);
   assert.deepEqual(catalog.skills.filter(skill => ids.has(skill.id)), universal.added,
     'Only the exact declared universal-lunari-pack-20261102 additions are admitted');

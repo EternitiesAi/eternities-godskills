@@ -1,113 +1,162 @@
-# Eternities Godskills
+# GODSKILLS
 
-**Practical methods an AI agent can find when it needs them.** Build products,
-run operations, investigate evidence, create experiences and carry difficult
-work through to a usable result—without loading thousands of instructions.
+**The craft behind capable agents.**
 
-The released pack contains **93 skills across 21 categories**. The unreleased branch `universal/lunari-pack-20261102` adds ten methods for everyday life (103 skills across 22 categories), pending review; see [the gap audit](docs/universal/GAP-AUDIT-20261102.md).
-It works as Markdown on any agent that can read files. The optional offline
-CLI adds discovery, integrity checks, export and backed-up installation.
-Godagents, Codex, a model provider, the Keel and our source warehouse are not
-required.
+Godskills turns a large library of practical methods into a small, useful working
+set for the task in front of you. Explore it visually, compose a mission, export
+the complete skills you need, or let an agent discover them through MCP.
 
-## Start in a minute
+The Renaissance edition combines **115 native skills**, **12 curated missions**,
+and a **96-skill upstream directory from 34 GitHub repositories**. Native methods
+cover engineering, design, research, games, media, business, learning, everyday
+life and long-running work. Upstream records link to exact source revisions;
+they are distinct from the bundled native skills.
 
-Download the [current standalone pack](artifacts/releases/godskills-product-20261016-7f93176c.zip)
-and its [SHA-256](artifacts/releases/godskills-product-20261016-7f93176c.zip.sha256),
-or copy the complete [product folder](product/README.md). Give your agent
-[START-HERE.md](product/START-HERE.md) and your actual task.
+## Open Godskills Studio
 
-The agent chooses a useful method, reads its entrypoint, and opens deeper
-references only when needed. A simple request may need no skill. There is no
-mandatory slash command, personality, daily ritual or chain of companion agents.
+Clone the repository, then run with **Node.js 24+**:
 
-With Node.js 24+, no dependencies or API:
+```sh
+git clone --branch feat/godskills-renaissance-20261213 https://github.com/EternitiesAi/eternities-godskills.git
+cd eternities-godskills
+node product/bin/godskills.mjs studio
+```
 
-```text
-node product/bin/godskills.mjs browse --category business
+Open **http://127.0.0.1:4321**. The Studio and portable runtime need no dependency
+installation, API key, model subscription, or build step. They work offline.
+On Windows, you can also double-click `product/Start-Godskills.cmd`.
+
+![Godskills Studio with an ordered context selection](docs/renaissance/studio-desktop.png)
+
+### A working library, ready to explore
+
+- **Library:** Search real skill metadata, browse domains, inspect complete
+  entrypoints and provenance, and follow relationships between methods.
+- **Missions:** Start with an outcome—ship a product, build a playable world,
+  produce a campaign, investigate an incident—and select useful phases.
+- **Context composer:** Keep an ordered selection, see estimated entrypoint
+  size, and export the actual chosen instructions. Skills that do not fit are
+  reported rather than silently truncated.
+- **Capability map:** Explore the structure of the native library and open a
+  skill from its relationships.
+- **Sources:** Explore 34 upstream repositories, selected skill paths, observed
+  licenses and exact pinned revisions. Checking a source is different from
+  qualifying its behavior or licensing its redistribution.
+
+Studio reads a verified snapshot and binds only to the local computer. It does
+not run the skills, execute source scripts, or edit your projects.
+
+## Give an agent a better working set
+
+```sh
+# Find and read one method.
 node product/bin/godskills.mjs search "preserve clients while changing our API" --limit 3
-node product/bin/godskills.mjs inspect api-contract-design-and-evolution
+node product/bin/godskills.mjs inspect api-contract-design-and-evolution --format markdown
+
+# Browse curated missions and compose a bounded selection.
+node product/bin/godskills.mjs missions
+node product/bin/godskills.mjs plan --mission ship-product --budget 6000
+node product/bin/godskills.mjs plan "design a reliable MCP connector" --budget 4000 --format markdown
+
+# Inspect the source snapshot and check a chosen upstream for changes.
+node product/bin/godskills.mjs sources --query "design"
+node product/bin/check-upstreams.mjs --source cloudflare-skills --deep
+
+# Verify every file in the portable pack.
 node product/bin/godskills.mjs validate
 ```
 
-Search offers candidates, not commands to execute. Review their applicability.
-See the [portable installation and rollback guide](product/README.md#install-into-an-agents-skill-directory)
-for native host discovery and the [host contract](product/HOST-CAPABILITIES.md)
-for tool-specific execution.
+Search explains its matches. It is offline lexical retrieval, not a hosted
+semantic model. Plans propose a working set; the agent still checks task fit.
+Token estimates use UTF-8 entrypoint bytes divided by four. Provider tokenizers,
+references, tool results and surrounding prompts consume additional context.
 
-## What you can do with it
+Markdown remains the baseline interface. Without Node, give an agent
+[START-HERE.md](product/START-HERE.md), then let it read only the relevant skills
+and references. There is no compulsory personality, slash command or companion
+agent chain.
 
-| Your job | Example methods |
+## Connect through MCP
+
+Launch the stdio server with:
+
+```sh
+node product/bin/godskills.mjs mcp
+```
+
+It exposes five read-only tools: `godskills_search`, `godskills_inspect`,
+`godskills_missions`, `godskills_plan` and `godskills_sources`, plus resource
+reading and a task prompt. It supports **MCP 2026-07-28** request metadata and
+**2025-11-25** initialization for compatible older clients. The process never
+downloads upstream content or runs a skill.
+
+See the [integration guide](product/INTEGRATIONS.md) for process configuration,
+resource URIs, protocol behavior and the current limits. This edition includes a
+stdio server; a hosted HTTP service is a separate deployment.
+
+## Take exactly what you need
+
+Create a deterministic bundle of selected local skill folders:
+
+```sh
+node product/bin/godskills.mjs bundle --mission design-to-code --budget 8000 --output /absolute/new/design-pack.zip
+```
+
+The complete portable pack also supports verified export, installation with
+backups, and rollback. Installation can select particular IDs with `--skills`.
+See [portable usage and installation](product/README.md).
+
+## What is new in Renaissance
+
+The existing 103 native methods are retained. Twelve new methods address:
+
+| Area | New methods |
 | --- | --- |
-| Turn an idea into a product | Product discovery, architecture, implementation, interface design, release |
-| Run and improve a company | Operating cadence, hiring, pricing, cash flow, supplier evaluation, customer support |
-| Build reliable software and agents | API evolution, integration, testing, retries, observability, browser and Git state |
-| Investigate and use evidence | Research, statistical inference, scientific validation, data lineage and reconciliation |
-| Create compelling experiences | Visual direction, game worlds, animation, real-time assets, audio/video and narrative |
-| Think, communicate and retain progress | Imaginative concepts, voice calibration, dialogue, memory and long-horizon continuity |
+| Agent systems | Skill intake and updates; context budgeting; parallel-agent integration; tool-call replay and recovery |
+| Connectors | MCP contracts, protocol negotiation and conformance |
+| Design and frontend | Design-token migration; Figma component implementation; responsive visual regression; React rendering and data flow |
+| Media | Multiformat video adaptation; caption timing and readability |
+| Research | Source reconciliation with provenance and conflict handling |
 
-Browse the [capability map](product/START-HERE.md) or [complete directory](product/INDEX.md).
-These are working methods with explicit boundaries, not substitutes for tools,
-professional authority or live validation.
+New methods carry the **authored** maturity state until separately reviewed.
+The existing **instruction-reviewed** status records an instruction review; it
+does not imply measured performance improvement. Runtime tests verify software
+behavior and integrity, not the general effectiveness of a method.
 
-The latest refinement adds eight conditional methods under existing owners:
-commercial qualification, first-value onboarding, operational constraints,
-adaptive practice, shader construction, lighting/material calibration,
-interrupted gameplay animation and frame-budget diagnosis. The
-[selected method directory](product/METHODS.v1.md) now exposes 29 deeper methods
-without adding compulsory entrypoints or loading them all into an agent's context.
+The source directory includes official and specialist work from Anthropic,
+OpenAI Plugins, Figma, Cloudflare, Stripe, Supabase, Vercel, Remotion and selected
+independent maintainers. Original Godskills methods and source metadata are
+bundled; referenced third-party skill bodies are not silently redistributed.
+Exact scope and evidence are in the [source research](docs/renaissance/upstream-research.md).
 
-Three [runnable, dependency-free examples](product/examples/README.md) now apply
-those methods to shared-capacity calculations, honest onboarding cohorts, and
-interruption-safe animation state. Their code passed 45 separately authored
-acceptance cases. See the [application and delivery evidence](docs/executable-method-examples-20261016.md)
-for exact scope: synthetic task implementations, not business uplift, rendered
-quality, or a claim that skills outperform an unguided model.
+## Keep it current
 
-## Three ways the pieces work together
+`check-upstreams.mjs` compares a pinned repository revision with its current
+default-branch head. `--deep` also compares the selected `SKILL.md` blobs. It
+reports changes without editing the registry, importing files, or installing
+anything. References, scripts, dependencies and license changes still need a
+complete folder review before accepting a new revision.
 
-**Idea → working product.** For a repair-shop booking tool, identify the
-customer job and smallest useful workflow; settle who owns availability and
-how concurrent bookings behave; build the working slice; refine its interface;
-then verify and release within the actual deployment authority. Each phase
-loads only the method it needs. A functioning product is not proof of demand.
+This is an on-demand maintenance command. No background scheduler is enabled.
+See [maintenance](docs/renaissance/MAINTENANCE.md) for the update and release loop.
 
-**Failure → dependable repair.** For payments that time out and get duplicated,
-reconstruct what committed, reconcile the uncertain result, preserve idempotency,
-and test the race. A generic retry loop is not enough. A repair request does not
-silently authorize customer refunds or production changes.
+## Development
 
-**Imagination → interactive world.** For a floating garden that people can
-explore, develop a visual direction and playable scene, then refine camera
-motion, asset interpretation, spatial interaction and performance. Preserve
-good spontaneous design; a checklist cannot decide whether the result is beautiful.
+The portable product lives under `product/`. The older root `skills/`, runtime,
+source quarry and historical receipts remain available for pinned consumers.
+They are research and compatibility material, not a second recommended pack.
 
-[More composition examples](product/RECIPES.md) show research, voice, learning
-and multi-session work. Godagents may supply an actor and execution state;
-Godskills supplies selected methods. Neither requires the other.
+```sh
+npm ci --ignore-scripts
+node scripts/test-product.mjs
+```
 
-## What is actually qualified
+The product test command exercises the current portable surface. The full
+historical suite remains `npm test`; some legacy checks require the original
+Windows workspace and source warehouse. See the [release notes](docs/renaissance/RELEASE.md)
+for actual validation results and limits, and the [product vision](docs/renaissance/VISION.md)
+for implemented features and the next development stages.
 
-The [current release record](docs/usefulness-product-release-20261016.md) names
-the exact bytes, independent review, tests, export and installation checks.
-Skill-level instruction review, package tests and bounded agent applications
-are different evidence. The library does **not** claim that every method
-outperforms an unguided model or is validated for every real-world setting.
-
-The product is separate from the source quarry. Thousands of overlapping
-source records are research material, not silently installed skills.
-[Corpus scope](product/CORPUS-SCOPE.md) preserves the unfinished source-review
-work, conflicts and negative findings. New intake does not turn those into
-completed refinement. The [current development plan](docs/superpowers/plans/2026-10-16-usefulness-release.md)
-states this release's concrete acceptance gates.
-
-## Development and compatibility
-
-- [Portable product guide](product/README.md): use, export, install, rollback and evidence semantics.
-- [Discovery contract](product/DISCOVERY.md): lexical limits, exclusions and no automatic activation.
-- [Product direction](docs/product-direction-20261013.md): usable release, effectiveness and source accounting are distinct.
-- [Release history and preserved legacy runtime](docs/history/README-before-cohesive-20261015.md): previous snapshots, research evidence and compatibility commands.
-
-New installations should use `product/skills/`. The older `skills/` tree,
-protocols and receipts remain for pinned consumers; they are not a second
-recommended pack. Source attribution and applicable notices stay attached.
+Source provenance remains attached in each `skill.json`. A public repository or
+an observed license label does not grant blanket rights over every referenced
+asset. Preserve applicable notices when reusing third-party material.

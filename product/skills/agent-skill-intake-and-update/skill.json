@@ -1,0 +1,60 @@
+{
+  "id": "agent-skill-intake-and-update",
+  "category": "agent-workflows",
+  "summary": "Evaluate a third-party SKILL.md package or update by comparing pinned file trees, licenses, tool access and behavioral examples.",
+  "triggers": [
+    "review an external agent skill before installing",
+    "audit a SKILL.md package update",
+    "compare upstream skill revisions and permissions",
+    "pin skill dependencies and verify provenance",
+    "assess skills over MCP resources"
+  ],
+  "antiTriggers": [
+    "author original instructions from scratch",
+    "choose a skill already in the catalog",
+    "ordinary package manager update",
+    "automatically enable marketplace skills"
+  ],
+  "taskTypes": [
+    "research",
+    "plan",
+    "verify"
+  ],
+  "specializes": "eternities-aegis",
+  "related": [
+    "sovereign-skill-refinery",
+    "dependency-supply-chain-integrity",
+    "mcp-tool-contract-and-conformance"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/getsentry/skills/blob/c6bfe453920f579a497019f3b03e8adbf182c32d/skills/skill-scanner/SKILL.md",
+      "note": "Separate static observations about helpers and permissions from a human decision about their purpose."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md",
+      "note": "Include examples that should and should not select a candidate."
+    },
+    {
+      "kind": "specification",
+      "source": "https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx",
+      "note": "Check portable metadata and the relationship between the package directory and its entrypoint."
+    },
+    {
+      "kind": "specification",
+      "source": "https://github.com/modelcontextprotocol/ext-skills/blob/c040fe23ec084fbb540390f994a50c8c75e72f7b/specification/beta/skills.mdx",
+      "note": "The beta Skills extension describes resource integrity, origin binding and invalidation when a reviewed set changes."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/agent-skill-intake-and-update/",
+      "note": "Combines a package comparison, scope decision and rollback exercise. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

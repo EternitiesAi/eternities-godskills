@@ -1,0 +1,55 @@
+{
+  "id": "design-token-migration",
+  "category": "design",
+  "summary": "Move hard-coded styles or legacy tokens to semantic names across themes and platforms with alias validation and visual comparisons.",
+  "triggers": [
+    "migrate design tokens from hard coded styles",
+    "map semantic colors and primitive aliases",
+    "consolidate Figma variables and CSS custom properties",
+    "audit token cycles and missing theme values",
+    "dark mode design system migration"
+  ],
+  "antiTriggers": [
+    "one isolated color adjustment",
+    "create a brand concept from scratch",
+    "extract a single component from a mockup",
+    "database schema migration"
+  ],
+  "taskTypes": [
+    "plan",
+    "build",
+    "verify"
+  ],
+  "specializes": "eternities-muse",
+  "related": [
+    "figma-component-implementation",
+    "responsive-visual-regression",
+    "accessibility-audit-and-remediation"
+  ],
+  "resources": [
+    "references/methods.md"
+  ],
+  "maturity": "authored",
+  "provenance": [
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/anthropics/knowledge-work-plugins/blob/ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25/design/skills/design-system/SKILL.md",
+      "note": "Inventory and naming consistency motivated the role-by-role audit."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/figma/mcp-server-guide/blob/68e6bc05f47ab860cb320d422a264e9a119f7c81/skills/figma-generate-library/SKILL.md",
+      "note": "Separate foundations, modes, bindings and component scope during a library change."
+    },
+    {
+      "kind": "pattern-reference",
+      "source": "https://github.com/expo/skills/blob/6ec5639dbb9c75b2e5ee89ff7f0b2c1c0bae9f1f/plugins/expo/skills/expo-design-system/SKILL.md",
+      "note": "Compare an implementation’s theme conventions before introducing new abstractions."
+    },
+    {
+      "kind": "authoring",
+      "source": "product/skills/design-token-migration/",
+      "note": "Includes alias resolution, a compatibility map and tests for values that only match in one mode. Original procedure and examples. Runtime utility remains unmeasured."
+    }
+  ]
+}

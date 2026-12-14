@@ -1,5 +1,9 @@
 # Choose one useful method
 
+For a visual starting point, run `node bin/godskills.mjs studio` and open
+`http://127.0.0.1:4321`. To discover Godskills from an agent, use the local MCP
+process in [the integration guide](INTEGRATIONS.md). Both use this same pack.
+
 Godskills is a portable capability library, not a mandatory personality or a
 reason to turn every request into a project. For a simple task, ordinary agent
 competence may be enough. Otherwise pick the smallest method that helps.
@@ -31,6 +35,8 @@ node bin/godskills.mjs browse
 node bin/godskills.mjs browse --category business
 node bin/godskills.mjs search "compare suppliers before a contract renewal" --limit 3
 node bin/godskills.mjs inspect vendor-evaluation-and-exit-planning
+node bin/godskills.mjs missions
+node bin/godskills.mjs plan --mission ship-product --budget 6000
 ```
 
 Use `browse` for a broad area and `search` for the actual operation and artifact,
@@ -47,6 +53,11 @@ with `--offset` set to that number. `--limit 1..20` changes the page size.
 optional references, not their bodies. Validation reads pack files for integrity;
 only the selected content is returned to the agent.
 Without Node, the Markdown links above are sufficient.
+
+For multi-phase work, a mission supplies a suggested sequence. `plan` returns
+complete chosen entrypoints within an estimated entrypoint-token budget and
+names any deferred skills. Select and adapt the useful phases. A mission does
+not require that every task use every phase.
 
 When the host already knows that ordinary competence is enough, it can pass
 `--need none` to either `search` or `route`; both return an empty shortlist.

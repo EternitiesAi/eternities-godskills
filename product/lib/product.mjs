@@ -1,10 +1,12 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir, lstat, mkdir, cp, rename } from 'node:fs/promises';
-import { resolve, relative, join, dirname, parse, isAbsolute } from 'node:path';
+import { resolve, relative, join, dirname, parse, isAbsolute, sep } from 'node:path';
 import {inspectMethodDirectory, renderMethodDirectory} from './method-directory.mjs';
 import {lexicalQueryEvidence, lexicalIntentMatch} from './discovery.mjs';
 import {lexicalSelectionBoundary} from './selection-boundary.mjs';
 import {inspectSkillFrontmatter} from './skill-frontmatter.mjs';
+import {inspectRegistry} from './sources.mjs';
+import {contextRanking} from './context-ranking.mjs';
 
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const idPattern=/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
@@ -15,7 +17,7 @@ const exists=async p=>{try {await lstat(p);return true;}catch(e){if(e.code==='EN
 const readJson=async p=>JSON.parse(await readFile(p,'utf8'));
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const check=(condition,message)=>{if(!condition)throw new Error(message);};
-const inside=(parent,child)=>{const p=relative(parent,child);return p===''||(!p.startsWith('..')&&!isAbsolute(p));};
+const inside=(parent,child)=>{const p=relative(parent,child);return p!=='..'&&!p.startsWith('..'+sep)&&!isAbsolute(p);};
 const safeRel=p=>typeof p==='string'&&p.length>0&&!p.includes('\\')&&!p.includes(':')&&!p.startsWith('/')&&p.split('/').every(x=>x&&x!=='.'&&x!=='..'&&!/[. ]$|[<>"|?*\x00-\x1f]/.test(x)&&!/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(x));
 
 async function noLinks(path) {
@@ -61,7 +63,7 @@ async function inspectCatalog(root) {
     }
     check(meta.triggers.length>0&&meta.taskTypes.length>0,`No useful trigger/task: ${meta.id}`);
     check(meta.taskTypes.every(x=>taskTypes.has(x)),`Invalid task type: ${meta.id}`);
-    check(meta.maturity==='instruction-reviewed',`Unsupported maturity: ${meta.id}`);
+    check(['authored','instruction-reviewed'].includes(meta.maturity),`Unsupported maturity: ${meta.id}`);
     check(Array.isArray(meta.provenance)&&meta.provenance.length>0&&meta.provenance.every(x=>x&&['kind','source','note'].every(k=>typeof x[k]==='string'&&x[k].length>0)),`Missing provenance: ${meta.id}`);
     const files=await inventory(dir);
     check(Object.keys(files).length<=100,`Too many files: ${meta.id}`);
@@ -98,15 +100,16 @@ export async function buildProduct(root) {
   await filesAt(root);
   const catalog=await inspectCatalog(root), skills=catalog.skills;
   const methods=await inspectMethodDirectory(root,catalog);
+  await inspectRegistry(root);
   await writeFile(join(root,'catalog.json'),stable(catalog));
-  const lines=['# Godskills directory','','Search metadata first; open the selected skill, then only its needed references. Relationships suggest collaboration, not mandatory loading. All entries are instruction-reviewed; this is not performance qualification.',''];
+  const lines=['# Godskills directory','','Search metadata first, then open the selected skill and only its needed references. Related skills are optional. Authored entries await instruction review. Neither stage establishes performance.',''];
   if(methods){
     lines.push('For smaller bundled methods and their separate review/execution states, use the [selected method directory](METHODS.v1.md).','');
     await writeFile(join(root,'METHODS.v1.md'),renderMethodDirectory(methods));
   }
   for(const category of [...new Set(skills.map(x=>x.category))].sort(cmp)){
     lines.push(`## ${category}`,'');
-    for(const item of skills.filter(x=>x.category===category))lines.push(`- [${item.id}](${item.entrypoint}): ${item.summary}${item.specializes?` Specialist of ${item.specializes}.`:''}`);
+    for(const item of skills.filter(x=>x.category===category))lines.push(`- [${item.id}](${item.entrypoint})${item.maturity==='authored'?' **Authored**':''} — ${item.summary}${item.specializes?` Specialist of ${item.specializes}.`:''}`);
     lines.push('');
   }
   await writeFile(join(root,'INDEX.md'),lines.join('\n').trimEnd()+'\n');
@@ -129,37 +132,58 @@ export async function verifyProduct(root) {
   check(catalog.schema==='eternities-godskills-catalog-v1'&&Array.isArray(catalog.skills)&&catalog.skills.length===release.skillCount,'Catalog count mismatch');
   check(same(catalog,await inspectCatalog(root)),'Catalog does not exactly cover valid skill metadata');
   const methods=await inspectMethodDirectory(root,catalog);
+  await inspectRegistry(root);
   if(methods)check(await readFile(join(root,'METHODS.v1.md'),'utf8')===renderMethodDirectory(methods),'Method directory does not match its exact metadata');
   for(const skill of catalog.skills){check(idPattern.test(skill.id)&&skill.entrypoint===`skills/${skill.id}/SKILL.md`&&actual[skill.entrypoint]===skill.entrypointSha256,'Catalog entrypoint mismatch');}
   return release;
 }
 
-export async function verifySkillDirectory(directory,id,release) {
-  check(idPattern.test(id),'Invalid skill ID');
+function skillFileDigests(id,release) {
+  check(typeof id==='string'&&idPattern.test(id),'Invalid skill ID');
   const prefix=`skills/${id}/`;
   const expected=Object.fromEntries(Object.entries(release.files).filter(([path])=>path.startsWith(prefix)).map(([path,digest])=>[path.slice(prefix.length),digest]));
   check(Object.keys(expected).length>0,'Skill missing from release');
+  return expected;
+}
+
+export async function verifySkillDirectory(directory,id,release) {
+  const expected=skillFileDigests(id,release);
   const actual=await inventory(directory);
   check(same(actual,expected),`Staged/installed skill does not match approved release: ${id}`);
   return actual;
+}
+
+// Consumers that retain a snapshot recheck each captured file against the
+// verified manifest. A concurrent edit must never enter the in-memory catalog.
+export async function readReleaseFile(root,release,path) {
+  check(safeRel(path)&&Object.hasOwn(release.files,path),'Undeclared release file');
+  const file=join(root,path);
+  await noLinks(file);
+  const bytes=await readFile(file);
+  check(hash(bytes)===release.files[path],`File changed after validation: ${path}`);
+  return bytes;
 }
 
 const stop=new Set('a an the to for of in on at and or with from as by this that it my our your please help want need make use using task work something me can how do is be'.split(' '));
 const groups=[['debug','debugging','crash','crashes','broken','failure','failures','fault','diagnose','diagnosis'],['reproduce','reproducible','reproduction'],['write','writing','article','draft','drafting','editorial','narrative','canon'],['performance','slow','latency','speed'],['audio','sound','dsp'],['security','threat','vulnerability'],['deploy','deployment','release','publish'],['test','tests','testing','verify','validation'],['memory','continuity','context'],['design','visual','interface'],['data','dataset','table'],['marketing','growth','conversion'],['mobile','android','ios'],['robot','robotics'],['accessibility','a11y','accessible']];
 const words=text=>(text.toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+(?:[.+#][\p{L}\p{N}]+)*/gu)||[]).filter(x=>!stop.has(x)&&x.length>1);
 
-export function searchCatalog(catalog,query,{limit=5,category,taskType,need='unknown'}={}) {
+export function searchCatalog(catalog,query,{limit=5,category,taskType,need='unknown',ranking='legacy'}={}) {
   check(typeof query==='string'&&query.trim().length>0&&query.length<=4096,'Query must contain 1-4096 characters');
   check(Number.isInteger(limit)&&limit>=1&&limit<=20,'Limit must be an integer from 1 to 20');
   check(catalog.schema==='eternities-godskills-catalog-v1'&&Array.isArray(catalog.skills),'Invalid catalog');
   check(['none','specialist','unknown'].includes(need),'Need must be none, specialist, or unknown');
-  if(need==='none')return {schema:'eternities-godskills-discovery-v1',authority:'none',activation:'none',method:'offline-lexical-intent-phrases-v4',query,results:[],abstentionReason:'host-supplied-no-need',selection:{state:'abstain',basis:'host-supplied-no-need'}};
+  check(['legacy','context'].includes(ranking),'Unknown ranking method');
+  const method=ranking==='context'?'offline-lexical-context-v5':'offline-lexical-intent-phrases-v4';
+  const envelope={schema:'eternities-godskills-discovery-v1',authority:'none',activation:'none',method,query};
+  if(need==='none')return {...envelope,results:[],abstentionReason:'host-supplied-no-need',selection:{state:'abstain',basis:'host-supplied-no-need'}};
   const abstentionReason=lexicalSelectionBoundary(query);
-  if(abstentionReason)return {schema:'eternities-godskills-discovery-v1',authority:'none',activation:'none',method:'offline-lexical-intent-phrases-v4',query,results:[],abstentionReason,selection:{state:'abstain',basis:'bounded-lexical-exclusion'}};
+  if(abstentionReason)return {...envelope,results:[],abstentionReason,selection:{state:'abstain',basis:'bounded-lexical-exclusion'}};
   const evidence=lexicalQueryEvidence(query);
+  const context=ranking==='context'?contextRanking(query):null;
   // In a corroborated writing request, "sound like me" describes prose. Keep
   // literal audio/DSP queries on the established weighted-term path.
-  const base=[...new Set(words(query))].filter(term=>!evidence.writtenVoice||term!=='sound'), expanded=new Set(base);
+  const base=[...new Set(words(context?.terms??query))].filter(term=>!evidence.writtenVoice||term!=='sound'), expanded=new Set(base);
   for(const group of groups)if(group.some(x=>expanded.has(x)))for(const word of group)expanded.add(word);
   const docs=catalog.skills.map(item=>({item,fields:[{weight:7,text:item.triggers.join(' ')},{weight:4,text:item.id.replaceAll('-',' ')},{weight:3,text:item.summary},{weight:1,text:item.category.replaceAll('-',' ')+' '+item.taskTypes.join(' ')}]}));
   const documentWords=docs.map(x=>new Set(words(x.fields.map(f=>f.text).join(' '))));
@@ -171,19 +195,25 @@ export function searchCatalog(catalog,query,{limit=5,category,taskType,need='unk
     if(item.antiTriggers.some(text=>normalizedQuery.includes(text.toLowerCase().normalize('NFKC').replace(/\s+/g,' ').trim())))continue;
     let score=0;const matched=new Set();
     for(const field of doc.fields){const tokens=new Set(words(field.text));for(const term of expanded)if(tokens.has(term)){const direct=base.includes(term);score+=field.weight*(direct?1:0.25)*Math.log(1+docs.length/(1+(frequency.get(term)||0)));matched.add(term);}}
-    if(query.trim().toLowerCase()===item.id){score+=100;matched.add(item.id);}
+    if(!context&&query.trim().toLowerCase()===item.id){score+=100;matched.add(item.id);}
     const intent=lexicalIntentMatch(item,evidence);
-    if(intent.eligible===false&&normalizedQuery!==item.id)continue;
-    score+=intent.score;
+    const signals=context?.signals(item);
+    if(intent.eligible===false&&normalizedQuery!==item.id&&!signals?.exact)continue;
+    score+=intent.score+(signals?.score??0);
     if(!score)continue;
     const candidate={id:item.id,category:item.category,entrypoint:item.entrypoint,entrypointSha256:item.entrypointSha256,summary:item.summary,maturity:item.maturity,taskTypes:item.taskTypes,antiTriggers:item.antiTriggers,score:Math.round(score*1000)/1000,reasons:[...(matched.size?[`Matched: ${[...matched].sort(cmp).join(', ')}`]:[]),...intent.reasons],related:item.related,...(item.specializes?{specializes:item.specializes}:{})};
-    candidates.push(candidate);requestPriority.set(candidate,intent.prioritizeRequestedActivity?1:0);
+    if(signals){
+      candidate.reasons.unshift(...signals.reasons);
+      candidate.matchedTerms=base.filter(term=>matched.has(term));
+      candidate.title=item.title??item.id;
+      candidate.estimatedTokens=item.estimatedTokens;
+    }
+    candidates.push(candidate);requestPriority.set(candidate,signals?.exact?2:intent.prioritizeRequestedActivity?1:0);
   }
-  // Only the five-cue, metadata-corroborated teaching request uses this tier.
-  // Existing profiles and no-new-intent queries retain score/ID ordering. Host
-  // need, task/category and anti-trigger exclusions have already been applied.
+  // Keep v4 teaching precedence and all admission gates. Contextual discovery
+  // also gives direct name navigation its own tier above task inference.
   candidates.sort((a,b)=>requestPriority.get(b)-requestPriority.get(a)||b.score-a.score||cmp(a.id,b.id));
-  return {schema:'eternities-godskills-discovery-v1',authority:'none',activation:'none',method:'offline-lexical-intent-phrases-v4',query,results:candidates.slice(0,limit),selection:{state:'review-required',basis:need==='specialist'?'host-requested-specialist-candidates':'lexical-candidates-only'}};
+  return {...envelope,results:candidates.slice(0,limit),selection:{state:'review-required',basis:need==='specialist'?'host-requested-specialist-candidates':'lexical-candidates-only'}};
 }
 
 // Host-supplied task facts, not keyword inference. A shortlist never grants this subroute.
@@ -232,16 +262,30 @@ async function volume(path){
   return (await lstat(candidate)).dev;
 }
 
-export async function installProduct(pack,{skillsDir,runtimeDir,backupDir}) {
+// Resolve only known IDs, before creating a backup or touching host directories.
+// Preserve the caller's order and never widen a malformed subset to the full pack.
+export function selectSkills(catalog, ids) {
+  const byId = new Map(catalog.skills.map(skill => [skill.id, skill]));
+  check(Array.isArray(ids) && ids.length > 0 && new Set(ids).size === ids.length,
+    'Supply a nonempty list of unique skill IDs');
+  return Array.from(ids, id => {
+    check(typeof id === 'string' && idPattern.test(id), 'Invalid skill ID');
+    check(byId.has(id), 'Unknown skill ID: ' + id);
+    return byId.get(id);
+  });
+}
+
+export async function installProduct(pack,{skillsDir,runtimeDir,backupDir,ids}) {
   check([skillsDir,runtimeDir,backupDir].every(x=>typeof x==='string'&&isAbsolute(x)),'Explicit absolute installation and backup paths required');
   [pack,skillsDir,runtimeDir,backupDir]=validateRoots(resolve(pack),skillsDir,runtimeDir,backupDir);
   for(const path of [skillsDir,runtimeDir,backupDir])await noLinks(path);
   const devices=await Promise.all([skillsDir,runtimeDir,backupDir].map(volume));
   check(new Set(devices).size===1,'Skill, runtime, and backup destinations must be on the same volume');
-  const release=await verifyProduct(pack), catalog=await readJson(join(pack,'catalog.json'));
+  const release=await verifyProduct(pack), catalog=JSON.parse(await readReleaseFile(pack,release,'catalog.json'));
+  const selected=ids===undefined ? catalog.skills : selectSkills(catalog,ids);
   check(!await exists(backupDir),'Backup directory already exists');
   const before={};
-  for(const item of catalog.skills){const dest=join(skillsDir,item.id);before[item.id]=await exists(dest)?await inventory(dest):null;}
+  for(const item of selected){const dest=join(skillsDir,item.id);before[item.id]=await exists(dest)?await inventory(dest):null;}
   const runtimeBefore=await exists(runtimeDir)?await inventory(runtimeDir):null;
   if(runtimeBefore){
     try{await verifyProduct(runtimeDir);}catch{throw new Error('Existing runtime directory is not an intact Godskills pack; choose a separate empty destination');}
@@ -252,13 +296,13 @@ export async function installProduct(pack,{skillsDir,runtimeDir,backupDir}) {
   const receiptPath=join(backupDir,'install-receipt.json');
   const receipt={schema:'eternities-godskills-install-v1',status:'staging',pack,skillsDir,runtimeDir,backupDir,releaseId:release.releaseId,previous:before,runtimeBefore,installed:{},completed:[],runtimeMoved:false,runtimeInstalled:false};
   const save=()=>writeFile(receiptPath,stable(receipt));await save();
-  for(const item of catalog.skills){await cp(join(pack,'skills',item.id),join(backupDir,'staged-skills',item.id),{recursive:true,errorOnExist:true,force:false});receipt.installed[item.id]=await verifySkillDirectory(join(backupDir,'staged-skills',item.id),item.id,release);}
+  for(const item of selected){await cp(join(pack,'skills',item.id),join(backupDir,'staged-skills',item.id),{recursive:true,errorOnExist:true,force:false});receipt.installed[item.id]=await verifySkillDirectory(join(backupDir,'staged-skills',item.id),item.id,release);}
   await cp(pack,join(backupDir,'staged-runtime'),{recursive:true,errorOnExist:true,force:false});
   check((await verifyProduct(join(backupDir,'staged-runtime'))).releaseId===release.releaseId,'Source release changed during staging');
   // No source deletion: each replacement is a recoverable rename with a journal.
   receipt.status='installing';await save();
   try{
-    for(const item of catalog.skills){
+    for(const item of selected){
       const dest=join(skillsDir,item.id);
       check(same(await exists(dest)?await inventory(dest):null,before[item.id]),`Destination changed during staging: ${item.id}`);
       receipt.current=item.id;receipt.currentMoved=false;await save();
@@ -269,9 +313,9 @@ export async function installProduct(pack,{skillsDir,runtimeDir,backupDir}) {
     check(same(await exists(runtimeDir)?await inventory(runtimeDir):null,runtimeBefore),'Runtime destination changed during staging');
     if(runtimeBefore){await rename(runtimeDir,join(backupDir,'previous-runtime'));receipt.runtimeMoved=true;await save();}
     await mkdir(dirname(runtimeDir),{recursive:true});await rename(join(backupDir,'staged-runtime'),runtimeDir);receipt.runtimeInstalled=true;await save();
-    for(const item of catalog.skills)check(same(await inventory(join(skillsDir,item.id)),receipt.installed[item.id]),`Installed bytes changed: ${item.id}`);
+    for(const item of selected)check(same(await inventory(join(skillsDir,item.id)),receipt.installed[item.id]),`Installed bytes changed: ${item.id}`);
     check((await verifyProduct(runtimeDir)).releaseId===release.releaseId,'Installed runtime release mismatch');receipt.status='installed';await save();
-    return {releaseId:release.releaseId,skillCount:catalog.skills.length,receiptPath};
+    return {releaseId:release.releaseId,skillCount:selected.length,receiptPath,...(ids===undefined?{}:{ids:selected.map(item=>item.id)})};
   }catch(error){receipt.status='interrupted';receipt.error=error.message;await save();throw new Error(`Installation interrupted; originals retained in ${backupDir}. ${error.message}`);}
 }
 
@@ -282,12 +326,16 @@ export async function rollbackInstall(receiptPath) {
   validateRoots(receipt.pack,receipt.skillsDir,receipt.runtimeDir,receipt.backupDir);
   check(receiptPath===join(resolve(receipt.backupDir),'install-receipt.json'),'Receipt is not in its recorded backup directory');
   for(const path of [receipt.skillsDir,receipt.runtimeDir,receipt.backupDir])await noLinks(path);
-  check(Array.isArray(receipt.completed)&&receipt.completed.every(x=>idPattern.test(x))&&new Set(receipt.completed).size===receipt.completed.length,'Invalid installed IDs');
+  check(Array.isArray(receipt.completed)&&receipt.completed.every(x=>typeof x==='string'&&idPattern.test(x))&&new Set(receipt.completed).size===receipt.completed.length,'Invalid installed IDs');
+  const ids=[...receipt.completed].sort(cmp);
+  check(same(ids,Object.keys(receipt.installed??{}).sort(cmp))&&same(ids,Object.keys(receipt.previous??{}).sort(cmp)),'Inconsistent installed IDs');
+  const release=await verifyProduct(receipt.runtimeDir);
+  check(release.releaseId===receipt.releaseId,'Runtime changed after installation');
   for(const id of receipt.completed){
     check(same(await inventory(join(receipt.skillsDir,id)),receipt.installed[id]),`Installed skill changed after installation: ${id}`);
+    check(same(skillFileDigests(id,release),receipt.installed[id]),`Receipt differs from installed release: ${id}`);
     if(receipt.previous[id])check(same(await inventory(join(receipt.backupDir,'previous-skills',id)),receipt.previous[id]),`Backup changed: ${id}`);
   }
-  check((await verifyProduct(receipt.runtimeDir)).releaseId===receipt.releaseId,'Runtime changed after installation');
   if(receipt.runtimeBefore)check(same(await inventory(join(receipt.backupDir,'previous-runtime')),receipt.runtimeBefore),'Runtime backup changed');
   const displaced=join(receipt.backupDir,'rolled-back-skills');
   check(!await exists(displaced)&&!await exists(join(receipt.backupDir,'rolled-back-runtime')),'Rollback destination already exists');await mkdir(displaced);
