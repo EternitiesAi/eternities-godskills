@@ -263,6 +263,31 @@
     "measuredTaskOutcomeImprovement": false
   },
   "installation": {
-    "status": "awaiting-workstation-verification"
+    "status": "installed-and-serving",
+    "platform": "Windows",
+    "node": "v24.18.0",
+    "verifiedAt": "2026-12-14T03:29:02.8924155Z",
+    "sourceCommit": "2f405d66e7bd08cc2724ef5eb6c0d85004889e60",
+    "releaseId": "aa4fe14e793c19787354e4424abe7cd07ed3a7073b6daf82a6755754f2fe7878",
+    "previousReleaseId": "72318b1ce031137554cf7c18db43644f3185f1e4d3a95781bcf8f0dae6bc5ddf",
+    "nativeSkillCount": 115,
+    "runtimeRelativeToUserProfile": ".agents/godskills",
+    "backupRelativeToUserProfile": ".agents/godskills-backups/renaissance-20261213-2f405d6/install-receipt.json",
+    "portableTests": {
+      "tests": 529,
+      "pass": 528,
+      "fail": 0,
+      "skipped": 1,
+      "duration_ms": 29329.9437
+    },
+    "studio": {
+      "url": "http://127.0.0.1:4321",
+      "healthStatus": "ready",
+      "releaseMatchesInstalled": true,
+      "recheckedAfterLauncherExit": true
+    },
+    "originalCheckoutAndUntrackedHandoffPreserved": true,
+    "receiptSha256": "2f62223c83e3f6b156f1c5bf9a4d0940882cc8c20f7db9f40e87e824784fe86f",
+    "originalCheckoutHead": "bda1e3dfb2f7281506360d32501530985ee42289"
   }
 }

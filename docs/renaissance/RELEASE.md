@@ -70,6 +70,16 @@ node scripts/test-product.mjs
 
 The Studio is at `http://127.0.0.1:4321`. Windows users can also launch `product/Start-Godskills.cmd`. The [integration guide](../../product/INTEGRATIONS.md) covers MCP process configuration. [Maintenance](MAINTENANCE.md) explains source checks, accepting updates and release verification.
 
+## Windows workstation delivery
+
+The release was independently verified on the target Windows workstation using Node **24.18.0**. Its portable suite completed with **528 passed, zero failed and one skipped**. The verified installer then upgraded all **115 native skills** and the complete runtime, retaining the previous runtime and replaced native folders in its backup journal.
+
+The installed content identity matches the release above. After installation, the local Studio returned `ready` with that exact identity and 115 skills. The original November checkout and its untracked handoff material remained in place. The development worktree contains the published feature branch.
+
+For the default workstation installation, the runtime is at `%USERPROFILE%\.agents\godskills`. Launch its `Start-Godskills.cmd` when Studio is stopped, then open `http://127.0.0.1:4321`. The installation journal is at `%USERPROFILE%\.agents\godskills-backups\renaissance-20261213-2f405d6\install-receipt.json`. Keep that backup until the upgraded workflows have been used successfully.
+
+This is an on-demand local process. No startup task or background update schedule was created. MCP configuration examples are supplied; an external host has not been automatically reconfigured.
+
 ## Boundaries and next development
 
 The twelve new methods are authored, not qualified by task-outcome experiments. Existing instruction reviews likewise do not prove superior task performance. Selection is lexical, and the token estimate is `ceil(UTF-8 bytes / 4)` per entrypoint. Source freshness is tied to the recorded observation, not a continuous live guarantee.
