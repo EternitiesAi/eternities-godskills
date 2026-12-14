@@ -7,6 +7,7 @@ import {lexicalSelectionBoundary} from './selection-boundary.mjs';
 import {inspectSkillFrontmatter} from './skill-frontmatter.mjs';
 import {inspectRegistry} from './sources.mjs';
 import {contextRanking} from './context-ranking.mjs';
+import {inspectAgentLibrary} from './agent-library.mjs';
 
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const idPattern=/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
@@ -114,6 +115,7 @@ export async function buildProduct(root) {
   }
   await writeFile(join(root,'INDEX.md'),lines.join('\n').trimEnd()+'\n');
   const files=await inventory(root);delete files['release.json'];
+  await inspectAgentLibrary(root,files);
   const release={schema:'eternities-godskills-release-v1',releaseId:hash(stable(files)),skillCount:skills.length,files};
   await writeFile(join(root,'release.json'),stable(release));
   return release;
@@ -128,6 +130,7 @@ export async function verifyProduct(root) {
   check(same(Object.keys(actual),Object.keys(release.files)),'Release file set changed or undeclared files present');
   check(same(actual,release.files),'Release file digest changed');
   check(hash(stable(actual))===release.releaseId,'Release identity mismatch');
+  await inspectAgentLibrary(root,actual);
   const catalog=await readJson(join(root,'catalog.json'));
   check(catalog.schema==='eternities-godskills-catalog-v1'&&Array.isArray(catalog.skills)&&catalog.skills.length===release.skillCount,'Catalog count mismatch');
   check(same(catalog,await inspectCatalog(root)),'Catalog does not exactly cover valid skill metadata');
@@ -168,7 +171,7 @@ const stop=new Set('a an the to for of in on at and or with from as by this that
 const groups=[['debug','debugging','crash','crashes','broken','failure','failures','fault','diagnose','diagnosis'],['reproduce','reproducible','reproduction'],['write','writing','article','draft','drafting','editorial','narrative','canon'],['performance','slow','latency','speed'],['audio','sound','dsp'],['security','threat','vulnerability'],['deploy','deployment','release','publish'],['test','tests','testing','verify','validation'],['memory','continuity','context'],['design','visual','interface'],['data','dataset','table'],['marketing','growth','conversion'],['mobile','android','ios'],['robot','robotics'],['accessibility','a11y','accessible']];
 const words=text=>(text.toLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]+(?:[.+#][\p{L}\p{N}]+)*/gu)||[]).filter(x=>!stop.has(x)&&x.length>1);
 
-export function searchCatalog(catalog,query,{limit=5,category,taskType,need='unknown',ranking='legacy'}={}) {
+function rankCatalogRows(catalog,query,{limit=5,category,taskType,need='unknown',ranking='legacy'}={},all=false) {
   check(typeof query==='string'&&query.trim().length>0&&query.length<=4096,'Query must contain 1-4096 characters');
   check(Number.isInteger(limit)&&limit>=1&&limit<=20,'Limit must be an integer from 1 to 20');
   check(catalog.schema==='eternities-godskills-catalog-v1'&&Array.isArray(catalog.skills),'Invalid catalog');
@@ -208,12 +211,23 @@ export function searchCatalog(catalog,query,{limit=5,category,taskType,need='unk
       candidate.title=item.title??item.id;
       candidate.estimatedTokens=item.estimatedTokens;
     }
+    if(all)candidate.match={exact:!!signals?.exact,intent:intent.reasons.length>0,contextual:(signals?.score??0)>0,priority:signals?.exact?2:intent.prioritizeRequestedActivity?1:0};
     candidates.push(candidate);requestPriority.set(candidate,signals?.exact?2:intent.prioritizeRequestedActivity?1:0);
   }
   // Keep v4 teaching precedence and all admission gates. Contextual discovery
   // also gives direct name navigation its own tier above task inference.
   candidates.sort((a,b)=>requestPriority.get(b)-requestPriority.get(a)||b.score-a.score||cmp(a.id,b.id));
-  return {...envelope,results:candidates.slice(0,limit),selection:{state:'review-required',basis:need==='specialist'?'host-requested-specialist-candidates':'lexical-candidates-only'}};
+  return {...envelope,results:all?candidates:candidates.slice(0,limit),selection:{state:'review-required',basis:need==='specialist'?'host-requested-specialist-candidates':'lexical-candidates-only'}};
+}
+
+export function searchCatalog(catalog,query,options={}) {
+  return rankCatalogRows(catalog,query,options,false);
+}
+
+// Agent selection applies capability, profile and budget gates to the complete
+// ranked set before clipping. The established public shortlist remains bounded.
+export function rankCatalog(catalog,query,options={}) {
+  return rankCatalogRows(catalog,query,options,true);
 }
 
 // Host-supplied task facts, not keyword inference. A shortlist never grants this subroute.

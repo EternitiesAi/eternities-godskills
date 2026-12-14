@@ -11,12 +11,13 @@ const compact = matchMedia('(max-width: 600px)');
 const single = matchMedia('(max-width: 940px)');
 const views = {
   library: ['Skill', 'library', 'Search skills, categories or keywords'],
+  packages: ['Local', 'packages', 'Search methods, tools or repositories'],
   missions: ['Curated', 'missions', 'Search missions or steps'],
   atlas: ['Capability', 'atlas', 'Filter skills in this category'],
   sources: ['Source', 'observatory', 'Search repositories, skills or licenses']
 };
-let catalog, byId, categories, sources, sourceSkills, linked;
-let view, category, task, sort, license;
+let catalog, byId, categories, sources, sourceSkills, linked, packages;
+let view, category, task, sort, license, repository;
 let budget = defaultBudget;
 const selected = [];
 
@@ -129,7 +130,7 @@ function show(dialog, title, ...children) {
 function guide() {
   show(panel, 'Studio guide', div('pad prose',
     heading('Find a method'),
-    p('Search published names, descriptions and trigger phrases. Plan a task checks a task description against the local matching rules. Review each suggestion before using it.'),
+    p('Library, missions, task plans and the tray use the ',count(byId.size,'native skill'),'. Open Packages to inspect ',count(packages.length,'bundled method'),' from upstream projects, including local source files and licenses. Sources lists separate GitHub references.'),
     heading('Compose an ordered tray'),
     p('Add up to 20 skills. Studio estimates one token per four bytes in each SKILL.md, rounded up. Move essential skills first. If a file exceeds the remaining budget, Studio skips it and checks the next one. Model token counts vary.'),
     heading('Export for your agent'),
@@ -146,7 +147,7 @@ function route() {
   category = categories.includes(focus) ? focus : '';
   if (view === 'atlas' && !category) category = categories.includes('engineering') ? 'engineering' : categories[0];
   for (const d of [details,panel,mobile]) if (d.open) d.close();
-  task = license = query.value = '';
+  task = license = repository = query.value = '';
   sort = 'featured';
   const [title, subtitle, placeholder] = views[view];
   document.title = `${title} ${subtitle} · GODSKILLS Studio`;
@@ -156,7 +157,8 @@ function route() {
   }
   $('#heading').replaceChildren(title+' ', el('em', {}, subtitle));
   $('#scope').replaceChildren(...({
-    library:[count(byId.size,'skill'), span('dot'), `${categories.length} categories`],
+    library:[count(byId.size,'native skill'), span('dot'), `${categories.length} categories`],
+    packages:[count(packages.length,'method'),span('dot'),unique(packages.map(s => s.source.repository)).length+' repositories'],
     missions:[count(catalog.missions.length,'mission'), span('dot'), 'Ordered skill sets'],
     atlas:[`${categories.length} categories`, span('dot'), 'Skill relationships'],
     sources:[count(sourceSkills.length,'reference'),span('dot'),`${sources.length} repositories`]
@@ -169,7 +171,7 @@ function route() {
 }
 
 function searchHint() {
-  const short = {library:'Search skills', missions:'Search missions', atlas:'Filter skills', sources:'Search sources'};
+  const short = {library:'Search skills', packages:'Search packages', missions:'Search missions', atlas:'Filter skills', sources:'Search sources'};
   query.placeholder = compact.matches ? short[view] : views[view][2];
 }
 
@@ -184,6 +186,9 @@ function paintFilters() {
     }), total, choose('Sort skills','sort',[['featured','Featured'],['name','Name A–Z'],['cost','Least tokens']],
       sort, value => { sort = value; paintResults(); }));
   if (view === 'missions') filters.replaceChildren(el('h2', {},'Mission directory'), total);
+  if (view === 'packages') filters.replaceChildren(categorySelector,total,
+    choose('Repository','sort',[['','All repositories'],...unique(packages.map(s => s.source.repository)).map(id => [id,id])],
+      repository,value => { repository = value; paintResults(); }));
   if (view === 'atlas') filters.replaceChildren(
     choose('Focus category','grid',categories.map(c => [c,label(c)]),category,
       c => { location.hash = 'atlas/'+c; }), total);
@@ -199,6 +204,13 @@ function paintResults() {
   if (view === 'library' || view === 'atlas') {
     rows = library(catalog.skills, {query:q, category, task, sort}).map(skillRow);
     unit = 'skill';
+  } else if (view === 'packages') {
+    rows = packages.filter(s => (!category || s.category === category) &&
+      (!repository || s.source.repository === repository) &&
+      matches([s.title,s.id,s.summary,s.category,s.source.repository,s.source.license.spdx,
+        ...s.taskTypes,...s.triggers,...s.requirements.tools,...s.requirements.runtimes],q))
+      .sort((a,b) => a.title.localeCompare(b.title,'en')).map(packageRow);
+    unit = 'method';
   } else if (view === 'missions') {
     rows = catalog.missions.filter(m => matches([m.title,m.description,m.id,
       ...m.steps.flatMap(s => [s.id, s.phase, s.reason])], q)).map(missionRow);
@@ -227,7 +239,8 @@ function paintResults() {
       edges.length > 6 && div('flow', edges.slice(6).map(([id,n]) =>
         el('a', {href:'#atlas/'+id, class:'chip'}, label(id), ' · ',String(n))))));
   }
-  if (view === 'sources') listing.prepend(p('These GitHub references are separate from the local skills. Check the license and tool requirements before reuse.'));
+  if (view === 'packages') listing.prepend(p('Inspect local package files here. Studio keeps task plans and the tray limited to native skills. Opening a file never runs it.'));
+  if (view === 'sources') listing.prepend(p('These GitHub references are discovery leads. Visit ',el('a',{href:'#packages'},'Packages'),' to inspect bundled methods.'));
   updateToggles();
 }
 
@@ -259,6 +272,80 @@ function skillRow(skill) {
         span('mini',span(skill.category,label(skill.category)),span('dot'),cost(skill.estimatedTokens)),
         span('name',skill.title), span('summary',skill.summary))),
     toggle(skill.id));
+}
+
+function packageRow(card) {
+  return el('article',{class:'row'},
+    button('open-row',() => inspectPackage(card),sigil(card.category),
+      span('description',
+        span('mini',span(card.category,label(card.category)),span('dot'),card.source.license.spdx,
+          span('dot'),count(card.resources.length,'resource')),
+        span('name',card.title),span('summary',card.summary),span('phases',card.source.repository)),
+      icon('right')));
+}
+
+function inspectPackage(card) {
+  const {source,requirements} = card;
+  const tabs = div('tabs'), body = div('pad prose');
+  const base = 'method/'+encodeURIComponent(card.id);
+  // One verified file per explicit request. Never interpret Markdown, code or markup.
+  async function readText(target,file,kind) {
+    target.replaceChildren(p('Checking file…'));
+    try {
+      const data = await api(base+(kind ? '?'+kind+'='+encodeURIComponent(file.path) : ''));
+      if (data.id !== card.id || data.path !== file.path || data.sha256 !== file.sha256 || typeof data.content !== 'string')
+        throw new Error('The package changed. Reload Studio to continue.');
+      target.replaceChildren(el('code',{},'SHA-256 '+file.sha256),el('pre',{},data.content));
+    } catch (error) { target.replaceChildren(p(error.message)); }
+  }
+  function fileRow(file,kind) {
+    const path = file.path.slice(('library/sources/'+source.id+'/').length);
+    const output = div('file-content');
+    return el('details',{class:'preview',toggle:event => {
+      if (event.currentTarget.open && !output.firstChild) readText(output,file,kind);
+    }},el('summary',{},file.type === 'code' ? 'Code · ' : '',path),output);
+  }
+  const sections = {
+    Overview() {
+      body.replaceChildren(p(card.summary),el('code',{},card.id),
+        heading('Requirements'),p('Tools · ',requirements.tools.join(', ') || 'None listed'),
+        p('Runtimes · ',requirements.runtimes.join(', ') || 'None listed'),
+        p('Check dependencies and permissions in your host. Execution is untested.'),
+        heading('When to use it'),paragraphs(card.triggers),
+        heading('When to skip it'),paragraphs(card.antiTriggers),
+        heading('Check the result'),p(card.verification));
+    },
+    'SKILL.md'() {
+      const output = div('file-content');
+      body.replaceChildren(copy('Copy ID',card.id),el('code',{},card.entrypoint),output);
+      readText(output,{path:card.entrypoint,sha256:card.entrypointSha256});
+    },
+    Files() {
+      body.replaceChildren(p(card.resources.length
+        ? 'Expand a resource to inspect its text. Code is untested and stays inactive.'
+        : 'This method has no additional resources. License files are under Source.'),
+        ...card.resources.map(file => fileRow(file,'resource')));
+    },
+    Source() {
+      body.replaceChildren(external(source,source,source.repository),heading('Commit'),el('code',{},source.commit),
+        heading('Original path'),el('code',{},source.path),heading('Original Git blob'),el('code',{},source.blobSha),
+        heading('License and notices'),external(source,source.license,source.license.spdx),
+        ...[source.license,...source.notices].map(file => fileRow(file,'notice')),
+        heading('Local changes'),...(source.modifications?.length
+          ? source.modifications.map(change => div('record',el('code',{},change.path),p(change.reason)))
+          : [p('Original files retained.')]));
+    }
+  };
+  function chooseSection(name) {
+    sections[name]();
+    for (const tab of tabs.children) tab.setAttribute('aria-pressed',String(tab.textContent === name));
+    details.scrollTop = 0;
+  }
+  for (const name of Object.keys(sections)) tabs.append(button('',() => chooseSection(name),name));
+  show(details,card.title,
+    div('detail-bar',div('mini',label(card.category),span('dot'),cost(card.estimatedTokens),span('dot'),'Inspection only')),
+    tabs,body);
+  chooseSection('Overview');
 }
 
 function missionRow(mission) {
@@ -400,7 +487,7 @@ function planner() {
   }
   show(panel,'Plan a task',div('pad',
     el('form',{submit},el('label',{for:'task'},'What do you want to do?'),input,
-      p('Local keyword matching uses the full ',number(budget),' token budget for a fresh plan. Nothing runs automatically.'),
+      p('Local keyword matching uses the ',count(byId.size,'native skill'),' and the full ',number(budget),' token budget for a fresh plan. Nothing runs automatically.'),
       suggest),output));
   input.focus();
 }
@@ -549,6 +636,7 @@ function resizeTray() {
 async function boot() {
   for (const el of document.querySelectorAll('[data-icon]')) el.prepend(icon(el.dataset.icon));
   catalog = await api('catalog');
+  packages = (await api('library')).skills;
   byId = new Map(catalog.skills.map(skill => [skill.id,skill]));
   categories = unique(catalog.skills.map(skill => skill.category));
   sources = catalog.sources?.sources || [];

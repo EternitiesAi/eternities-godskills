@@ -27,3 +27,5 @@ product/evidence/method-reviews/usefulness-v1/** -text whitespace=-blank-at-eof,
 # Preserve exact executed/reviewed examples and their independent evaluation evidence.
 product/examples/** -text whitespace=-blank-at-eof,cr-at-eol
 artifacts/qualification/executable-examples-20261016/** -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
+# Upstream packages are immutable source snapshots; hashes cover their raw bytes.
+product/library/sources/** -text whitespace=-blank-at-eof,-blank-at-eol,-space-before-tab,cr-at-eol

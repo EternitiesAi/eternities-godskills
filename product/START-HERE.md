@@ -1,4 +1,28 @@
-# Choose one useful method
+# Use Godskills for the task
+
+Godskills contains 115 native methods and 328 complete curated source skills.
+Read the [agent library guide](AGENT-LIBRARY.md) for the whole package,
+host profiles, exact-version loading, and private workflow learning.
+
+With Node.js 24+, start here:
+
+```sh
+node bin/godskills.mjs library --limit 20
+node bin/godskills.mjs resolve "the actual task" --budget 6000
+node bin/godskills.mjs load EXACT_SKILL_ID --version EXACT_VERSION
+```
+
+The MCP equivalents are `godskills_library`, `godskills_resolve`,
+`godskills_read`, and `godskills_context`. Supply real capabilities through the
+host profile. Open complete instructions only after checking the match, then
+load useful supporting files by their declared paths. A small working set is
+the default. `--need none` intentionally selects no method.
+
+Without Node, use `library/index.json` to locate source entrypoints and follow
+their relative references. The native Markdown directory below is also usable.
+Keep a source folder's license and notices when copying it.
+
+## Native library navigation
 
 For a visual starting point, run `node bin/godskills.mjs studio` and open
 `http://127.0.0.1:4321`. To discover Godskills from an agent, use the local MCP

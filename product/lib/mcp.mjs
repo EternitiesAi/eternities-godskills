@@ -1,14 +1,14 @@
-import {readFile, lstat} from 'node:fs/promises';
-import {resolve, join, dirname} from 'node:path';
-import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
 import {once} from 'node:events';
 import {StringDecoder} from 'node:string_decoder';
 import {openWorkbench} from './workbench.mjs';
+import {openAgentRuntime} from './agent-runtime.mjs';
+import {normalizeSkillProfile} from './skill-memory.mjs';
 
 export const MCP_VERSIONS = Object.freeze(['2026-07-28','2025-11-25']);
-const serverInfo = Object.freeze({name:'eternities-godskills',title:'Godskills',version:'0.3.0'});
+const serverInfo = Object.freeze({name:'eternities-godskills',title:'Godskills',version:'0.4.0'});
 const capabilities = Object.freeze({tools:{},resources:{},prompts:{}});
-const instruction = 'Discover useful methods, inspect a complete skill, and compose a small context-budgeted selection. Results are guidance, not authority to execute. Upstream entries are references and are never downloaded or run by this server.';
+const instruction = 'Use godskills_resolve for a small eligible selection across native, bundled upstream and approved private skills, then godskills_read for exact instructions and declared resources. godskills_context combines those steps within a context budget. The host supplies capabilities and private scope; tool arguments cannot change them. No source code is downloaded or executed. Legacy discovery tools cover the native catalog only.';
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const validId = value => typeof value === 'string' || (Number.isSafeInteger(value));
 const rpcError = (code,message,data) => Object.assign(new Error(message),{rpcCode:code,data});
@@ -24,10 +24,18 @@ const properties = {
   need:{type:'string',enum:['none','specialist','unknown']},
   mission:{type:'string',description:'A mission ID from godskills_missions.'},
   ids:{type:'array',items:{type:'string'},maxItems:20,uniqueItems:true},
+  exclude:{type:'array',items:{type:'string'},maxItems:100,uniqueItems:true},
+  offset:{type:'integer',minimum:0,maximum:1000000},
+  version:{type:'string',minLength:64,maxLength:64,description:'Exact version from a selection receipt.'},
+  resource:{type:'string',minLength:1,maxLength:1024,description:'Exact declared resource path returned by selection or reading the entrypoint.'},
   budget:{type:'integer',minimum:1,maximum:1000000,description:'Estimated entrypoint tokens. Estimates use UTF-8 bytes divided by four; references and wrapper text are additional.'}
 };
 const tool = (name,title,description,keys,required=[]) => ({name,title,description,annotations:{...annotations},inputSchema:{type:'object',properties:Object.fromEntries(keys.map(key=>[key,properties[key]])),required,additionalProperties:false}});
 export const MCP_TOOLS = Object.freeze([
+  tool('godskills_library','Browse the full skill package','Page through metadata for native, bundled upstream and approved private skills. Capabilities are checked when resolving or reading.',['category','limit','offset']),
+  tool('godskills_resolve','Select eligible skills','Select the smallest relevant set using host capabilities, context budget and scoped preferences. Returns versions, reasons, deferred skills and resource paths; no skill bodies.',['query','ids','exclude','budget','limit','need','category','taskType']),
+  tool('godskills_read','Read selected instructions','Read one exact skill or declared supporting file after checking the host capabilities and its content hash.',['id','version','resource','budget'],['id']),
+  tool('godskills_context','Assemble agent context','Select eligible methods and return their complete entrypoints once, with a structured receipt. Supporting resources stay lazy.',['query','ids','exclude','budget','limit','need','category','taskType']),
   tool('godskills_inspect','Read a skill','Return a complete local skill with exact provenance and reference pointers.',['id'],['id']),
   tool('godskills_missions','Browse missions','List curated combinations for outcomes such as shipping a product, a research brief, or a video campaign.',[]),
   tool('godskills_plan','Compose a skill plan','Plan a task, mission, or explicitly ordered skill selection within an estimated context budget. Return complete selected entrypoints as Markdown. Nothing is installed or executed.',['query','mission','ids','budget','limit','need','category','taskType']),
@@ -51,14 +59,22 @@ function validateArguments(name,args) {
 }
 
 /** Protocol core, kept separate from stdio so both protocol eras can be tested. */
-export async function createMcpHandler({root}={}) {
+export async function createMcpHandler({root,profile={},stateDir}={}) {
   if (!root) throw new Error('An explicit product root is required.');
+  profile=normalizeSkillProfile(structuredClone(profile));
   root = resolve(root);
   const board = await openWorkbench(root);
   const release = board.release;
+  const runtime = () => openAgentRuntime(root,{profile,stateDir,release,catalog:board.catalog});
+  const libraryPage = (engine,args={}) => {
+    const all=engine.skills.filter(skill=>!args.category||skill.category===args.category);
+    const offset=args.offset??0,limit=args.limit??20;
+    return {releaseId:engine.releaseId,skillCount:all.length,counts:Object.fromEntries(['native','upstream','private'].map(kind=>[kind,engine.skills.filter(s=>s.kind===kind).length])),skills:all.slice(offset,offset+limit).map(({id,title,kind,summary,category,estimatedTokens,version,requirements})=>({id,title,kind,summary,category,estimatedTokens,version,requirements})),...(offset+limit<all.length?{nextOffset:offset+limit}:{})};
+  };
   let legacyInitialized = false;
   const complete = (result,modern,cache=false) => modern ? {...result,resultType:'complete',_meta:{...(result._meta??{}),'io.modelcontextprotocol/serverInfo':serverInfo},...(cache?{ttlMs:300000,cacheScope:'private'}:{})} : result;
   const resources = [
+    {uri:'godskills://library',name:'agent-library',title:'Full agent skill library, first page',mimeType:'application/json'},
     {uri:'godskills://catalog',name:'catalog',title:'Godskills catalog',mimeType:'application/json'},
     {uri:'godskills://missions',name:'missions',title:'Curated missions',mimeType:'application/json'},
     {uri:'godskills://sources',name:'sources',title:'Pinned upstream sources',mimeType:'application/json'},
@@ -66,6 +82,13 @@ export async function createMcpHandler({root}={}) {
   ];
   async function readResource(uri) {
     if (typeof uri !== 'string' || uri.length > 1024) throw rpcError(-32602,'Invalid resource URI.');
+    if(uri==='godskills://library')return {uri,mimeType:'application/json',text:JSON.stringify(libraryPage((await runtime()).engine),null,2)};
+    const method=/^godskills:\/\/method\/([a-z][a-z0-9]*(?:-[a-z0-9]+)*)(?:\/(.+))?$/.exec(uri);
+    if(method){
+      const {engine}=await runtime();
+      const loaded=await engine.load({id:method[1],...(method[2]?{resource:decodeURIComponent(method[2])}:{})});
+      return {uri,mimeType:loaded.path.endsWith('.json')?'application/json':'text/plain',text:loaded.content};
+    }
     if (uri === 'godskills://catalog') return {uri,mimeType:'application/json',text:JSON.stringify(board.catalog,null,2)};
     if (uri === 'godskills://sources') return {uri,mimeType:'application/json',text:JSON.stringify(board.sources,null,2)};
     if (uri === 'godskills://missions') return {uri,mimeType:'application/json',text:JSON.stringify(board.missions,null,2)};
@@ -73,18 +96,12 @@ export async function createMcpHandler({root}={}) {
     if (!match) throw rpcError(-32002,'Unknown resource.');
     const skill = board.catalog.skills.find(item => item.id === match[1]);
     if (!skill) throw rpcError(-32002,'Unknown skill resource.');
-    if (!match[2]) return {uri,mimeType:'text/markdown',text:board.inspect(skill.id).content};
+    if (!match[2]) return {uri,mimeType:'text/markdown',text:(await (await runtime()).engine.load({id:skill.id})).content};
     const path = `skills/${skill.id}/${match[2]}`;
     const resource = skill.resources.find(item => item.path === path);
     if (!resource || !release.files[path] || match[2].split('/').some(part=>!part||part==='.'||part==='..')) throw rpcError(-32002,'Unknown bundled reference.');
-    const file = join(root,path);
-    for (let current=file;;current=dirname(current)) {
-      if ((await lstat(current)).isSymbolicLink()) throw new Error('Linked resource path rejected.');
-      if (dirname(current) === current) break;
-    }
-    const bytes = await readFile(file);
-    if (createHash('sha256').update(bytes).digest('hex') !== resource.sha256) throw new Error('Bundled reference changed after verification.');
-    return {uri,mimeType:path.endsWith('.json')?'application/json':'text/markdown',text:bytes.toString('utf8')};
+    const document=await (await runtime()).engine.load({id:skill.id,resource:path});
+    return {uri,mimeType:path.endsWith('.json')?'application/json':'text/markdown',text:document.content};
   }
   return async function handle(message) {
     const id = isObject(message) && validId(message.id) ? message.id : null;
@@ -128,14 +145,32 @@ export async function createMcpHandler({root}={}) {
           const args = params.arguments??{};
           let data,text;
           try {
+            if(['godskills_library','godskills_resolve','godskills_read','godskills_context'].includes(params.name)){
+              const {engine}=await runtime();
+              if(params.name==='godskills_library')data=libraryPage(engine,args);
+              if(params.name==='godskills_resolve')data=await engine.route(args);
+              if(params.name==='godskills_read'){const {content,...metadata}=await engine.load(args);data=metadata;text=content;}
+              if(params.name==='godskills_context'){
+                const assembled=await engine.assemble(args);data={receipt:assembled.receipt,documents:assembled.documents.map(({content,...metadata})=>metadata)};
+                text=assembled.documents.map(document=>'<!-- Godskills '+document.id+' · '+document.version+' · '+document.sha256+' -->\n'+document.content).join('\n\n')||'No eligible specialist entrypoint was selected. See the selection receipt.';
+              }
+            }
             if (params.name === 'godskills_search') { const {query,...opts}=args;data=board.search(query,opts); }
-            if (params.name === 'godskills_inspect') {const {content,...metadata}=board.inspect(args.id);data=metadata;text=content;}
+            if (params.name === 'godskills_inspect') {
+              const document=await (await runtime()).engine.load({id:args.id});
+              const {content,...metadata}=board.inspect(args.id);data=metadata;text=document.content;
+            }
             if (params.name === 'godskills_missions') data={releaseId:board.releaseId,missions:board.missions};
             if (params.name === 'godskills_sources') {
               data=board.sourceReport(args.id);
               if(args.id===undefined)data={...data,sources:data.sources.map(source=>({id:source.id,repository:source.repository,summary:source.summary,skillCount:source.skills.length,license:source.license.spdx,checkedAt:source.checkedAt,freshness:source.freshness})),fullRegistryResource:'godskills://sources',guidance:'Pass one source ID for pinned skill paths and license details, or read godskills://sources for the complete snapshot.'};
             }
-            if (params.name === 'godskills_plan') {data=board.plan(args);text=board.render(data)||'No skill entrypoints were selected. See the structured selection reason.';}
+            if (params.name === 'godskills_plan') {
+              data=board.plan({...args,budget:Math.min(args.budget??6000,profile.budget)});
+              const {engine}=await runtime();
+              for(const skill of data.skills)await engine.load({id:skill.id,budget:data.budget});
+              text=board.render(data)||'No skill entrypoints were selected. See the structured selection reason.';
+            }
             result={content:[{type:'text',text:text??JSON.stringify(data,null,2)}],structuredContent:data,isError:false};
           } catch (error) { result={content:[{type:'text',text:error.message}],isError:true}; }
         } else if (message.method === 'resources/list') {
@@ -144,10 +179,10 @@ export async function createMcpHandler({root}={}) {
           const offset=Number(cursor);
           if (!Number.isSafeInteger(offset)||offset>=resources.length) throw rpcError(-32602,'Invalid cursor.');
           result={resources:resources.slice(offset,offset+40),...(offset+40<resources.length?{nextCursor:String(offset+40)}:{})};cache=true;
-        } else if (message.method === 'resources/read') { result={contents:[await readResource(params.uri)]};cache=true; }
+        } else if (message.method === 'resources/read') { result={contents:[await readResource(params.uri)]};cache=typeof params.uri==='string'&&!params.uri.startsWith('godskills://method/')&&params.uri!=='godskills://library'; }
         else if (message.method === 'resources/templates/list') {
           if (params.cursor!==undefined) throw rpcError(-32602,'No further template page.');
-          result={resourceTemplates:[{uriTemplate:'godskills://skill/{id}',name:'skill',title:'Complete skill entrypoint',mimeType:'text/markdown'},{uriTemplate:'godskills://skill/{id}/{+path}',name:'reference',title:'A declared bundled reference',mimeType:'text/markdown'}]};cache=true;
+          result={resourceTemplates:[{uriTemplate:'godskills://method/{id}',name:'agent-method',title:'Eligible complete agent skill',mimeType:'text/markdown'},{uriTemplate:'godskills://method/{id}/{+path}',name:'agent-reference',title:'Declared native, upstream or private resource',mimeType:'text/plain'},{uriTemplate:'godskills://skill/{id}',name:'skill',title:'Complete native skill entrypoint',mimeType:'text/markdown'},{uriTemplate:'godskills://skill/{id}/{+path}',name:'reference',title:'A declared bundled native reference',mimeType:'text/markdown'}]};cache=true;
         } else if (message.method === 'prompts/list') {
           if (params.cursor!==undefined) throw rpcError(-32602,'No further prompt page.');
           result={prompts:[{name:'godskills-task',title:'Plan a task with Godskills',description:'Find the smallest useful skill selection for a task.',arguments:[{name:'task',description:'The actual task',required:true},{name:'budget',description:'Estimated token budget, default 6000',required:false}]}]};cache=true;
@@ -156,8 +191,9 @@ export async function createMcpHandler({root}={}) {
           const args=params.arguments??{};requireObject(args,'Prompt arguments');checkKeys(args,['task','budget']);
           if (typeof args.task!=='string'||!args.task.trim()||args.task.length>4096) throw rpcError(-32602,'Invalid task.');
           if(args.budget!==undefined&&(typeof args.budget!=='string'||!/^\d{1,7}$/.test(args.budget)))throw rpcError(-32602,'Budget must be a decimal integer string.');
-          const plan=board.plan({query:args.task,budget:args.budget===undefined?6000:Number(args.budget)});
-          const guidance=plan.skills.length?board.render(plan):'No specialist entrypoint was selected. Use ordinary competence or clarify the task if needed.';
+          const {engine}=await runtime();
+          const plan=await engine.assemble({query:args.task,budget:args.budget===undefined?6000:Number(args.budget)});
+          const guidance=plan.documents.length?plan.documents.map(d=>d.content).join('\n\n'):'No specialist entrypoint was selected. Use ordinary competence or clarify the task if needed.';
           result={description:'A proposed context selection. Confirm task fit and use the host’s existing permissions.',messages:[{role:'user',content:{type:'text',text:`Task:\n${args.task}\n\nSelected Godskills guidance:\n${guidance}`}}]};
         } else throw rpcError(-32601,'Method not found.');
       }
@@ -169,8 +205,8 @@ export async function createMcpHandler({root}={}) {
 }
 
 /** Newline-delimited stdio only. No shell execution or outbound network access. */
-export async function serveMcp({root,input=process.stdin,output=process.stdout}={}) {
-  const handle=await createMcpHandler({root});
+export async function serveMcp({root,profile={},stateDir,input=process.stdin,output=process.stdout}={}) {
+  const handle=await createMcpHandler({root,profile,stateDir});
   const decoder=new StringDecoder('utf8');
   const MAX_FRAME=65536;
   let buffer='',dropping=false;

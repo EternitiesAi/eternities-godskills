@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {resolve, join, extname} from 'node:path';
 import {createHash} from 'node:crypto';
 import {openWorkbench} from './workbench.mjs';
+import {readReleaseFile} from './product.mjs';
 
 const assets = new Set(['index.html','studio.css','studio.mjs','model.mjs','atlas.mjs','mark.svg']);
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml'};
@@ -38,6 +39,10 @@ export async function startStudio({root,port=4321,host='127.0.0.1'}={}) {
   root = resolve(root);
   const board = await openWorkbench(root);
   const release = board.release;
+  const library = Object.hasOwn(release.files,'library/index.json')
+    ? JSON.parse(await readReleaseFile(root,release,'library/index.json')) : {skills:[]};
+  const methods = new Map(library.skills.map(card => [card.id,card]));
+  const readOnly = {releaseId:board.releaseId,authority:'none',activation:'none',execution:'none'};
   const cachedAssets = new Map();
   for (const file of assets) {
     const key = `studio/${file}`;
@@ -77,7 +82,34 @@ export async function startStudio({root,port=4321,host='127.0.0.1'}={}) {
         return send(200,{...plan,markdown:board.render(plan)});
       }
       if (url.pathname === '/api/catalog') return send(200,{...board.catalog,releaseId:board.releaseId,missions:board.missions,sources:board.sources});
-      if (url.pathname === '/api/health') return send(200,{status:'ready',releaseId:board.releaseId,skillCount:board.catalog.skills.length});
+      if (url.pathname === '/api/health') {
+        const nativeCount = board.catalog.skills.length, libraryCount = methods.size;
+        return send(200,{status:'ready',releaseId:board.releaseId,skillCount:nativeCount,
+          nativeCount,libraryCount,totalCount:nativeCount+libraryCount});
+      }
+      if (url.pathname === '/api/library') return send(200,{...library,...readOnly});
+      if (url.pathname.startsWith('/api/method/')) {
+        const id = url.pathname.slice('/api/method/'.length);
+        if (!/^source-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) throw fail(400,'Invalid package ID.');
+        const card = methods.get(id);
+        if (!card) throw fail(404,'Unknown package.');
+        // Choose only from this card's bindings. Never use a request path as a filename.
+        const params = [...url.searchParams];
+        if (params.length > 1) throw fail(400,'Choose a single file.');
+        let file = {path:card.entrypoint,sha256:card.entrypointSha256,type:'entrypoint'};
+        if (params.length) {
+          const [[key,path]] = params;
+          if (key === 'resource') file = card.resources.find(item => item.path === path);
+          else if (key === 'notice') file = [card.source.license,...card.source.notices].find(item => item.path === path);
+          else throw fail(400,'Unknown package option.');
+          if (!file) throw fail(404,'File is not declared by this method.');
+        }
+        if (release.files[file.path] !== file.sha256) throw fail(409,'Package digest mismatch.');
+        let content;
+        try { content = (await readReleaseFile(root,release,file.path)).toString('utf8'); }
+        catch { throw fail(409,'Package file changed or is unavailable. Verify the release.'); }
+        return send(200,{...readOnly,id,path:file.path,sha256:file.sha256,type:file.type || 'notice',content});
+      }
       if (url.pathname === '/api/packs' || url.pathname === '/api/missions') return send(200,{releaseId:board.releaseId,missions:board.missions,packs:board.missions});
       if (url.pathname === '/api/sources') return send(200,board.sources);
       if (url.pathname === '/api/search') {

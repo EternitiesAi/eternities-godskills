@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 import {fileURLToPath} from 'node:url';
-import {buildProduct, verifyProduct, routeTask, installProduct, rollbackInstall} from '../lib/product.mjs';
+import {buildProduct, verifyProduct, readReleaseFile, routeTask, installProduct, rollbackInstall} from '../lib/product.mjs';
 import {exportProduct, bundleProduct} from '../lib/archive.mjs';
 import {browseCatalog} from '../lib/navigation.mjs';
 import {openWorkbench} from '../lib/workbench.mjs';
+import {AGENT_COMMANDS,runAgentCommand,readHostOptions} from '../lib/agent-cli.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const help = `Godskills   ·   Portable methods for agents   ·   Node.js 24+
@@ -17,6 +18,22 @@ Discover
   sources   [SOURCE_ID | SKILL_ID] [--query TEXT] [--as-of YYYY-MM-DD] [--max-age DAYS]
   missions
 
+Agent library (native, bundled upstream and approved private methods)
+  library   [--category NAME] [--limit 1..100] [--offset N]
+  resolve   ["task"] [--skills ID,ID] [--budget 6000] [--limit 1..20]
+  load      SKILL_ID [--version SHA256] [--resource EXACT_PATH] [--budget N]
+  context   <same options as resolve>   Return selected complete instructions
+  These commands accept --profile ABS_JSON and --state-dir PRIVATE_ABS_DIR.
+  resolve/context also accept --exclude ID,ID, --category, --task and --need.
+
+Private workflow learning (requires --profile and --state-dir)
+  learn     record|correct|forget --input ABS_JSON
+  learn     history
+  forge     prepare|draft|review|load|forget --input ABS_JSON
+  forge     list
+  Generation is performed by the consuming agent; prepare supplies the recipe,
+  draft preserves exact SKILL.md bytes, and review is a separate host decision.
+
 Compose
   plan      ["task"] [--mission ID | --skills ID,ID] [--budget 6000] [--limit 1..20]
   bundle    <same plan options> --output NEW_ABSOLUTE_ZIP_PATH
@@ -28,7 +45,7 @@ Compose
 
 Integrate
   studio    [--port 4321]   Local, read-only Studio
-  mcp                       Read-only stdio server
+  mcp       [--profile ABS_JSON] [--state-dir PRIVATE_ABS_DIR] Read-only stdio
   route     "task" [--limit 1..20] [--need none|specialist|unknown]
             [--input-scope supplied-only|sufficient|missing-input|open|unknown]
             [--connected-purpose none|inventory|fill-missing|named-run|unknown]
@@ -97,10 +114,13 @@ function describeSources(report) {
 
 async function main([command, ...args]) {
   if ([undefined, 'help', '-h', '--help'].includes(command) && !args.length) return help;
+  if (AGENT_COMMANDS.has(command)) return runAgentCommand(root,command,args);
   if (command === 'build' && !args.length) return buildProduct(root);
   if (command === 'validate' && !args.length) {
-    const {releaseId, skillCount} = await verifyProduct(root);
-    return {status: 'verified-content', releaseId, skillCount};
+    const release = await verifyProduct(root);
+    const {releaseId,skillCount}=release;
+    const librarySkillCount=Object.hasOwn(release.files,'library/index.json')?JSON.parse(await readReleaseFile(root,release,'library/index.json')).skills.length:0;
+    return {status: 'verified-content', releaseId, skillCount, librarySkillCount, totalMethods:skillCount+librarySkillCount};
   }
   if (command === 'studio') {
     const opts = options(args, ['--port']);
@@ -109,9 +129,10 @@ async function main([command, ...args]) {
     process.stderr.write('Godskills Studio   ' + studio.url + '\n');
     return;
   }
-  if (command === 'mcp' && !args.length) {
+  if (command === 'mcp') {
+    const opts = options(args,['--profile','--state-dir']);
     const {serveMcp} = await import('../lib/mcp.mjs');
-    await serveMcp({root});
+    await serveMcp({root,...await readHostOptions(opts)});
     return;
   }
   if (command === 'browse') {

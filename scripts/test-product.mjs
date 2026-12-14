@@ -7,6 +7,8 @@ import {fileURLToPath} from 'node:url';
 const patterns=[
   'tests/product-*.test.mjs',
   'tests/renaissance-*.test.mjs',
+  'tests/agent-skill-*.test.mjs',
+  'tests/skill-library*.test.mjs',
   'tests/universal-product.test.mjs',
   'tests/cohesive-*.test.mjs',
   'tests/usefulness-*.test.mjs',

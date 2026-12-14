@@ -1,144 +1,152 @@
 # GODSKILLS
 
-**The craft behind capable agents.**
+**A complete skill package for capable agents.**
 
-Godskills turns a large library of practical methods into a small, useful working
-set for the task in front of you. Explore it visually, compose a mission, export
-the complete skills you need, or let an agent discover them through MCP.
+Godskills brings curated `SKILL.md` instructions, their useful references and
+helpers, deterministic selection, and private workflow learning into one portable
+package. An agent searches metadata, reads the few methods it needs, and retrieves
+supporting files only when the task calls for them.
 
-The Renaissance edition combines **115 native skills**, **12 curated missions**,
-and a **96-skill upstream directory from 34 GitHub repositories**. Native methods
-cover engineering, design, research, games, media, business, learning, everyday
-life and long-running work. Upstream records link to exact source revisions;
-they are distinct from the bundled native skills.
+The current package contains **443 methods: 115 native Godskills and 328 curated
+upstream skills from 40 repositories**, spanning **22 categories**. The upstream
+intake examined **4,742 skill paths across 60 pinned repositories**. The shipped
+source packages include **1,109 reference/data files, 59 inert code files, and 67
+license/notice files**. These are actual local packages, available offline.
 
-## Open Godskills Studio
+Start with the [agent guide](product/AGENT-LIBRARY.md),
+[source curation record](docs/agent-library/source-curation.md), or
+[selection and learning design](docs/agent-library/selection-and-learning.md).
 
-Clone the repository, then run with **Node.js 24+**:
+## Give an agent the whole package
+
+Clone this development branch and use **Node.js 24+**:
 
 ```sh
 git clone --branch feat/godskills-renaissance-20261213 https://github.com/EternitiesAi/eternities-godskills.git
 cd eternities-godskills
-node product/bin/godskills.mjs studio
+node product/bin/godskills.mjs validate
+node product/bin/godskills.mjs library --limit 20
+node product/bin/godskills.mjs resolve "design a backward-compatible public API" --budget 6000
+node product/bin/godskills.mjs context "design a backward-compatible public API" --format markdown
 ```
 
-Open **http://127.0.0.1:4321**. The Studio and portable runtime need no dependency
-installation, API key, model subscription, or build step. They work offline.
-On Windows, you can also double-click `product/Start-Godskills.cmd`.
-
-![Godskills Studio with an ordered context selection](docs/renaissance/studio-desktop.png)
-
-### A working library, ready to explore
-
-- **Library:** Search real skill metadata, browse domains, inspect complete
-  entrypoints and provenance, and follow relationships between methods.
-- **Missions:** Start with an outcome—ship a product, build a playable world,
-  produce a campaign, investigate an incident—and select useful phases.
-- **Context composer:** Keep an ordered selection, see estimated entrypoint
-  size, and export the actual chosen instructions. Skills that do not fit are
-  reported rather than silently truncated.
-- **Capability map:** Explore the structure of the native library and open a
-  skill from its relationships.
-- **Sources:** Explore 34 upstream repositories, selected skill paths, observed
-  licenses and exact pinned revisions. Checking a source is different from
-  qualifying its behavior or licensing its redistribution.
-
-Studio reads a verified snapshot and binds only to the local computer. It does
-not run the skills, execute source scripts, or edit your projects.
-
-## Give an agent a better working set
+The runtime has no dependency installation, API key or hosted search service.
+Plain Markdown remains usable without Node. The full export contains the runtime,
+all native and bundled source methods, declared supporting files and notices:
 
 ```sh
-# Find and read one method.
-node product/bin/godskills.mjs search "preserve clients while changing our API" --limit 3
-node product/bin/godskills.mjs inspect api-contract-design-and-evolution --format markdown
-
-# Browse curated missions and compose a bounded selection.
-node product/bin/godskills.mjs missions
-node product/bin/godskills.mjs plan --mission ship-product --budget 6000
-node product/bin/godskills.mjs plan "design a reliable MCP connector" --budget 4000 --format markdown
-
-# Inspect the source snapshot and check a chosen upstream for changes.
-node product/bin/godskills.mjs sources --query "design"
-node product/bin/check-upstreams.mjs --source cloudflare-skills --deep
-
-# Verify every file in the portable pack.
-node product/bin/godskills.mjs validate
+node product/bin/godskills.mjs export --output /absolute/new/godskills.zip
 ```
 
-Search explains its matches. It is offline lexical retrieval, not a hosted
-semantic model. Plans propose a working set; the agent still checks task fit.
-Token estimates use UTF-8 entrypoint bytes divided by four. Provider tokenizers,
-references, tool results and surrounding prompts consume additional context.
+## What an agent actually does
 
-Markdown remains the baseline interface. Without Node, give an agent
-[START-HERE.md](product/START-HERE.md), then let it read only the relevant skills
-and references. There is no compulsory personality, slash command or companion
-agent chain.
+1. **Discover.** Browse metadata or resolve the actual task. The entire source
+   library stays on disk; it is not placed in the model's prompt.
+2. **Select.** Check declared tools, runtimes, exclusions, available context and
+   the host's profile before choosing a method. A missing capability is explicit.
+3. **Read.** Load the exact version of a complete `SKILL.md`; follow its declared
+   references when useful. Hashes are checked at read time.
+4. **Apply.** The agent carries out the procedure with its own tools and existing
+   permissions. Godskills does not execute arbitrary imported code.
+5. **Learn.** An authenticated host can retain scoped observations and a private
+   procedure. Repeated use is recorded separately from reported helpfulness.
+
+Selection is deterministic for the same release, profile, task and observations.
+That property does not make model reasoning deterministic or establish that a
+method improves every task. Search currently uses offline lexical evidence and
+bounded preferences. Exact IDs and category browsing remain available.
+
+## Built from substantial upstream work
+
+The shipped skills include work from Anthropic, OpenAI, Vercel, Google,
+Microsoft, Cloudflare, Supabase, Stripe, Netlify, Hugging Face, ElevenLabs,
+Firecrawl, Expo, Android, Obra Superpowers and specialist maintainers.
+
+| Area | Examples in the package |
+| --- | --- |
+| Software and agents | API design, debugging, test design, agent workflows, browser testing, MCP, CI/CD |
+| Design and experiences | Interface design, accessibility, mobile patterns, Three.js, Godot, Unity, creative direction |
+| Research and data | Literature work, notebooks, statistical methods, data engineering, visual analysis |
+| Documents and media | PDF processing, spreadsheet construction, presentation generation, voice and audio workflows |
+| Business and communication | Product management, marketing, sales, finance, writing, customer support |
+| Personal work | Planning, knowledge organization, learning, continuity and recurring procedures |
+
+Every imported method records its source commit, original path, blob identity,
+license evidence, resource hashes, prerequisites, use conditions, exclusions and
+an output check. Refinements to source files are disclosed; original provenance
+is retained. Sixty source repositories were examined, not the entire internet.
+The inventory records why other candidates were held. Imported helper code was
+statically screened and packaged as inert text; it has not been execution-qualified.
+
+## Personalization and skill creation
+
+A host profile supplies its user/agent/project scope, actual tools and runtimes,
+preferences and context ceiling. Private observations are kept outside the
+immutable shared package. Changing model, host or profile version changes the
+applicable evidence identity. One user's private learning cannot affect another's
+selection.
+
+The private forge supports a Hermes-inspired procedure loop:
+
+```text
+completed workflow → find existing methods → prepare a grounded recipe
+→ agent authors SKILL.md and useful resources → preserve a draft
+→ host reviews an exact version → reuse when relevant → correct or forget
+```
+
+The consuming agent provides generation. There is no hidden model service or
+fabricated API capability. A draft is not selectable until its exact version is
+accepted by the host. Acceptance records a review, not measured efficacy. New
+versions require review, and private methods can be revoked or removed.
+
+See [the full profile, CLI and JavaScript guide](product/AGENT-LIBRARY.md).
+The [Raven integration record](docs/agent-library/raven-integration.md) describes
+the corresponding Lunari backend work and its deployment status.
 
 ## Connect through MCP
 
-Launch the stdio server with:
-
 ```sh
 node product/bin/godskills.mjs mcp
+# Optional host-owned scope, capabilities and private state:
+node product/bin/godskills.mjs mcp --profile /absolute/agent.json --state-dir /absolute/private-state
 ```
 
-It exposes five read-only tools: `godskills_search`, `godskills_inspect`,
-`godskills_missions`, `godskills_plan` and `godskills_sources`, plus resource
-reading and a task prompt. It supports **MCP 2026-07-28** request metadata and
-**2025-11-25** initialization for compatible older clients. The process never
-downloads upstream content or runs a skill.
+Four unified tools cover the complete package: `godskills_library`,
+`godskills_resolve`, `godskills_read` and `godskills_context`. Five legacy tools
+remain for the native catalog, missions and the earlier source reference
+registry. All nine MCP tools are read-only. Private writes and reviews belong
+to authenticated host APIs or explicit CLI operations.
 
-See the [integration guide](product/INTEGRATIONS.md) for process configuration,
-resource URIs, protocol behavior and the current limits. This edition includes a
-stdio server; a hosted HTTP service is a separate deployment.
+See [integration configuration](product/INTEGRATIONS.md).
 
-## Take exactly what you need
-
-Create a deterministic bundle of selected local skill folders:
+## Explore the package
 
 ```sh
-node product/bin/godskills.mjs bundle --mission design-to-code --budget 8000 --output /absolute/new/design-pack.zip
+node product/bin/godskills.mjs studio
 ```
 
-The complete portable pack also supports verified export, installation with
-backups, and rollback. Installation can select particular IDs with `--skills`.
-See [portable usage and installation](product/README.md).
+Open **http://127.0.0.1:4321**. Studio provides a native library, bundled source
+packages, curated missions, a context tray and source records. The UI is an
+inspector for the skill package; agents use the same files through the CLI,
+JavaScript API or MCP. Windows also includes `product/Start-Godskills.cmd`.
 
-## What is new in Renaissance
+![Godskills Studio with an ordered context selection](docs/renaissance/studio-desktop.png)
 
-The existing 103 native methods are retained. Twelve new methods address:
+The earlier Renaissance work retained 103 native methods and added twelve native
+methods, twelve missions, the portable runtime and Studio. Its 96-entry source
+registry remains a historical reference directory; the new 328-skill library
+contains the source bodies and supporting files described above.
 
-| Area | New methods |
-| --- | --- |
-| Agent systems | Skill intake and updates; context budgeting; parallel-agent integration; tool-call replay and recovery |
-| Connectors | MCP contracts, protocol negotiation and conformance |
-| Design and frontend | Design-token migration; Figma component implementation; responsive visual regression; React rendering and data flow |
-| Media | Multiformat video adaptation; caption timing and readability |
-| Research | Source reconciliation with provenance and conflict handling |
+## Maintain and verify
 
-New methods carry the **authored** maturity state until separately reviewed.
-The existing **instruction-reviewed** status records an instruction review; it
-does not imply measured performance improvement. Runtime tests verify software
-behavior and integrity, not the general effectiveness of a method.
+The intake manifest at `product/library/inventory.json` records pinned sources,
+selection decisions and modifications. `scripts/sync-skill-library.py` rebuilds
+or checks the reviewed source intake without executing imported helpers. New
+upstream revisions require another intake review and a rebuilt release; the
+runtime never updates itself from mutable GitHub HEAD.
 
-The source directory includes official and specialist work from Anthropic,
-OpenAI Plugins, Figma, Cloudflare, Stripe, Supabase, Vercel, Remotion and selected
-independent maintainers. Original Godskills methods and source metadata are
-bundled; referenced third-party skill bodies are not silently redistributed.
-Exact scope and evidence are in the [source research](docs/renaissance/upstream-research.md).
-
-## Keep it current
-
-`check-upstreams.mjs` compares a pinned repository revision with its current
-default-branch head. `--deep` also compares the selected `SKILL.md` blobs. It
-reports changes without editing the registry, importing files, or installing
-anything. References, scripts, dependencies and license changes still need a
-complete folder review before accepting a new revision.
-
-This is an on-demand maintenance command. No background scheduler is enabled.
-See [maintenance](docs/renaissance/MAINTENANCE.md) for the update and release loop.
+`check-upstreams.mjs` remains available for the earlier reference registry.
+[Maintenance](docs/renaissance/MAINTENANCE.md) describes that separate checker.
 
 ## Development
 

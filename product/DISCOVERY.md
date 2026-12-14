@@ -1,3 +1,15 @@
+# Discovery across the complete package
+
+For agent use, prefer `library`, `resolve`, `load` and `context`, or the four
+corresponding unified MCP tools. They cover native methods, curated source
+packages and approved private procedures. `resolve` applies host capabilities
+and scoped preferences before clipping to a limit or context budget. It returns
+exact versions, reasons and deferrals; `load` checks the selected bytes.
+
+See [AGENT-LIBRARY.md](AGENT-LIBRARY.md) for that API. The rest of this page
+records the native workbench's historical search and composition behavior,
+which remains available through `browse`, `search`, `inspect`, `plan` and `route`.
+
 # Discovery: what the offline tools do
 
 This page is for hosts integrating the CLI or investigating a match. It is not

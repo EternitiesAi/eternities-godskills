@@ -20,7 +20,7 @@ test('MCP supports modern discovery without initialize and explicitly rejects un
   const malformedVersion=modern(3,'server/discover');malformedVersion.params._meta['io.modelcontextprotocol/protocolVersion']=123;
   assert.equal((await handler(malformedVersion)).error.code,-32602);
   assert.equal((await handler({jsonrpc:'2.0',id:3,method:'tools/list',params:{_meta:[]}})).error.code,-32602);
-  const list=await handler(modern(4,'tools/list'));assert.equal(list.result.tools.length,5);
+  const list=await handler(modern(4,'tools/list'));assert.equal(list.result.tools.length,9);
   assert.ok(list.result.tools.every(tool=>tool.annotations.readOnlyHint && !tool.annotations.openWorldHint));
 });
 test('MCP legacy initialization coexists with stateless modern calls',async()=>{

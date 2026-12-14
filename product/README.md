@@ -3,45 +3,25 @@
 A portable library of practical methods for AI agents: engineering, research,
 design, science, games, writing, operations, marketing, audio, and more.
 
-## Renaissance: explore, compose and connect
+## Complete agent library
 
-This edition includes 115 native skills, 12 curated missions, and a pinned
-directory of 96 selected upstream skills from 34 repositories. The directory
-contains metadata and source links; those upstream bodies are not installed.
+This pack includes **115 native methods plus 328 complete curated upstream
+skills from 40 repositories**. Imported methods retain useful references,
+helpers, source identities and notices. Read [AGENT-LIBRARY.md](AGENT-LIBRARY.md)
+for unified discovery, exact-version reads, host profiles and private learning.
 
-Run `node bin/godskills.mjs studio` and open `http://127.0.0.1:4321` for the local
-Studio. Search the library, inspect entrypoints and provenance, explore the
-capability map, choose mission phases, and export a context selection. Windows
-users can also open `Start-Godskills.cmd`. The Studio needs Node 24+ and no build
-step, dependency installation, account, API key or network connection.
-
-```text
-node bin/godskills.mjs missions
-node bin/godskills.mjs plan --mission ship-product --budget 6000
-node bin/godskills.mjs plan "repair a duplicate payment after a timeout" --format markdown
-node bin/godskills.mjs inspect tool-call-replay-and-recovery --format markdown
-node bin/godskills.mjs bundle --mission design-to-code --budget 8000 --output <new-absolute-zip-path>
-node bin/godskills.mjs sources --query "design"
+```sh
+node bin/godskills.mjs library
+node bin/godskills.mjs resolve "the actual task" --budget 6000
+node bin/godskills.mjs context "the actual task" --format markdown
 node bin/godskills.mjs mcp
 ```
 
-A plan selects complete entrypoints, preserves requested ordering, and reports
-items deferred by its budget, filters or limit. Its token estimate is UTF-8 bytes
-divided by four, rounded up per entrypoint; references and host context are extra.
-Selection is a proposal to check, not authorization to run tools. A bundle keeps
-the full selected skill directories, references, plan and usage guide.
-
-The [integration guide](INTEGRATIONS.md) documents the MCP tools, resource reads,
-both supported protocol revisions, and the local Studio API.
-
-To check a source online without changing any local product file, run:
-
-```text
-node bin/check-upstreams.mjs --source cloudflare-skills --deep
-```
-
-The command reads GitHub identity metadata. It does not install source material.
-`sources` reports the shipped observation snapshot; it does not fetch updates.
+The older 96-entry registry is a separate directory of source references.
+The full export and runtime installation include the new source library.
+The native-loader installation below exposes the **115 native folders**;
+use MCP or the unified runtime to retrieve all 443 methods without adding
+hundreds of descriptions to every prompt. No source helper runs at installation.
 
 ## Start here
 
@@ -176,7 +156,7 @@ versions into the named backup. It writes a durable installation journal and
 verifies the installed files. It does not edit global agent instructions, enable
 tasks, install dependencies, call providers, or alter model settings. An existing
 backup directory is refused. Do not run concurrent installers against one target.
-Automated installation exposes all skills in this pack by default. Add
+Automated installation exposes all 115 native skill folders by default. Add
 `--skills id-one,id-two` to install only an explicit subset; complete referenced
 resources are retained and the runtime keeps the full verified pack for discovery.
 The manual folder-copy path also remains available.
