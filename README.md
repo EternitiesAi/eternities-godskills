@@ -161,9 +161,9 @@ node scripts/test-product.mjs
 
 The product test command exercises the current portable surface. The full
 historical suite remains `npm test`; some legacy checks require the original
-Windows workspace and source warehouse. See the [release notes](docs/renaissance/RELEASE.md)
-for actual validation results and limits, and the [product vision](docs/renaissance/VISION.md)
-for implemented features and the next development stages.
+Windows workspace and source warehouse. See the [current release record](docs/agent-library/RELEASE.md)
+for actual validation results and limits, and the [selection and learning design](docs/agent-library/selection-and-learning.md)
+for the implemented contracts. The earlier [Renaissance vision](docs/renaissance/VISION.md) remains historical design context.
 
 Source provenance remains attached in each `skill.json`. A public repository or
 an observed license label does not grant blanket rights over every referenced
